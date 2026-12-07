@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE2DB">
+<title>Ⅳ 기술과 발명 — 쉽게 정리</title>
+<meta name="description" content="중2 기술·가정 Ⅳ단원 기술과 발명을 도식과 쉬운 설명으로 정리하고 문제 20개를 담은 문서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+  --good:#15666E; --bad:#8C2F3E; --good-bg:#DDEDEF; --bad-bg:#F6E4E7;
+  --key:#15666E; --kline:#92BFC4; --surface2:#EFF3EC;
+
+    --ink:#131C18; --ink2:#2C3A33; --muted:#5F6E66; --faint:#8A968F;
+    --mist:#DCE2DB; --surface:#F8FAF6; --surface2:#EFF3EC;
+    --line:#C3CCC1; --hair:#DDE4DB;
+    --kelp:#15666E; --kelp-wash:#DDEDEF; --kelp-line:#92BFC4;
+    --amber:#8F6209; --amber-wash:#F5EAD0; --amber-line:#DCC79B;
+    --berry:#8C2F3E; --berry-wash:#F3DFE2; --berry-line:#D9A8B0;
+    --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"D2Coding",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.75;letter-spacing:-0.01em;
+    padding:0 18px calc(70px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ===== 표지 ===== */
+  .cover{padding:44px 0 30px;border-bottom:2px solid var(--ink);}
+  .cover .kicker{font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--kelp);margin:0 0 16px;}
+  .cover h1{font-size:clamp(27px,6vw,44px);font-weight:700;line-height:1.24;
+    letter-spacing:-0.035em;margin:0 0 16px;max-width:21ch;}
+  .cover .lede{font-size:clamp(15.5px,2vw,18px);font-weight:300;color:var(--ink2);
+    max-width:62ch;margin:0 0 24px;line-height:1.72;}
+  .cover .lede b{font-weight:600;color:var(--ink);}
+  .metaline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);
+    font-size:11.5px;color:var(--muted);letter-spacing:0.03em;}
+  .metaline b{color:var(--ink);font-weight:500;}
+
+  .summary{background:var(--ink);border-radius:3px;padding:26px 22px 24px;margin:28px 0 0;}
+  .summary h2{color:#F6FAF5;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-0.02em;}
+  .summary .sd{color:#93A399;font-size:13.5px;font-weight:300;margin:0 0 22px;line-height:1.65;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;}
+  .kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#7E8F84;display:block;margin-bottom:5px;}
+  .kpi .kv{font-size:clamp(21px,3.2vw,28px);font-weight:700;color:#93D6DE;
+    letter-spacing:-0.03em;display:block;line-height:1.1;}
+  .kpi .kn{font-size:12px;color:#B9C6BC;display:block;margin-top:6px;
+    font-weight:300;line-height:1.5;}
+
+  /* ===== 이동 바 ===== */
+  nav.jump{position:sticky;top:0;z-index:40;margin:0 -18px;padding:0 18px;
+    background:rgba(220,226,219,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.jump .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.jump .row::-webkit-scrollbar{display:none;}
+  nav.jump a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    padding:6px 11px;border-radius:2px;text-decoration:none;}
+  nav.jump a.now{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+
+  /* ===== 섹션 ===== */
+  .sec{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:56px;}
+  .sec:last-of-type{border-bottom:0;}
+  .step-no{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .step-no .num{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:var(--kelp);width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-no .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--muted);}
+  .step-no .day{margin-left:auto;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.1em;color:var(--kelp);background:var(--kelp-wash);
+    border:1px solid var(--kelp-line);padding:3px 9px;border-radius:2px;}
+  .sec h2{font-size:clamp(22px,3.4vw,29px);font-weight:600;letter-spacing:-0.03em;
+    line-height:1.34;margin:0 0 14px;max-width:30ch;}
+  .sec h3{font-size:17.5px;font-weight:600;letter-spacing:-0.02em;margin:30px 0 10px;}
+  .sec > p{max-width:70ch;color:var(--ink2);margin:0 0 16px;}
+  .sec strong,.sec b{font-weight:600;color:var(--ink);}
+  .sec code{font-family:var(--mono);font-size:0.86em;background:var(--surface2);
+    border:1px solid var(--hair);padding:1px 5px;border-radius:2px;}
+
+  .plain{background:var(--surface2);border-left:3px solid var(--kelp);
+    padding:14px 17px;margin:0 0 20px;border-radius:0 2px 2px 0;max-width:74ch;}
+  .plain p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;}
+  .plain p + p{margin-top:10px;}
+  .plain b{color:var(--kelp);font-weight:600;}
+
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:20px 16px 16px;margin:20px 0 12px;}
+  .fig-t{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--kelp);margin:0 0 16px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fig.wide svg{min-width:640px;}
+  .fig-c{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:300;
+    line-height:1.65;padding-top:12px;border-top:1px solid var(--hair);}
+  .fig-c b{color:var(--ink);font-weight:600;}
+
+  .sb{fill:#fff;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-k{fill:#DDEDEF;stroke:#15666E;stroke-width:2;}
+  .sb-b{fill:#F3DFE2;stroke:#D9A8B0;stroke-width:1.5;}
+  .sb-a{fill:#F5EAD0;stroke:#DCC79B;stroke-width:1.5;}
+  .sb-g{fill:#EFF3EC;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-d{fill:#fff;stroke:#15666E;stroke-width:1.6;stroke-dasharray:5 4;}
+  .st{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#131C18;
+    text-anchor:middle;letter-spacing:-0.3px;}
+  .st-s{font-family:var(--sans);font-size:11.5px;font-weight:400;fill:#5F6E66;text-anchor:middle;}
+  .st-k{fill:#15666E;} .st-b{fill:#8C2F3E;} .st-a{fill:#8F6209;}
+  .sm{font-family:var(--mono);font-size:12px;fill:#131C18;text-anchor:middle;font-weight:500;}
+  .sm-s{font-family:var(--mono);font-size:10.5px;fill:#5F6E66;text-anchor:middle;}
+  .st-m{font-family:var(--mono);font-size:11px;fill:#8A968F;text-anchor:middle;letter-spacing:0.5px;}
+  .sl{stroke:#8A968F;stroke-width:1.6;fill:none;}
+  .sl-k{stroke:#15666E;stroke-width:2;fill:none;}
+  .sl-a{stroke:#8F6209;stroke-width:1.8;fill:none;}
+  .sl-d{stroke:#8A968F;stroke-width:1.4;fill:none;stroke-dasharray:4 4;}
+  .sa{fill:#8A968F;} .sa-k{fill:#15666E;} .sa-a{fill:#8F6209;}
+  .dot-k{fill:#15666E;} .dot-a{fill:#C99A2E;} .dot-b{fill:#8C2F3E;}
+
+  /* ===== 표 ===== */
+  .tw{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  .tw.wide table{min-width:560px;}
+  thead th{background:var(--ink);color:#E8EFE7;text-align:left;font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:11px 13px;}
+  tbody td{padding:11px 13px;border-top:1px solid var(--hair);vertical-align:top;
+    color:var(--ink2);line-height:1.62;}
+  tbody tr:nth-child(even) td{background:var(--surface2);}
+  td.hd{font-weight:600;color:var(--ink);}
+  td.mn{font-family:var(--mono);font-size:12.5px;}
+  td.ok{color:var(--kelp);font-weight:600;}
+  td.no{color:var(--berry);font-weight:600;}
+  td.wa{color:var(--amber);font-weight:600;}
+  td.fill{font-family:var(--mono);color:var(--faint);}
+
+  .note{background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .note p{margin:0;font-size:14px;color:#5C440C;line-height:1.72;}
+  .note p + p{margin-top:9px;}
+  .note b{font-weight:600;}
+  .note .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .alert{background:var(--berry-wash);border:1px solid var(--berry-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .alert p{margin:0;font-size:14px;color:#6B2430;line-height:1.72;}
+  .alert p + p{margin-top:9px;}
+  .alert b{font-weight:600;}
+  .alert .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+
+  /* ===== 카드 묶음 ===== */
+  .cards{display:grid;gap:12px;margin:18px 0 8px;}
+  @media(min-width:680px){.cards.two{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:15px 17px;}
+  .card .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--kelp);display:block;margin-bottom:7px;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;}
+
+  /* ===== 요일 할 일 ===== */
+  .todo{list-style:none;margin:20px 0 8px;padding:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .todo li + li{border-top:1px solid var(--hair);}
+  .todo label{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start;
+    padding:15px 16px;cursor:pointer;font-size:14.5px;line-height:1.65;color:var(--ink2);min-height:54px;}
+  .todo input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:1px 0 0;
+    border:1.5px solid var(--line);border-radius:2px;background:#fff;
+    display:grid;place-content:center;cursor:pointer;}
+  .todo input::after{content:"✓";font-size:13px;font-weight:700;color:#fff;transform:scale(0);}
+  .todo input:checked{background:var(--kelp);border-color:var(--kelp);}
+  .todo input:checked::after{transform:scale(1);}
+  .todo input:focus-visible{outline:2px solid var(--kelp);outline-offset:2px;}
+  .todo input:checked ~ .tt{color:var(--faint);text-decoration:line-through;}
+  .todo .tt b{color:var(--ink);font-weight:600;}
+
+  /* ===== 문제 ===== */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:15px 17px;margin:12px 0;}
+  .q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--kelp);
+    letter-spacing:0.12em;}
+  .q > p{margin:6px 0 0;font-size:15.5px;color:var(--ink);line-height:1.7;}
+  .q details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;}
+  .q summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;
+    font-weight:600;color:var(--kelp);letter-spacing:0.06em;padding:3px 0;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";}
+  .q details[open] summary::before{content:"− ";}
+  .q .ans{margin-top:9px;background:var(--kelp-wash);border-radius:2px;padding:12px 14px;
+    font-size:14px;color:var(--ink2);line-height:1.7;}
+  .q .ans b{color:var(--kelp);font-weight:600;}
+
+  /* ===== 설명 대본 ===== */
+  .script{background:var(--surface);border:1px solid var(--kelp-line);border-radius:3px;
+    padding:16px 18px;margin:18px 0 8px;}
+  .script .row{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px;
+    color:var(--ink2);line-height:1.7;}
+  .script .row + .row{margin-top:11px;padding-top:11px;border-top:1px solid var(--hair);}
+  .script .s{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--kelp);
+    font-weight:600;padding-top:4px;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:2px;padding:7px 14px;margin-top:14px;letter-spacing:0.04em;}
+
+  /* ===== 주차 목록 (허브) ===== */
+  .wlist{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;}
+  a.wk{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p" "d d";
+    gap:2px 14px;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--kelp);border-radius:3px;padding:15px 17px;
+    text-decoration:none;color:var(--ink);}
+  a.wk .n{grid-area:n;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:0.12em;color:var(--kelp);}
+  a.wk .t{grid-area:t;font-size:17px;font-weight:600;letter-spacing:-0.02em;}
+  a.wk .d{grid-area:d;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300;}
+  a.wk .p{grid-area:p;align-self:center;font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--hair);border-radius:2px;padding:4px 9px;white-space:nowrap;}
+  a.wk .p.done{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+  a.wk .p.ing{color:var(--amber);background:var(--amber-wash);border-color:var(--amber-line);}
+  .wk.soon{border-left-color:var(--line);opacity:.62;pointer-events:none;}
+  .wk.soon .n,.wk.soon .t{color:var(--muted);}
+
+  /* ===== 진행 막대 ===== */
+  .bar{height:7px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:12px;
+    border:1px solid var(--line);}
+  .bar i{display:block;height:100%;background:var(--kelp);width:0;transition:width .3s;}
+
+  /* ===== 페이지 이동 ===== */
+  .pager{display:flex;gap:9px;margin:26px 0 0;}
+  .pager a{flex:1;text-align:center;font-size:13.5px;font-weight:600;text-decoration:none;
+    color:var(--ink2);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;padding:14px 8px;}
+  .pager a.main{background:var(--kelp);border-color:var(--kelp);color:#fff;}
+  footer{padding:26px 0 10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:0.03em;line-height:1.8;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  /* 단원 집중 문서 전용 */
+  .fillin{background:#fff;border:1px dashed var(--line);border-radius:3px;
+    padding:13px 15px;margin:16px 0;font-size:14.5px;color:var(--muted);}
+  .fillin b{color:var(--ink);}
+  .two-col{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+  @media(min-width:620px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--kelp);
+    border-radius:2px;padding:13px 15px;font-size:14.5px;color:var(--ink2);}
+  .mini h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .mini p{margin:0;}
+  .sl-b{stroke:#8C2F3E;stroke-width:2;fill:none;}
+
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 17px;margin:12px 0}
+  .qbox .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--key);letter-spacing:.1em}
+  .qbox .qt{margin:7px 0 0;font-size:16px;line-height:1.68}
+  .qbox code{font-family:var(--mono);font-size:.9em;background:var(--surface2);border:1px solid var(--hair);
+    padding:1px 5px;border-radius:2px}
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+  .opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:inherit;
+    font-size:15px;color:var(--ink2);cursor:pointer;min-height:46px}
+  .opt .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+  .opt:active{background:var(--surface2)}
+  .opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.ok .n{color:var(--good)}
+  .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.no .n{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .sa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sa input{flex:1 1 180px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .sa input:focus{outline:2px solid var(--kline);outline-offset:-1px}
+  .sa button{flex:0 0 auto;padding:11px 18px;border:0;border-radius:3px;background:var(--key);color:#fff;
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sa input.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+  .sa input.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .exp{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2);
+    line-height:1.7;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--key)}
+  .exp .ans{font-family:var(--mono);font-size:13px;color:var(--key);display:block;margin-bottom:5px}
+
+  .wkfoot{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;
+    background:var(--surface2);border-radius:3px;font-size:14px;color:var(--muted)}
+  .wkfoot b{font-family:var(--mono);color:var(--key)}
+  .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:0}
+
+  .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
+    background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
+  .score b{font-family:var(--mono);color:var(--key);font-size:16px}
+  .bar{height:5px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .toc h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.9}
+  .toc ol b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <p class="kicker">중2 기술·가정 · Ⅳ단원 · 개념 정리 + 문제 20</p>
+  <h1>기술과 발명</h1>
+  <p class="lede">
+    이 단원은 외울 것이 많아 보이지만, 사실 <b>질문 세 개</b>에 답하는 단원입니다 —
+    <b>기술이란 무엇인가, 기술은 어디로 가고 있는가, 새로운 것은 어떻게 만드는가.</b>
+    용어는 그 질문에 답하다 보면 자연스럽게 따라옵니다.
+  </p>
+  <div class="metaline">
+    <span>교과서 <b>130 ~ 169쪽</b></span>
+    <span>도식 <b>7장</b></span>
+    <span>문제 <b>20개</b></span>
+    <span>내 점수 <b class="sv">0 / 20</b></span>
+  </div>
+
+  <div class="toc">
+    <h4>교과서 목차</h4>
+    <ol>
+      <li><b>기술의 세계</b> (130)<br>1 기술의 이해 (132) · 2 기술의 발달과 미래 사회 (134) · 3 기술의 표준화와 적정 기술 (138)</li>
+      <li><b>기술적 문제 해결과 발명</b> (146)<br>1 기술적 문제 해결의 이해 (148) · 2 발명과 지식 재산권 (158)</li>
+    </ol>
+  </div>
+</header>
+
+<nav class="jump"><div class="row">
+  <a href="#what">1 기술이란</a>
+  <a href="#area">2 기술의 영역</a>
+  <a href="#future">3 발달과 미래</a>
+  <a href="#std">4 표준화</a>
+  <a href="#apt">5 적정 기술</a>
+  <a href="#solve">6 문제 해결</a>
+  <a href="#invent">7 발명 기법</a>
+  <a href="#ip">8 지식 재산권</a>
+  <a href="#quiz">문제 20</a>
+</div></nav>
+
+<section class="sec" id="what">
+  <div class="step-no"><span class="num">1</span><span class="lbl">출발점</span></div>
+  <h2>기술이란 무엇인가</h2>
+
+  <p><b>기술은 사람이 불편한 것을 편하게 만들려고 하는 모든 활동</b>입니다.
+  거창한 기계만 기술이 아닙니다. <b>지식 + 도구 + 방법</b>을 써서 생활을 낫게 만들면 전부 기술입니다.</p>
+
+  <div class="fig">
+    <p class="fig-t">도식 1 · 기술이 생겨나는 순서</p>
+    <svg viewBox="0 0 420 164" role="img" aria-label="필요에서 출발해 기술이 만들어지고 생활이 바뀌는 흐름">
+      <rect class="sb" x="8" y="14" width="120" height="44" rx="3"/>
+      <text class="st-s" x="68" y="34">불편함</text>
+      <text class="sm-s" x="68" y="50">무겁다 · 느리다</text>
+      <path class="sl-k" d="M128 36 L152 36"/><polygon class="sa-k" points="152,30 162,36 152,42"/>
+      <rect class="sb-k" x="162" y="14" width="120" height="44" rx="3"/>
+      <text class="st-s st-k" x="222" y="34">기술</text>
+      <text class="sm-s" x="222" y="50">지식 · 도구 · 방법</text>
+      <path class="sl-k" d="M282 36 L306 36"/><polygon class="sa-k" points="306,30 316,36 306,42"/>
+      <rect class="sb-a" x="316" y="14" width="96" height="44" rx="3"/>
+      <text class="st-s st-a" x="364" y="34">생활 변화</text>
+      <text class="sm-s" x="364" y="50">편리해짐</text>
+
+      <rect class="sb-b" x="90" y="88" width="240" height="40" rx="3"/>
+      <text class="st-s st-b" x="210" y="112">그런데 새로운 불편함도 생깁니다</text>
+      <path class="sl-d" d="M364 58 C400 90, 340 110, 332 108"/>
+      <path class="sl-d" d="M90 108 C40 104, 36 70, 60 58"/>
+      <text class="st-m" x="210" y="152">기술은 이 고리를 끝없이 돕니다 — 그래서 <tspan font-weight="600">기술에는 끝이 없습니다</tspan></text>
+    </svg>
+    <p class="fig-c">교과서가 말하는 기술의 특성 세 가지도 이 그림에서 나옵니다 —
+    새로 만들어서 <b>혁신성</b>, 여럿이 함께 해서 <b>협동성</b>, 없던 것을 떠올려서 <b>창조성</b>.</p>
+  </div>
+</section>
+
+<section class="sec" id="area">
+  <div class="step-no"><span class="num">2</span><span class="lbl">분류</span></div>
+  <h2>기술의 다섯 영역</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 2 · 무엇을 다루느냐로 나눕니다</p>
+    <svg viewBox="0 0 420 214" role="img" aria-label="제조 건설 수송 통신 생명 다섯 가지 기술 영역">
+      <rect class="sb-k" x="8" y="12" width="128" height="58" rx="3"/>
+      <text class="st-s st-k" x="72" y="34">제조 기술</text>
+      <text class="sm-s" x="72" y="52">물건을 만든다</text>
+      <rect class="sb-k" x="146" y="12" width="128" height="58" rx="3"/>
+      <text class="st-s st-k" x="210" y="34">건설 기술</text>
+      <text class="sm-s" x="210" y="52">집 · 다리 · 길</text>
+      <rect class="sb-k" x="284" y="12" width="128" height="58" rx="3"/>
+      <text class="st-s st-k" x="348" y="34">수송 기술</text>
+      <text class="sm-s" x="348" y="52">사람 · 물건 이동</text>
+
+      <rect class="sb-k" x="78" y="80" width="128" height="58" rx="3"/>
+      <text class="st-s st-k" x="142" y="102">정보 통신 기술</text>
+      <text class="sm-s" x="142" y="120">소식을 주고받는다</text>
+      <rect class="sb-k" x="216" y="80" width="128" height="58" rx="3"/>
+      <text class="st-s st-k" x="280" y="102">생명 기술</text>
+      <text class="sm-s" x="280" y="120">생물을 이용한다</text>
+
+      <rect class="sb-a" x="8" y="152" width="404" height="50" rx="3"/>
+      <text class="st-s st-a" x="210" y="172">스마트폰 하나에 다섯 영역이 다 들어 있습니다</text>
+      <text class="sm-s" x="210" y="190">공장에서 만들고(제조) · 통신으로 연결되고(정보 통신) · 배달되어 옵니다(수송)</text>
+    </svg>
+    <p class="fig-c">외울 때는 <b>“무엇을 다루는 기술인가”</b>로 물어보면 됩니다.
+    물건이면 제조, 공간이면 건설, 이동이면 수송, 정보면 통신, 생물이면 생명입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="future">
+  <div class="step-no"><span class="num">3</span><span class="lbl">흐름</span></div>
+  <h2>기술의 발달과 미래 사회</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 3 · 산업 혁명 네 번</p>
+    <svg viewBox="0 0 420 206" role="img" aria-label="1차에서 4차까지 산업 혁명의 핵심 기술">
+      <rect class="sb" x="8" y="12" width="404" height="40" rx="3"/>
+      <text class="sm-s" x="36" y="30">1차</text>
+      <text class="st-s" x="222" y="30">증기 기관 — 기계가 사람의 <tspan font-weight="600">힘</tspan>을 대신함</text>
+      <text class="sm-s" x="222" y="46">18세기 · 공장이 생김</text>
+      <rect class="sb" x="8" y="58" width="404" height="40" rx="3"/>
+      <text class="sm-s" x="36" y="76">2차</text>
+      <text class="st-s" x="222" y="76">전기 — 대량 생산이 시작됨</text>
+      <text class="sm-s" x="222" y="92">19~20세기 · 컨베이어 벨트</text>
+      <rect class="sb" x="8" y="104" width="404" height="40" rx="3"/>
+      <text class="sm-s" x="36" y="122">3차</text>
+      <text class="st-s" x="222" y="122">컴퓨터와 인터넷 — 정보가 연결됨</text>
+      <text class="sm-s" x="222" y="138">20세기 후반 · 자동화</text>
+      <rect class="sb-k" x="8" y="150" width="404" height="46" rx="3"/>
+      <text class="sm-s" x="36" y="170">4차</text>
+      <text class="st-s st-k" x="222" y="170">인공지능 · 사물인터넷 · 빅데이터 — 기계가 <tspan font-weight="600">판단</tspan>함</text>
+      <text class="sm-s" x="222" y="188">지금 · 사람의 ‘머리’를 돕는 단계</text>
+    </svg>
+    <p class="fig-c">네 번을 한 줄로 외우면 — <b>힘 → 대량 → 연결 → 판단</b>입니다.
+    기계가 대신해 주는 것이 <b>근육에서 머리로</b> 옮겨 온 과정입니다.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="mini"><h4>미래 기술 몇 가지</h4>
+      <p><b>인공지능(AI)</b> 스스로 배우고 판단 · <b>사물인터넷(IoT)</b> 물건끼리 연결 ·
+      <b>빅데이터</b> 엄청난 자료에서 규칙 찾기 · <b>3D 프린팅</b> 설계도대로 쌓아 만들기 ·
+      <b>자율주행</b> 사람 없이 운전 · <b>가상현실(VR)</b> 없는 공간을 있는 것처럼</p></div>
+    <div class="mini"><h4>기술의 양면성</h4>
+      <p>같은 기술이 <b>도움도 되고 해도 됩니다.</b>
+      자동차는 빠르게 이동하게 해 주지만 사고와 매연을 냅니다.
+      그래서 기술에는 반드시 <b>책임</b>이 따라붙습니다.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="std">
+  <div class="step-no"><span class="num">4</span><span class="lbl">약속</span></div>
+  <h2>표준화 — 규격을 하나로 맞추는 약속</h2>
+
+  <p>충전기를 아무 거나 꽂아도 맞고, A4 종이를 어느 가게에서 사도 같은 크기인 이유가 <b>표준화</b>입니다.
+  <b>여러 사람이 같은 규격을 쓰기로 약속</b>해 둔 것입니다.</p>
+
+  <div class="fig">
+    <p class="fig-t">도식 4 · 표준이 없을 때와 있을 때</p>
+    <svg viewBox="0 0 420 184" role="img" aria-label="규격이 제각각일 때와 통일됐을 때의 차이">
+      <rect class="sb" x="8" y="12" width="194" height="128" rx="3"/>
+      <text class="st-s st-b" x="105" y="34">표준이 없으면</text>
+      <rect class="sb-b" x="26" y="48" width="48" height="26" rx="2"/>
+      <rect class="sb-b" x="86" y="44" width="34" height="34" rx="2"/>
+      <rect class="sb-b" x="132" y="52" width="56" height="20" rx="2"/>
+      <text class="sm-s" x="105" y="104">모양이 제각각</text>
+      <text class="sm-s" x="105" y="124">바꿔 쓸 수 없다</text>
+
+      <rect class="sb" x="218" y="12" width="194" height="128" rx="3"/>
+      <text class="st-s st-k" x="315" y="34">표준이 있으면</text>
+      <rect class="sb-k" x="238" y="48" width="48" height="26" rx="2"/>
+      <rect class="sb-k" x="292" y="48" width="48" height="26" rx="2"/>
+      <rect class="sb-k" x="346" y="48" width="48" height="26" rx="2"/>
+      <text class="sm-s" x="315" y="104">크기가 같다</text>
+      <text class="sm-s" x="315" y="124">서로 바꿔 쓸 수 있다 = 호환</text>
+
+      <text class="st-m" x="210" y="170">표준화의 가장 큰 이익은 <tspan font-weight="600">호환성</tspan> — 서로 바꿔 끼울 수 있다는 것</text>
+    </svg>
+    <p class="fig-c">우리나라 표준은 <b>KS</b>, 국제 표준은 <b>ISO</b>라고 합니다.
+    표준화를 하면 <b>대량 생산이 쉬워지고, 값이 싸지고, 고장 난 부품만 바꿀 수</b> 있습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="apt">
+  <div class="step-no"><span class="num">5</span><span class="lbl">배려</span></div>
+  <h2>적정 기술 — 그곳에 꼭 맞는 기술</h2>
+
+  <p><b>최신 기술이 늘 좋은 기술은 아닙니다.</b>
+  전기가 안 들어오는 마을에 최신 전기냉장고를 주면 쓸 수가 없습니다.
+  그 지역의 <b>환경·경제·문화에 맞게</b> 만든 기술을 <b>적정 기술</b>이라고 합니다.</p>
+
+  <div class="fig">
+    <p class="fig-t">도식 5 · 적정 기술이 갖춰야 할 조건</p>
+    <svg viewBox="0 0 420 192" role="img" aria-label="적정 기술의 네 가지 조건과 사례">
+      <rect class="sb-k" x="8" y="12" width="194" height="46" rx="3"/>
+      <text class="st-s st-k" x="105" y="32">값이 싸다</text>
+      <text class="sm-s" x="105" y="48">그 지역 사람이 살 수 있게</text>
+      <rect class="sb-k" x="218" y="12" width="194" height="46" rx="3"/>
+      <text class="st-s st-k" x="315" y="32">쓰기 쉽다</text>
+      <text class="sm-s" x="315" y="48">특별한 교육 없이</text>
+      <rect class="sb-k" x="8" y="66" width="194" height="46" rx="3"/>
+      <text class="st-s st-k" x="105" y="86">고치기 쉽다</text>
+      <text class="sm-s" x="105" y="102">그 지역 재료로</text>
+      <rect class="sb-k" x="218" y="66" width="194" height="46" rx="3"/>
+      <text class="st-s st-k" x="315" y="86">환경을 해치지 않는다</text>
+      <text class="sm-s" x="315" y="102">전기가 없어도 되게</text>
+
+      <rect class="sb-a" x="8" y="126" width="404" height="56" rx="3"/>
+      <text class="st-s st-a" x="210" y="146">대표 사례</text>
+      <text class="sm-s" x="210" y="164">라이프스트로(빨대 정수기) · 항아리 냉장고 · 큐드럼(굴리는 물통)</text>
+      <text class="sm-s" x="210" y="178">페트병 전구 · 플레이 펌프</text>
+    </svg>
+    <p class="fig-c"><b>항아리 냉장고</b>는 전기 없이 항아리 두 개 사이에 젖은 모래를 넣어 만듭니다.
+    물이 증발하면서 열을 가져가 안이 시원해집니다 — <b>과학의 증발 원리</b>를 그대로 쓴 것입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="solve">
+  <div class="step-no"><span class="num">6</span><span class="lbl">과정</span></div>
+  <h2>기술적 문제 해결 — 네 단계</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 6 · 문제 해결의 흐름</p>
+    <svg viewBox="0 0 420 238" role="img" aria-label="문제 확인 해결 방안 탐색 실현 평가의 네 단계">
+      <rect class="sb-k" x="8" y="12" width="404" height="44" rx="3"/>
+      <text class="st-s st-k" x="210" y="32">① 문제 확인</text>
+      <text class="sm-s" x="210" y="48">무엇이 불편한가 · 조건은 무엇인가</text>
+      <path class="sl-k" d="M210 56 L210 68"/><polygon class="sa-k" points="204,68 210,78 216,68"/>
+      <rect class="sb" x="8" y="80" width="404" height="44" rx="3"/>
+      <text class="st-s" x="210" y="100">② 해결 방안 탐색</text>
+      <text class="sm-s" x="210" y="116">아이디어를 많이 내고(확산) → 가장 좋은 것을 고름(수렴)</text>
+      <path class="sl-k" d="M210 124 L210 136"/><polygon class="sa-k" points="204,136 210,146 216,136"/>
+      <rect class="sb" x="8" y="148" width="404" height="44" rx="3"/>
+      <text class="st-s" x="210" y="168">③ 실현 (제작)</text>
+      <text class="sm-s" x="210" y="184">설계도대로 만들어 본다</text>
+      <path class="sl-k" d="M210 192 L210 204"/><polygon class="sa-k" points="204,204 210,214 216,204"/>
+      <rect class="sb-a" x="8" y="216" width="404" height="20" rx="3"/>
+      <text class="sm-s" x="210" y="230">④ 평가 — 잘 되었나? 안 되면 ①로 돌아갑니다</text>
+    </svg>
+    <p class="fig-c">②단계가 핵심입니다. <b>먼저 많이 내고, 그다음에 고릅니다.</b>
+    아이디어를 내는 동안에는 <b>비판하지 않는 것</b>이 브레인스토밍의 규칙입니다.
+    평가하면서 내면 좋은 생각이 나오다 말기 때문입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="invent">
+  <div class="step-no"><span class="num">7</span><span class="lbl">기법</span></div>
+  <h2>발명 기법 — 없던 것을 만드는 일곱 가지 방법</h2>
+
+  <p>발명은 번뜩이는 천재만 하는 것이 아닙니다.
+  <b>이미 있는 것을 조금 바꾸는 규칙</b>이 정해져 있습니다.</p>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>기법</th><th>어떻게</th><th>예</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">더하기</td><td>두 가지를 합친다</td><td>지우개 달린 연필 · 카메라 달린 전화기</td></tr>
+      <tr><td class="hd">빼기</td><td>있던 것을 뺀다</td><td>선 없는 이어폰 · 씨 없는 수박</td></tr>
+      <tr><td class="hd">크기 바꾸기</td><td>크게 또는 작게</td><td>대형 TV · 미니 선풍기</td></tr>
+      <tr><td class="hd">모양 바꾸기</td><td>생김새를 바꾼다</td><td>구부러지는 빨대 · 둥근 모서리 책상</td></tr>
+      <tr><td class="hd">재료 바꾸기</td><td>다른 재료로 만든다</td><td>종이 빨대 · 플라스틱 안경테</td></tr>
+      <tr><td class="hd">반대로 하기</td><td>거꾸로 생각한다</td><td>거꾸로 세우는 케첩 통 · 양면 지퍼</td></tr>
+      <tr><td class="hd">용도 바꾸기</td><td>다른 데 쓴다</td><td>포스트잇(잘 안 붙는 접착제를 메모지에)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="plain">
+    <p><b>포스트잇 이야기가 이 단원의 핵심입니다.</b>
+    원래는 <b>실패한 접착제</b>였습니다. 잘 안 붙어서 쓸모없다고 여겨졌지만,
+    <b>“잘 안 붙는 게 오히려 좋은 데가 어디일까?”</b>라고 물으면서 메모지가 되었습니다.
+    발명은 새 물건을 찾는 일이 아니라 <b>새로운 쓸모를 찾는 일</b>일 때가 많습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="ip">
+  <div class="step-no"><span class="num">8</span><span class="lbl">보호</span></div>
+  <h2>지식 재산권 — 생각도 재산입니다</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 7 · 지식 재산권의 갈래</p>
+    <svg viewBox="0 0 420 214" role="img" aria-label="산업재산권과 저작권으로 나뉘는 지식 재산권">
+      <rect class="sb-a" x="110" y="10" width="200" height="36" rx="3"/>
+      <text class="st-s st-a" x="210" y="33">지식 재산권</text>
+      <path class="sl-k" d="M160 46 L110 70"/><polygon class="sa-k" points="112,64 104,74 110,62"/>
+      <path class="sl-k" d="M260 46 L312 70"/><polygon class="sa-k" points="310,62 318,74 306,70"/>
+
+      <rect class="sb-k" x="8" y="76" width="194" height="36" rx="3"/>
+      <text class="st-s st-k" x="105" y="99">산업재산권</text>
+      <rect class="sb-k" x="218" y="76" width="194" height="36" rx="3"/>
+      <text class="st-s st-k" x="315" y="99">저작권</text>
+
+      <rect class="sb" x="8" y="120" width="194" height="80" rx="3"/>
+      <text class="sm-s" x="105" y="140">특허 — 새로운 발명</text>
+      <text class="sm-s" x="105" y="158">실용신안 — 작은 개선</text>
+      <text class="sm-s" x="105" y="176">디자인 — 모양</text>
+      <text class="sm-s" x="105" y="194">상표 — 이름과 로고</text>
+
+      <rect class="sb" x="218" y="120" width="194" height="80" rx="3"/>
+      <text class="sm-s" x="315" y="144">소설 · 그림 · 음악</text>
+      <text class="sm-s" x="315" y="162">사진 · 영상 · 프로그램</text>
+      <text class="sm-s" x="315" y="186">만든 순간 바로 생깁니다</text>
+    </svg>
+    <p class="fig-c">가장 큰 차이 — <b>산업재산권은 등록해야 생기고, 저작권은 만든 순간 자동으로 생깁니다.</b>
+    그래서 발명은 <b>먼저 출원한 사람</b>이 권리를 갖습니다.</p>
+  </div>
+
+  <div class="alert"><span class="lb">특허가 되려면</span>
+    <p>세 가지를 모두 만족해야 합니다 —
+    <b>신규성</b>(세상에 없던 것) · <b>진보성</b>(기존 것보다 나아진 것) · <b>산업상 이용 가능성</b>(실제로 만들어 쓸 수 있는 것).
+    아무리 기발해도 <b>이미 있던 것</b>이거나 <b>만들 수 없는 것</b>이면 특허가 되지 않습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="quiz">
+  <div class="step-no"><span class="num">9</span><span class="lbl">확인</span></div>
+  <h2>문제 20개</h2>
+  <p>선택지를 누르면 바로 채점되고 해설이 열립니다. 단답형은 답을 쓰고 <b>확인</b>을 누릅니다.
+  기록은 이 기기에만 저장됩니다.</p>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="score">맞힌 개수 <b class="sv">0 / 20</b><span id="doneCount">0문제 풀었습니다</span>
+    <button class="reset" id="resetAll">기록 지우기</button></div>
+
+<div class="qbox" id="t4q1" data-type="mc" data-a="0">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">기술을 가장 알맞게 설명한 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>사람이 생활을 더 편리하게 하려고 지식·도구·방법을 활용하는 모든 활동</span></button><button class="opt" type="button"><span class="n">②</span><span>공장에서 기계로 물건을 만드는 일만을 가리키는 말</span></button><button class="opt" type="button"><span class="n">③</span><span>과학자가 실험실에서 새로운 사실을 밝혀내는 일</span></button><button class="opt" type="button"><span class="n">④</span><span>컴퓨터와 관련된 일을 통틀어 부르는 말</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>기술은 거창한 기계만이 아니라 <b>불편한 것을 편하게 만들려는 모든 활동</b>입니다. 지식·도구·방법이 함께 쓰입니다.</div>
+</div>
+<div class="qbox" id="t4q2" data-type="mc" data-a="0">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">기술의 특성 중 <b>협동성</b>에 해당하는 설명은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>여러 사람이 함께 힘을 모아야 이루어진다</span></button><button class="opt" type="button"><span class="n">②</span><span>전에 없던 새로운 것을 만들어 낸다</span></button><button class="opt" type="button"><span class="n">③</span><span>기존의 것을 끊임없이 개선해 나간다</span></button><button class="opt" type="button"><span class="n">④</span><span>자연의 법칙을 발견해 낸다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>기술의 특성은 <b>혁신성(끊임없이 나아짐) · 협동성(여럿이 함께) · 창조성(없던 것을 만듦)</b>입니다. 자연 법칙을 발견하는 것은 과학입니다.</div>
+</div>
+<div class="qbox" id="t4q3" data-type="mc" data-a="0">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">다리와 터널을 만드는 일은 어떤 기술 영역에 속하는가?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>건설 기술</span></button><button class="opt" type="button"><span class="n">②</span><span>제조 기술</span></button><button class="opt" type="button"><span class="n">③</span><span>수송 기술</span></button><button class="opt" type="button"><span class="n">④</span><span>생명 기술</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>공간과 구조물을 만드는 것이 건설 기술입니다. 물건을 만들면 제조, 이동시키면 수송입니다.</div>
+</div>
+<div class="qbox" id="t4q4" data-type="mc" data-a="0">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">기술의 영역과 사례를 바르게 짝지은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>생명 기술 — 품종 개량</span></button><button class="opt" type="button"><span class="n">②</span><span>제조 기술 — 지하철 운행</span></button><button class="opt" type="button"><span class="n">③</span><span>수송 기술 — 스마트폰 제작</span></button><button class="opt" type="button"><span class="n">④</span><span>건설 기술 — 백신 개발</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>생물을 이용하는 것이 생명 기술입니다. 지하철 운행은 수송, 스마트폰 제작은 제조, 백신 개발은 생명 기술입니다.</div>
+</div>
+<div class="qbox" id="t4q5" data-type="mc" data-a="0">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">1차 산업 혁명을 이끈 핵심 기술은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>증기 기관</span></button><button class="opt" type="button"><span class="n">②</span><span>전기</span></button><button class="opt" type="button"><span class="n">③</span><span>컴퓨터와 인터넷</span></button><button class="opt" type="button"><span class="n">④</span><span>인공지능</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>1차는 증기 기관(힘), 2차는 전기(대량 생산), 3차는 컴퓨터와 인터넷(연결), 4차는 인공지능(판단)입니다. <b>힘 → 대량 → 연결 → 판단</b>으로 기억하세요.</div>
+</div>
+<div class="qbox" id="t4q6" data-type="mc" data-a="0">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">4차 산업 혁명의 특징으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>인공지능·사물인터넷·빅데이터로 기계가 스스로 판단한다</span></button><button class="opt" type="button"><span class="n">②</span><span>증기의 힘으로 기계를 움직인다</span></button><button class="opt" type="button"><span class="n">③</span><span>전기를 이용해 대량 생산을 시작한다</span></button><button class="opt" type="button"><span class="n">④</span><span>처음으로 공장이 생겨난다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>기계가 사람의 <b>근육</b>을 대신하던 단계를 지나, 이제 <b>머리(판단)</b>를 돕는 단계입니다.</div>
+</div>
+<div class="qbox" id="t4q7" data-type="mc" data-a="0">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">기술의 양면성을 보여 주는 예로 가장 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>자동차는 이동을 편리하게 했지만 사고와 대기 오염을 일으켰다</span></button><button class="opt" type="button"><span class="n">②</span><span>자동차는 사람들의 이동 시간을 크게 줄여 주었다</span></button><button class="opt" type="button"><span class="n">③</span><span>자동차 공장에서 많은 사람이 일하게 되었다</span></button><button class="opt" type="button"><span class="n">④</span><span>자동차의 성능이 해마다 좋아지고 있다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>양면성은 <b>같은 기술이 도움도 되고 해도 된다</b>는 뜻입니다. 좋은 점만 말하거나 나쁜 점만 말하면 양면성이 아닙니다.</div>
+</div>
+<div class="qbox" id="t4q8" data-type="mc" data-a="0">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">표준화를 통해 얻을 수 있는 가장 큰 이익은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>부품을 서로 바꿔 끼울 수 있는 호환성</span></button><button class="opt" type="button"><span class="n">②</span><span>제품의 디자인이 화려해지는 것</span></button><button class="opt" type="button"><span class="n">③</span><span>제품의 값이 비싸지는 것</span></button><button class="opt" type="button"><span class="n">④</span><span>회사마다 다른 규격을 쓰게 되는 것</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>표준화의 핵심 이익은 <b>호환성</b>입니다. 덕분에 대량 생산이 쉬워지고 값이 싸지며, 고장 난 부품만 갈아 끼울 수 있습니다.</div>
+</div>
+<div class="qbox" id="t4q9" data-type="mc" data-a="0">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">적정 기술의 조건으로 보기 <b>어려운</b> 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>세계에서 가장 앞선 최신 기술을 쓸 것</span></button><button class="opt" type="button"><span class="n">②</span><span>값이 싸서 그 지역 사람이 쓸 수 있을 것</span></button><button class="opt" type="button"><span class="n">③</span><span>특별한 교육 없이도 사용할 수 있을 것</span></button><button class="opt" type="button"><span class="n">④</span><span>그 지역의 재료로 고칠 수 있을 것</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>적정 기술은 <b>최신이 아니라 그곳에 알맞은</b> 기술입니다. 전기가 없는 곳에 최신 전기 제품을 주면 쓸 수 없습니다.</div>
+</div>
+<div class="qbox" id="t4q10" data-type="mc" data-a="0">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">항아리 냉장고가 전기 없이 시원해지는 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>젖은 모래의 물이 증발하면서 열을 가져가기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>항아리가 햇빛을 반사하기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>흙이 차가운 성질을 가지고 있기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>항아리 속 공기가 무겁기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>과학에서 배운 <b>증발</b> 원리입니다. 물이 수증기로 변할 때 주위의 열을 가져가 온도가 내려갑니다.</div>
+</div>
+<div class="qbox" id="t4q11" data-type="mc" data-a="0">
+  <span class="qn">11 · 객관식</span>
+  <p class="qt">기술적 문제 해결 과정의 순서로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>문제 확인 → 해결 방안 탐색 → 실현 → 평가</span></button><button class="opt" type="button"><span class="n">②</span><span>해결 방안 탐색 → 문제 확인 → 평가 → 실현</span></button><button class="opt" type="button"><span class="n">③</span><span>실현 → 평가 → 문제 확인 → 해결 방안 탐색</span></button><button class="opt" type="button"><span class="n">④</span><span>문제 확인 → 실현 → 해결 방안 탐색 → 평가</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>평가에서 문제가 발견되면 다시 <b>처음으로 돌아가</b> 고칩니다. 한 번에 끝나는 과정이 아닙니다.</div>
+</div>
+<div class="qbox" id="t4q12" data-type="mc" data-a="0">
+  <span class="qn">12 · 객관식</span>
+  <p class="qt">브레인스토밍을 할 때 지켜야 할 규칙으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>아이디어를 내는 동안에는 비판하지 않는다</span></button><button class="opt" type="button"><span class="n">②</span><span>좋은 아이디어만 골라서 말한다</span></button><button class="opt" type="button"><span class="n">③</span><span>한 사람씩 완성된 생각만 발표한다</span></button><button class="opt" type="button"><span class="n">④</span><span>현실적으로 가능한 것만 말한다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>비판하면서 아이디어를 내면 좋은 생각이 나오다 맙니다. <b>먼저 많이 내고(확산), 그다음에 고릅니다(수렴).</b></div>
+</div>
+<div class="qbox" id="t4q13" data-type="mc" data-a="0">
+  <span class="qn">13 · 객관식</span>
+  <p class="qt">지우개가 달린 연필은 어떤 발명 기법을 쓴 것인가?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>더하기</span></button><button class="opt" type="button"><span class="n">②</span><span>빼기</span></button><button class="opt" type="button"><span class="n">③</span><span>재료 바꾸기</span></button><button class="opt" type="button"><span class="n">④</span><span>반대로 하기</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>연필과 지우개라는 <b>두 가지를 합친</b> 더하기 기법입니다.</div>
+</div>
+<div class="qbox" id="t4q14" data-type="mc" data-a="0">
+  <span class="qn">14 · 객관식</span>
+  <p class="qt">포스트잇이 만들어진 과정이 보여 주는 것으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>잘 붙지 않는 접착제의 쓸모를 새로 찾아낸 용도 바꾸기</span></button><button class="opt" type="button"><span class="n">②</span><span>전혀 새로운 물질을 처음부터 발명한 것</span></button><button class="opt" type="button"><span class="n">③</span><span>기존 접착제를 더 강하게 만든 것</span></button><button class="opt" type="button"><span class="n">④</span><span>접착제의 재료를 바꾼 것</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>실패한 접착제였지만 <b>“잘 안 붙는 게 오히려 좋은 데가 어디일까?”</b>라고 물어 메모지가 되었습니다. 발명은 새 물건보다 <b>새 쓸모</b>를 찾는 일일 때가 많습니다.</div>
+</div>
+<div class="qbox" id="t4q15" data-type="mc" data-a="0">
+  <span class="qn">15 · 객관식</span>
+  <p class="qt">산업재산권에 해당하지 <b>않는</b> 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>저작권</span></button><button class="opt" type="button"><span class="n">②</span><span>특허권</span></button><button class="opt" type="button"><span class="n">③</span><span>실용신안권</span></button><button class="opt" type="button"><span class="n">④</span><span>상표권</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>산업재산권은 <b>특허·실용신안·디자인·상표</b> 네 가지입니다. 저작권은 따로 구분합니다.</div>
+</div>
+<div class="qbox" id="t4q16" data-type="mc" data-a="0">
+  <span class="qn">16 · 객관식</span>
+  <p class="qt">저작권에 대한 설명으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>작품을 만든 순간 자동으로 생긴다</span></button><button class="opt" type="button"><span class="n">②</span><span>반드시 등록해야만 권리가 생긴다</span></button><button class="opt" type="button"><span class="n">③</span><span>발명품에만 주어지는 권리이다</span></button><button class="opt" type="button"><span class="n">④</span><span>회사만 가질 수 있는 권리이다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>가장 큰 차이입니다 — <b>산업재산권은 등록해야 생기고, 저작권은 만든 순간 자동으로 생깁니다.</b></div>
+</div>
+<div class="qbox" id="t4q17" data-type="sa" data-a="KS|ks|케이에스">
+  <span class="qn">17 · 단답형</span>
+  <p class="qt">우리나라의 국가 표준을 나타내는 기호는 무엇인가? (알파벳 두 글자)</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 KS</span>우리나라 표준은 <b>KS</b>, 국제 표준은 <b>ISO</b>입니다.</div>
+</div>
+<div class="qbox" id="t4q18" data-type="sa" data-a="확산적 사고|확산적사고|확산 사고">
+  <span class="qn">18 · 단답형</span>
+  <p class="qt">아이디어를 평가하지 않고 가능한 한 많이 떠올리는 사고 방식을 무엇이라 하는가?</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 확산적 사고</span>확산적 사고입니다. 반대로 그중에서 가장 좋은 것을 골라내는 것은 <b>수렴적 사고</b>입니다.</div>
+</div>
+<div class="qbox" id="t4q19" data-type="sa" data-a="빼기|빼기 기법">
+  <span class="qn">19 · 단답형</span>
+  <p class="qt">씨 없는 수박은 어떤 발명 기법을 쓴 것인가? (두 글자)</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 빼기</span>있던 것(씨)을 없앤 <b>빼기</b> 기법입니다.</div>
+</div>
+<div class="qbox" id="t4q20" data-type="sa" data-a="신규성">
+  <span class="qn">20 · 단답형</span>
+  <p class="qt">특허를 받기 위한 세 가지 조건 중, 세상에 없던 새로운 것이어야 한다는 조건을 무엇이라 하는가?</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 신규성</span>특허 요건은 <b>신규성·진보성·산업상 이용 가능성</b> 세 가지입니다. 이미 있던 것이거나 만들 수 없는 것은 특허가 되지 않습니다.</div>
+</div>
+
+</section>
+
+<footer>Ⅳ 기술과 발명 · 중2 기술·가정 단원 정리 · 도식 7장 + 문제 20개</footer>
+</div>
+<script>
+(function(){
+  var KEY="tech4_v1";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return{}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function norm(s){return (s||"").replace(/\s+/g,"").replace(/[.,·’'"()]/g,"").toLowerCase();}
+  var total=document.querySelectorAll(".qbox").length;
+
+  function mark(box,right){
+    box.dataset.done="1";
+    box.querySelector(".exp").classList.add("show");
+    var s=load(); s[box.id]=right?1:0; save(s); paint();
+  }
+  document.querySelectorAll(".qbox[data-type=mc]").forEach(function(box){
+    var ans=parseInt(box.dataset.a,10);
+    box.querySelectorAll(".opt").forEach(function(btn,i){
+      btn.addEventListener("click",function(){
+        if(box.dataset.done) return;
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true;
+          if(j===ans) b.classList.add("ok"); else if(j===i) b.classList.add("no");
+        });
+        mark(box, i===ans);
+      });
+    });
+  });
+  document.querySelectorAll(".qbox[data-type=sa]").forEach(function(box){
+    var accept=(box.dataset.a||"").split("|").map(norm);
+    var input=box.querySelector("input"), btn=box.querySelector("button");
+    function check(){
+      if(box.dataset.done) return;
+      var right=accept.indexOf(norm(input.value))>=0;
+      input.classList.add(right?"ok":"no");
+      input.readOnly=true; btn.disabled=true;
+      mark(box,right);
+    }
+    btn.addEventListener("click",check);
+    input.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  });
+
+  function paint(){
+    var s=load(), right=0, done=0;
+    document.querySelectorAll(".qbox").forEach(function(b){
+      if(b.id in s){done++; if(s[b.id]===1) right++;}
+    });
+    document.querySelectorAll(".sv").forEach(function(el){ el.textContent=right+" / "+total; });
+    var d=document.getElementById("doneCount");
+    if(d) d.textContent=done+"문제 풀었습니다";
+    var bar=document.getElementById("bar");
+    if(bar) bar.style.width=(total?done/total*100:0)+"%";
+  }
+  function restore(){
+    var s=load();
+    document.querySelectorAll(".qbox").forEach(function(box){
+      if(!(box.id in s)) return;
+      box.dataset.done="1"; box.querySelector(".exp").classList.add("show");
+      if(box.dataset.type==="mc"){
+        var ans=parseInt(box.dataset.a,10);
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true; if(j===ans) b.classList.add("ok");
+        });
+        if(s[box.id]===0) box.querySelector(".exp").insertAdjacentHTML("afterbegin",
+          '<span class="ans" style="color:var(--bad)">지난번에 틀린 문제입니다</span>');
+      } else {
+        var inp=box.querySelector("input"), bt=box.querySelector("button");
+        inp.value=(box.dataset.a||"").split("|")[0];
+        inp.classList.add(s[box.id]===1?"ok":"no"); inp.readOnly=true; bt.disabled=true;
+      }
+    });
+    paint();
+  }
+  restore();
+  var r=document.getElementById("resetAll");
+  if(r) r.addEventListener("click",function(){
+    if(confirm("이 단원의 문제 기록을 모두 지울까요?")){ save({}); location.reload(); }
+  });
+
+  var links=[].slice.call(document.querySelectorAll("nav.jump a[href^='#']"));
+  if(links.length){
+    var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+    var onScroll=function(){
+      var y=window.scrollY+130,idx=0;
+      secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+      links.forEach(function(a,i){a.classList.toggle("now",i===idx);});
+    };
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  }
+})();
+</script>
+</body>
+</html>

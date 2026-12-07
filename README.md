@@ -86,6 +86,7 @@ GitHub 저장소 → **Settings → Pages → Branch: main, / (root)** 선택 �
 | `history_quest/` | **역사 항해 12주** 중2 한국사 주차별 학습 문서 — [설명 보기](history_quest/README.md) |
 | `answers.html` | 아빠 | **정답과 해설 480제** — 네 과목 문제집의 답안지 |
 | `math_quest/` | **수학 사다리 12주** 중2 수학 주차별 학습 문서 — [설명 보기](math_quest/README.md) |
+| `tech_quest/` | **기술·가정 단원 정리** Ⅳ·Ⅴ·Ⅵ단원 개념 + 문제 60 — [설명 보기](tech_quest/README.md) |
 | `korean_quest/` | **국어 집중 문서** 논증 방법(연역·귀납) — [설명 보기](korean_quest/README.md) |
 | `world_quest/` | **세계사 항해 12주** 중2 역사①(세계사) 주차별 학습 문서 — [설명 보기](world_quest/README.md) |
 
@@ -101,6 +102,11 @@ GitHub 저장소 → **Settings → Pages → Branch: main, / (root)** 선택 �
 
 - ✍️ **국어 · 연역과 귀납** (단원 집중 문서, 도식 10장): `https://saigomad7.github.io/family-location/korean_quest/logic.html`
   논증 방법을 화살표 방향 하나로 가르고, 예제는 모두 중학생 생활에서 가져왔습니다.
+
+- 🔧 **기술·가정 Ⅳ·Ⅴ·Ⅵ단원** (개념 정리 + 단원별 문제 20개)
+  - Ⅳ 기술과 발명: `.../tech_quest/unit4.html`
+  - Ⅴ 재료의 활용과 제품 제작: `.../tech_quest/unit5.html`
+  - Ⅵ 친환경 에너지와 수송 기술: `.../tech_quest/unit6.html`
 - 🏛️ **역사 항해 12주**: `https://saigomad7.github.io/family-location/history_quest/`
   한국사 전체 흐름을 연표 한 장으로 잇는 주차별 학습 문서입니다. 과학과 같은 리듬으로 진행합니다.
 - 📐 **수학 사다리 12주**: `https://saigomad7.github.io/family-location/math_quest/`

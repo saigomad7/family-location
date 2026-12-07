@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE2DB">
+<title>Ⅴ 재료의 활용과 제품 제작 — 쉽게 정리</title>
+<meta name="description" content="중2 기술·가정 Ⅴ단원 재료와 제품 제작을 도식과 쉬운 설명으로 정리하고 문제 20개를 담은 문서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+  --good:#15666E; --bad:#8C2F3E; --good-bg:#DDEDEF; --bad-bg:#F6E4E7;
+  --key:#15666E; --kline:#92BFC4; --surface2:#EFF3EC;
+
+    --ink:#131C18; --ink2:#2C3A33; --muted:#5F6E66; --faint:#8A968F;
+    --mist:#DCE2DB; --surface:#F8FAF6; --surface2:#EFF3EC;
+    --line:#C3CCC1; --hair:#DDE4DB;
+    --kelp:#15666E; --kelp-wash:#DDEDEF; --kelp-line:#92BFC4;
+    --amber:#8F6209; --amber-wash:#F5EAD0; --amber-line:#DCC79B;
+    --berry:#8C2F3E; --berry-wash:#F3DFE2; --berry-line:#D9A8B0;
+    --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"D2Coding",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.75;letter-spacing:-0.01em;
+    padding:0 18px calc(70px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ===== 표지 ===== */
+  .cover{padding:44px 0 30px;border-bottom:2px solid var(--ink);}
+  .cover .kicker{font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--kelp);margin:0 0 16px;}
+  .cover h1{font-size:clamp(27px,6vw,44px);font-weight:700;line-height:1.24;
+    letter-spacing:-0.035em;margin:0 0 16px;max-width:21ch;}
+  .cover .lede{font-size:clamp(15.5px,2vw,18px);font-weight:300;color:var(--ink2);
+    max-width:62ch;margin:0 0 24px;line-height:1.72;}
+  .cover .lede b{font-weight:600;color:var(--ink);}
+  .metaline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);
+    font-size:11.5px;color:var(--muted);letter-spacing:0.03em;}
+  .metaline b{color:var(--ink);font-weight:500;}
+
+  .summary{background:var(--ink);border-radius:3px;padding:26px 22px 24px;margin:28px 0 0;}
+  .summary h2{color:#F6FAF5;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-0.02em;}
+  .summary .sd{color:#93A399;font-size:13.5px;font-weight:300;margin:0 0 22px;line-height:1.65;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;}
+  .kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#7E8F84;display:block;margin-bottom:5px;}
+  .kpi .kv{font-size:clamp(21px,3.2vw,28px);font-weight:700;color:#93D6DE;
+    letter-spacing:-0.03em;display:block;line-height:1.1;}
+  .kpi .kn{font-size:12px;color:#B9C6BC;display:block;margin-top:6px;
+    font-weight:300;line-height:1.5;}
+
+  /* ===== 이동 바 ===== */
+  nav.jump{position:sticky;top:0;z-index:40;margin:0 -18px;padding:0 18px;
+    background:rgba(220,226,219,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.jump .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.jump .row::-webkit-scrollbar{display:none;}
+  nav.jump a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    padding:6px 11px;border-radius:2px;text-decoration:none;}
+  nav.jump a.now{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+
+  /* ===== 섹션 ===== */
+  .sec{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:56px;}
+  .sec:last-of-type{border-bottom:0;}
+  .step-no{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .step-no .num{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:var(--kelp);width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-no .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--muted);}
+  .step-no .day{margin-left:auto;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.1em;color:var(--kelp);background:var(--kelp-wash);
+    border:1px solid var(--kelp-line);padding:3px 9px;border-radius:2px;}
+  .sec h2{font-size:clamp(22px,3.4vw,29px);font-weight:600;letter-spacing:-0.03em;
+    line-height:1.34;margin:0 0 14px;max-width:30ch;}
+  .sec h3{font-size:17.5px;font-weight:600;letter-spacing:-0.02em;margin:30px 0 10px;}
+  .sec > p{max-width:70ch;color:var(--ink2);margin:0 0 16px;}
+  .sec strong,.sec b{font-weight:600;color:var(--ink);}
+  .sec code{font-family:var(--mono);font-size:0.86em;background:var(--surface2);
+    border:1px solid var(--hair);padding:1px 5px;border-radius:2px;}
+
+  .plain{background:var(--surface2);border-left:3px solid var(--kelp);
+    padding:14px 17px;margin:0 0 20px;border-radius:0 2px 2px 0;max-width:74ch;}
+  .plain p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;}
+  .plain p + p{margin-top:10px;}
+  .plain b{color:var(--kelp);font-weight:600;}
+
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:20px 16px 16px;margin:20px 0 12px;}
+  .fig-t{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--kelp);margin:0 0 16px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fig.wide svg{min-width:640px;}
+  .fig-c{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:300;
+    line-height:1.65;padding-top:12px;border-top:1px solid var(--hair);}
+  .fig-c b{color:var(--ink);font-weight:600;}
+
+  .sb{fill:#fff;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-k{fill:#DDEDEF;stroke:#15666E;stroke-width:2;}
+  .sb-b{fill:#F3DFE2;stroke:#D9A8B0;stroke-width:1.5;}
+  .sb-a{fill:#F5EAD0;stroke:#DCC79B;stroke-width:1.5;}
+  .sb-g{fill:#EFF3EC;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-d{fill:#fff;stroke:#15666E;stroke-width:1.6;stroke-dasharray:5 4;}
+  .st{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#131C18;
+    text-anchor:middle;letter-spacing:-0.3px;}
+  .st-s{font-family:var(--sans);font-size:11.5px;font-weight:400;fill:#5F6E66;text-anchor:middle;}
+  .st-k{fill:#15666E;} .st-b{fill:#8C2F3E;} .st-a{fill:#8F6209;}
+  .sm{font-family:var(--mono);font-size:12px;fill:#131C18;text-anchor:middle;font-weight:500;}
+  .sm-s{font-family:var(--mono);font-size:10.5px;fill:#5F6E66;text-anchor:middle;}
+  .st-m{font-family:var(--mono);font-size:11px;fill:#8A968F;text-anchor:middle;letter-spacing:0.5px;}
+  .sl{stroke:#8A968F;stroke-width:1.6;fill:none;}
+  .sl-k{stroke:#15666E;stroke-width:2;fill:none;}
+  .sl-a{stroke:#8F6209;stroke-width:1.8;fill:none;}
+  .sl-d{stroke:#8A968F;stroke-width:1.4;fill:none;stroke-dasharray:4 4;}
+  .sa{fill:#8A968F;} .sa-k{fill:#15666E;} .sa-a{fill:#8F6209;}
+  .dot-k{fill:#15666E;} .dot-a{fill:#C99A2E;} .dot-b{fill:#8C2F3E;}
+
+  /* ===== 표 ===== */
+  .tw{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  .tw.wide table{min-width:560px;}
+  thead th{background:var(--ink);color:#E8EFE7;text-align:left;font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:11px 13px;}
+  tbody td{padding:11px 13px;border-top:1px solid var(--hair);vertical-align:top;
+    color:var(--ink2);line-height:1.62;}
+  tbody tr:nth-child(even) td{background:var(--surface2);}
+  td.hd{font-weight:600;color:var(--ink);}
+  td.mn{font-family:var(--mono);font-size:12.5px;}
+  td.ok{color:var(--kelp);font-weight:600;}
+  td.no{color:var(--berry);font-weight:600;}
+  td.wa{color:var(--amber);font-weight:600;}
+  td.fill{font-family:var(--mono);color:var(--faint);}
+
+  .note{background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .note p{margin:0;font-size:14px;color:#5C440C;line-height:1.72;}
+  .note p + p{margin-top:9px;}
+  .note b{font-weight:600;}
+  .note .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .alert{background:var(--berry-wash);border:1px solid var(--berry-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .alert p{margin:0;font-size:14px;color:#6B2430;line-height:1.72;}
+  .alert p + p{margin-top:9px;}
+  .alert b{font-weight:600;}
+  .alert .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+
+  /* ===== 카드 묶음 ===== */
+  .cards{display:grid;gap:12px;margin:18px 0 8px;}
+  @media(min-width:680px){.cards.two{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:15px 17px;}
+  .card .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--kelp);display:block;margin-bottom:7px;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;}
+
+  /* ===== 요일 할 일 ===== */
+  .todo{list-style:none;margin:20px 0 8px;padding:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .todo li + li{border-top:1px solid var(--hair);}
+  .todo label{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start;
+    padding:15px 16px;cursor:pointer;font-size:14.5px;line-height:1.65;color:var(--ink2);min-height:54px;}
+  .todo input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:1px 0 0;
+    border:1.5px solid var(--line);border-radius:2px;background:#fff;
+    display:grid;place-content:center;cursor:pointer;}
+  .todo input::after{content:"✓";font-size:13px;font-weight:700;color:#fff;transform:scale(0);}
+  .todo input:checked{background:var(--kelp);border-color:var(--kelp);}
+  .todo input:checked::after{transform:scale(1);}
+  .todo input:focus-visible{outline:2px solid var(--kelp);outline-offset:2px;}
+  .todo input:checked ~ .tt{color:var(--faint);text-decoration:line-through;}
+  .todo .tt b{color:var(--ink);font-weight:600;}
+
+  /* ===== 문제 ===== */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:15px 17px;margin:12px 0;}
+  .q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--kelp);
+    letter-spacing:0.12em;}
+  .q > p{margin:6px 0 0;font-size:15.5px;color:var(--ink);line-height:1.7;}
+  .q details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;}
+  .q summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;
+    font-weight:600;color:var(--kelp);letter-spacing:0.06em;padding:3px 0;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";}
+  .q details[open] summary::before{content:"− ";}
+  .q .ans{margin-top:9px;background:var(--kelp-wash);border-radius:2px;padding:12px 14px;
+    font-size:14px;color:var(--ink2);line-height:1.7;}
+  .q .ans b{color:var(--kelp);font-weight:600;}
+
+  /* ===== 설명 대본 ===== */
+  .script{background:var(--surface);border:1px solid var(--kelp-line);border-radius:3px;
+    padding:16px 18px;margin:18px 0 8px;}
+  .script .row{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px;
+    color:var(--ink2);line-height:1.7;}
+  .script .row + .row{margin-top:11px;padding-top:11px;border-top:1px solid var(--hair);}
+  .script .s{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--kelp);
+    font-weight:600;padding-top:4px;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:2px;padding:7px 14px;margin-top:14px;letter-spacing:0.04em;}
+
+  /* ===== 주차 목록 (허브) ===== */
+  .wlist{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;}
+  a.wk{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p" "d d";
+    gap:2px 14px;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--kelp);border-radius:3px;padding:15px 17px;
+    text-decoration:none;color:var(--ink);}
+  a.wk .n{grid-area:n;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:0.12em;color:var(--kelp);}
+  a.wk .t{grid-area:t;font-size:17px;font-weight:600;letter-spacing:-0.02em;}
+  a.wk .d{grid-area:d;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300;}
+  a.wk .p{grid-area:p;align-self:center;font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--hair);border-radius:2px;padding:4px 9px;white-space:nowrap;}
+  a.wk .p.done{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+  a.wk .p.ing{color:var(--amber);background:var(--amber-wash);border-color:var(--amber-line);}
+  .wk.soon{border-left-color:var(--line);opacity:.62;pointer-events:none;}
+  .wk.soon .n,.wk.soon .t{color:var(--muted);}
+
+  /* ===== 진행 막대 ===== */
+  .bar{height:7px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:12px;
+    border:1px solid var(--line);}
+  .bar i{display:block;height:100%;background:var(--kelp);width:0;transition:width .3s;}
+
+  /* ===== 페이지 이동 ===== */
+  .pager{display:flex;gap:9px;margin:26px 0 0;}
+  .pager a{flex:1;text-align:center;font-size:13.5px;font-weight:600;text-decoration:none;
+    color:var(--ink2);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;padding:14px 8px;}
+  .pager a.main{background:var(--kelp);border-color:var(--kelp);color:#fff;}
+  footer{padding:26px 0 10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:0.03em;line-height:1.8;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  /* 단원 집중 문서 전용 */
+  .fillin{background:#fff;border:1px dashed var(--line);border-radius:3px;
+    padding:13px 15px;margin:16px 0;font-size:14.5px;color:var(--muted);}
+  .fillin b{color:var(--ink);}
+  .two-col{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+  @media(min-width:620px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--kelp);
+    border-radius:2px;padding:13px 15px;font-size:14.5px;color:var(--ink2);}
+  .mini h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .mini p{margin:0;}
+  .sl-b{stroke:#8C2F3E;stroke-width:2;fill:none;}
+
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 17px;margin:12px 0}
+  .qbox .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--key);letter-spacing:.1em}
+  .qbox .qt{margin:7px 0 0;font-size:16px;line-height:1.68}
+  .qbox code{font-family:var(--mono);font-size:.9em;background:var(--surface2);border:1px solid var(--hair);
+    padding:1px 5px;border-radius:2px}
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+  .opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:inherit;
+    font-size:15px;color:var(--ink2);cursor:pointer;min-height:46px}
+  .opt .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+  .opt:active{background:var(--surface2)}
+  .opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.ok .n{color:var(--good)}
+  .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.no .n{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .sa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sa input{flex:1 1 180px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .sa input:focus{outline:2px solid var(--kline);outline-offset:-1px}
+  .sa button{flex:0 0 auto;padding:11px 18px;border:0;border-radius:3px;background:var(--key);color:#fff;
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sa input.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+  .sa input.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .exp{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2);
+    line-height:1.7;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--key)}
+  .exp .ans{font-family:var(--mono);font-size:13px;color:var(--key);display:block;margin-bottom:5px}
+
+  .wkfoot{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;
+    background:var(--surface2);border-radius:3px;font-size:14px;color:var(--muted)}
+  .wkfoot b{font-family:var(--mono);color:var(--key)}
+  .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:0}
+
+  .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
+    background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
+  .score b{font-family:var(--mono);color:var(--key);font-size:16px}
+  .bar{height:5px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .toc h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.9}
+  .toc ol b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <p class="kicker">중2 기술·가정 · Ⅴ단원 · 개념 정리 + 문제 20</p>
+  <h1>재료의 활용과 제품 제작</h1>
+  <p class="lede">
+    이 단원은 <b>“무엇으로 만들까(재료)”</b>와 <b>“어떻게 만들까(설계와 제작)”</b> 두 덩어리입니다.
+    재료는 종류를 외우는 것이 아니라 <b>성질을 알고 쓰임을 고르는 것</b>이고,
+    제작은 순서를 지키는 일입니다. <b>순서를 바꾸면 반드시 망가집니다.</b>
+  </p>
+  <div class="metaline">
+    <span>교과서 <b>170 ~ 203쪽</b></span>
+    <span>도식 <b>6장</b></span>
+    <span>문제 <b>20개</b></span>
+    <span>내 점수 <b class="sv">0 / 20</b></span>
+  </div>
+
+  <div class="toc">
+    <h4>교과서 목차</h4>
+    <ol>
+      <li><b>재료의 종류와 가공</b> (170)<br>1 재료의 종류 (172) · 2 재료의 안전한 가공 방법 (178)</li>
+      <li><b>제품의 설계와 제작</b> (184)<br>1 제품 설계의 이해 (186) · 2 다용도 정리함 만들기 (192)</li>
+    </ol>
+  </div>
+</header>
+
+<nav class="jump"><div class="row">
+  <a href="#kind">1 재료 세 가지</a>
+  <a href="#wood">2 목재</a>
+  <a href="#metal">3 금속과 플라스틱</a>
+  <a href="#new">4 신소재</a>
+  <a href="#tool">5 가공과 안전</a>
+  <a href="#design">6 설계</a>
+  <a href="#make">7 제작 순서</a>
+  <a href="#quiz">문제 20</a>
+</div></nav>
+
+<section class="sec" id="kind">
+  <div class="step-no"><span class="num">1</span><span class="lbl">출발점</span></div>
+  <h2>재료를 고르는 기준</h2>
+
+  <p>재료는 <b>좋고 나쁨이 없습니다.</b> 쓸 곳에 맞느냐가 전부입니다.
+  그래서 재료를 배울 때는 이름이 아니라 <b>성질 → 쓰임</b> 순서로 봐야 합니다.</p>
+
+  <div class="fig">
+    <p class="fig-t">도식 1 · 세 가지 재료를 한눈에</p>
+    <svg viewBox="0 0 420 218" role="img" aria-label="목재 금속 플라스틱의 성질과 쓰임 비교">
+      <rect class="sb-k" x="8" y="12" width="128" height="178" rx="3"/>
+      <text class="st-s st-k" x="72" y="36">목재</text>
+      <text class="sm-s" x="72" y="62">가볍다</text>
+      <text class="sm-s" x="72" y="82">가공이 쉽다</text>
+      <text class="sm-s" x="72" y="102">보기 좋고 따뜻</text>
+      <text class="sm-s" x="72" y="130">물·불에 약하다</text>
+      <text class="sm-s" x="72" y="150">휘고 갈라진다</text>
+      <text class="sm-s" x="72" y="178">가구 · 정리함</text>
+
+      <rect class="sb-k" x="146" y="12" width="128" height="178" rx="3"/>
+      <text class="st-s st-k" x="210" y="36">금속</text>
+      <text class="sm-s" x="210" y="62">아주 튼튼하다</text>
+      <text class="sm-s" x="210" y="82">열·전기가 통한다</text>
+      <text class="sm-s" x="210" y="102">펴지고 늘어난다</text>
+      <text class="sm-s" x="210" y="130">무겁다</text>
+      <text class="sm-s" x="210" y="150">녹이 슨다</text>
+      <text class="sm-s" x="210" y="178">기계 · 다리 · 공구</text>
+
+      <rect class="sb-k" x="284" y="12" width="128" height="178" rx="3"/>
+      <text class="st-s st-k" x="348" y="36">플라스틱</text>
+      <text class="sm-s" x="348" y="62">가볍다</text>
+      <text class="sm-s" x="348" y="82">녹슬지 않는다</text>
+      <text class="sm-s" x="348" y="102">모양 만들기 쉽다</text>
+      <text class="sm-s" x="348" y="130">열에 약하다</text>
+      <text class="sm-s" x="348" y="150">잘 썩지 않는다</text>
+      <text class="sm-s" x="348" y="178">생활용품 · 케이스</text>
+
+      <line class="sl-d" x1="18" y1="116" x2="402" y2="116"/>
+      <text class="st-m" x="210" y="210">윗줄은 장점, 아랫줄은 단점 — <tspan font-weight="600">단점이 곧 쓰면 안 되는 곳</tspan>입니다</text>
+    </svg>
+    <p class="fig-c">예를 들어 <b>욕실 선반</b>을 만든다면? 목재는 물에 약하니 피하고,
+    금속은 녹스니 피하고, <b>플라스틱이 맞습니다.</b> 재료 선택은 이렇게 <b>단점부터 지워 가며</b> 고릅니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="wood">
+  <div class="step-no"><span class="num">2</span><span class="lbl">목재</span></div>
+  <h2>천연 목재와 인공 목재</h2>
+
+  <p>나무를 그대로 켜서 쓴 것이 <b>천연 목재</b>, 나무를 잘게 부수거나 얇게 켜서 <b>붙여 만든 것</b>이 인공 목재입니다.
+  인공 목재를 만드는 이유는 <b>천연 목재의 약점을 메우기 위해서</b>입니다.</p>
+
+  <div class="fig">
+    <p class="fig-t">도식 2 · 인공 목재가 생긴 이유</p>
+    <svg viewBox="0 0 420 206" role="img" aria-label="천연 목재의 단점을 보완한 인공 목재의 종류">
+      <rect class="sb-b" x="8" y="12" width="404" height="44" rx="3"/>
+      <text class="st-s st-b" x="210" y="32">천연 목재의 약점</text>
+      <text class="sm-s" x="210" y="48">잘 휘고 갈라진다 · 옹이가 있다 · 큰 판을 얻기 어렵다</text>
+      <path class="sl-k" d="M210 56 L210 70"/><polygon class="sa-k" points="204,70 210,80 216,70"/>
+
+      <rect class="sb-k" x="8" y="84" width="128" height="62" rx="3"/>
+      <text class="st-s st-k" x="72" y="106">합판</text>
+      <text class="sm-s" x="72" y="124">얇은 판을 결을</text>
+      <text class="sm-s" x="72" y="140">엇갈려 붙임</text>
+
+      <rect class="sb-k" x="146" y="84" width="128" height="62" rx="3"/>
+      <text class="st-s st-k" x="210" y="106">MDF</text>
+      <text class="sm-s" x="210" y="124">잘게 부순 섬유를</text>
+      <text class="sm-s" x="210" y="140">눌러 굳힘</text>
+
+      <rect class="sb-k" x="284" y="84" width="128" height="62" rx="3"/>
+      <text class="st-s st-k" x="348" y="106">집성목</text>
+      <text class="sm-s" x="348" y="124">각재를 옆으로</text>
+      <text class="sm-s" x="348" y="140">이어 붙임</text>
+
+      <text class="st-m" x="210" y="172">공통점 — 모두 <tspan font-weight="600">붙여서</tspan> 만듭니다</text>
+      <text class="st-m" x="210" y="192">그래서 잘 휘지 않고 크고 고른 판을 얻을 수 있습니다</text>
+    </svg>
+    <p class="fig-c"><b>합판이 잘 휘지 않는 까닭</b>이 시험에 자주 나옵니다 —
+    얇은 판을 <b>나뭇결이 서로 엇갈리게</b> 겹쳐 붙였기 때문입니다.
+    한쪽이 휘려 하면 옆 판이 반대 방향으로 붙잡아 줍니다.</p>
+  </div>
+
+  <div class="plain">
+    <p><b>나이테와 나뭇결도 외울 것이 아닙니다.</b>
+    나이테는 한 해에 한 줄씩 생기니 <b>나이테를 세면 나무의 나이</b>를 알 수 있습니다.
+    나뭇결 방향으로는 잘 쪼개지고, 결을 가로질러 자르려면 힘이 더 듭니다.
+    <b>톱질을 결 따라 하느냐 가로지르느냐</b>에 따라 톱이 달라지는 이유입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="metal">
+  <div class="step-no"><span class="num">3</span><span class="lbl">금속·플라스틱</span></div>
+  <h2>두 재료의 갈래</h2>
+
+  <div class="two-col">
+    <div class="mini"><h4>금속</h4>
+      <p><b>철금속</b> — 철이 들어간 것(강철, 주철). 튼튼하지만 <b>녹슴</b>.<br>
+      <b>비철금속</b> — 철이 아닌 것(구리, 알루미늄, 아연). 대개 <b>가볍고 녹이 덜 슴</b>.<br>
+      구리는 전기가 잘 통해 전선에, 알루미늄은 가벼워 창틀과 음료 캔에 씁니다.</p></div>
+    <div class="mini"><h4>플라스틱</h4>
+      <p><b>열가소성</b> — 열을 주면 <b>물렁해져 다시 모양을 바꿀 수 있음</b>. 페트병, 비닐.<br>
+      <b>열경화성</b> — 한 번 굳으면 <b>열을 줘도 다시 안 물렁해짐</b>. 냄비 손잡이, 콘센트.<br>
+      그래서 냄비 손잡이는 열경화성으로 만듭니다. 안 그러면 녹습니다.</p></div>
+  </div>
+
+  <div class="alert"><span class="lb">여기서 헷갈립니다</span>
+    <p><b>“가소성”의 ‘소’는 빚는다는 뜻</b>입니다.
+    <b>열가소성 = 열을 주면 다시 빚을 수 있다</b>, <b>열경화성 = 열을 줘도 굳은 채로 있다.</b>
+    재활용이 되는 쪽은 다시 녹여 쓸 수 있는 <b>열가소성</b>입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="new">
+  <div class="step-no"><span class="num">4</span><span class="lbl">신소재</span></div>
+  <h2>새로운 성질을 가진 재료</h2>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>신소재</th><th>어떤 성질</th><th>어디에 쓰나</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">형상 기억 합금</td><td>구부려도 열을 주면 <b>원래 모양으로 돌아감</b></td><td>안경테 · 치아 교정기 · 인공위성 안테나</td></tr>
+      <tr><td class="hd">광섬유</td><td>빛을 <b>멀리까지 휘어서 전달</b></td><td>인터넷 통신선 · 내시경</td></tr>
+      <tr><td class="hd">초전도체</td><td>아주 낮은 온도에서 <b>전기 저항이 0</b></td><td>자기 부상 열차 · MRI</td></tr>
+      <tr><td class="hd">나노 소재</td><td>아주 작게 만들어 <b>성질이 달라짐</b></td><td>항균 섬유 · 코팅</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="plain">
+    <p><b>신소재를 외우는 요령</b> — 이름 안에 답이 있습니다.
+    <b>형상 기억</b>은 모양을 기억하고, <b>광</b>섬유는 빛(光)을 나르고,
+    <b>초전도</b>는 전기를 아주 잘(超) 통하게 하고, <b>나노</b>는 아주 작다는 뜻입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="tool">
+  <div class="step-no"><span class="num">5</span><span class="lbl">가공</span></div>
+  <h2>가공의 순서와 안전</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 3 · 가공은 이 순서를 지켜야 합니다</p>
+    <svg viewBox="0 0 420 192" role="img" aria-label="측정 금긋기 자르기 깎기 다듬기 구멍뚫기 조립의 순서">
+      <rect class="sb-k" x="8" y="12" width="118" height="38" rx="3"/>
+      <text class="st-s st-k" x="67" y="36">① 측정</text>
+      <path class="sl-k" d="M126 31 L142 31"/><polygon class="sa-k" points="142,25 152,31 142,37"/>
+      <rect class="sb-k" x="152" y="12" width="118" height="38" rx="3"/>
+      <text class="st-s st-k" x="211" y="36">② 금긋기</text>
+      <path class="sl-k" d="M270 31 L286 31"/><polygon class="sa-k" points="286,25 296,31 286,37"/>
+      <rect class="sb-k" x="296" y="12" width="116" height="38" rx="3"/>
+      <text class="st-s st-k" x="354" y="36">③ 자르기</text>
+
+      <rect class="sb" x="8" y="62" width="118" height="38" rx="3"/>
+      <text class="st-s" x="67" y="86">④ 깎기</text>
+      <path class="sl-k" d="M126 81 L142 81"/><polygon class="sa-k" points="142,75 152,81 142,87"/>
+      <rect class="sb" x="152" y="62" width="118" height="38" rx="3"/>
+      <text class="st-s" x="211" y="86">⑤ 구멍 뚫기</text>
+      <path class="sl-k" d="M270 81 L286 81"/><polygon class="sa-k" points="286,75 296,81 286,87"/>
+      <rect class="sb" x="296" y="62" width="116" height="38" rx="3"/>
+      <text class="st-s" x="354" y="86">⑥ 다듬기</text>
+
+      <rect class="sb-a" x="152" y="112" width="118" height="38" rx="3"/>
+      <text class="st-s st-a" x="211" y="136">⑦ 조립 · 마무리</text>
+
+      <text class="st-m" x="210" y="176">순서를 바꾸면 안 됩니다 — <tspan font-weight="600">조립한 뒤에는 다듬을 수 없습니다</tspan></text>
+    </svg>
+    <p class="fig-c"><b>측정이 왜 맨 앞일까요?</b> 자르고 나면 되돌릴 수 없기 때문입니다.
+    목공에서 오래된 말이 있습니다 — <b>“두 번 재고 한 번 자른다.”</b></p>
+  </div>
+
+  <div class="two-col">
+    <div class="mini"><h4>자주 쓰는 공구</h4>
+      <p><b>톱</b> 자르기(결을 가로질러) · 켜기(결 방향으로)<br>
+      <b>대패</b> 표면을 얇게 깎기 · <b>줄</b> 모양 다듬기<br>
+      <b>드릴</b> 구멍 뚫기 · <b>사포</b> 표면 매끄럽게<br>
+      <b>곱자·강철자</b> 길이와 직각 재기</p></div>
+    <div class="mini"><h4>안전 수칙</h4>
+      <p>① 재료는 반드시 <b>고정</b>하고 작업한다(바이스·클램프)<br>
+      ② 날은 <b>몸 바깥쪽</b>을 향하게 민다<br>
+      ③ 보안경·장갑 등 <b>보호 장비</b>를 쓴다<br>
+      ④ 공구는 <b>제 용도</b>로만 쓴다 · 사용 후 제자리에</p></div>
+  </div>
+
+  <div class="alert"><span class="lb">가장 많이 어기는 안전 수칙</span>
+    <p><b>재료를 손으로 잡고 자르는 것</b>입니다. 손이 미끄러지면 바로 다칩니다.
+    톱질·드릴 작업에서는 반드시 <b>바이스나 클램프로 고정</b>하고,
+    드릴 작업 때는 <b>장갑을 끼지 않습니다</b> — 장갑이 회전하는 날에 말려 들어가기 때문입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="design">
+  <div class="step-no"><span class="num">6</span><span class="lbl">설계</span></div>
+  <h2>설계 — 만들기 전에 종이에서 다 끝냅니다</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 4 · 설계할 때 따져야 할 조건</p>
+    <svg viewBox="0 0 420 164" role="img" aria-label="기능 구조 재료 비용 안전 환경의 설계 조건">
+      <rect class="sb-k" x="8" y="12" width="128" height="42" rx="3"/>
+      <text class="st-s st-k" x="72" y="30">기능</text>
+      <text class="sm-s" x="72" y="46">무엇에 쓸 것인가</text>
+      <rect class="sb-k" x="146" y="12" width="128" height="42" rx="3"/>
+      <text class="st-s st-k" x="210" y="30">구조</text>
+      <text class="sm-s" x="210" y="46">튼튼한가</text>
+      <rect class="sb-k" x="284" y="12" width="128" height="42" rx="3"/>
+      <text class="st-s st-k" x="348" y="30">재료</text>
+      <text class="sm-s" x="348" y="46">무엇으로 만들까</text>
+
+      <rect class="sb" x="8" y="62" width="128" height="42" rx="3"/>
+      <text class="st-s" x="72" y="80">비용</text>
+      <text class="sm-s" x="72" y="96">얼마나 드나</text>
+      <rect class="sb" x="146" y="62" width="128" height="42" rx="3"/>
+      <text class="st-s" x="210" y="80">안전</text>
+      <text class="sm-s" x="210" y="96">다칠 곳은 없나</text>
+      <rect class="sb" x="284" y="62" width="128" height="42" rx="3"/>
+      <text class="st-s" x="348" y="80">환경</text>
+      <text class="sm-s" x="348" y="96">버릴 때는</text>
+
+      <text class="st-m" x="210" y="130">설계는 <tspan font-weight="600">만들기 전에 실수를 미리 하는 일</tspan>입니다</text>
+      <text class="st-m" x="210" y="150">종이 위의 실수는 지우면 되지만, 자른 나무는 되돌릴 수 없습니다</text>
+    </svg>
+    <p class="fig-c">설계 결과로 만드는 것이 <b>구상도 → 제작도 → 재료표 → 공정표</b>입니다.
+    구상도는 <b>떠오른 생각을 대충 그린 그림</b>, 제작도는 <b>치수를 정확히 적은 그림</b>입니다.</p>
+  </div>
+
+  <div class="fig">
+    <p class="fig-t">도식 5 · 등각 투상도와 정투상도</p>
+    <svg viewBox="0 0 420 200" role="img" aria-label="등각 투상도와 정투상도의 차이">
+      <rect class="sb" x="8" y="12" width="194" height="140" rx="3"/>
+      <text class="st-s st-k" x="105" y="34">등각 투상도</text>
+      <path d="M70 60 L130 60 L152 44 L92 44 Z" fill="#DDEDEF" stroke="#15666E" stroke-width="1.6"/>
+      <path d="M70 60 L70 108 L130 108 L130 60 Z" fill="#fff" stroke="#15666E" stroke-width="1.6"/>
+      <path d="M130 60 L152 44 L152 92 L130 108 Z" fill="#EFF3EC" stroke="#15666E" stroke-width="1.6"/>
+      <text class="sm-s" x="105" y="130">세 면을 한 번에</text>
+      <text class="sm-s" x="105" y="146">모양이 한눈에 보임</text>
+
+      <rect class="sb" x="218" y="12" width="194" height="140" rx="3"/>
+      <text class="st-s st-k" x="315" y="34">정투상도</text>
+      <rect x="268" y="46" width="40" height="30" fill="#fff" stroke="#15666E" stroke-width="1.6"/>
+      <text class="sm-s" x="288" y="90">평면도</text>
+      <rect x="268" y="96" width="40" height="30" fill="#fff" stroke="#15666E" stroke-width="1.6"/>
+      <text class="sm-s" x="288" y="140">정면도</text>
+      <rect x="326" y="96" width="40" height="30" fill="#fff" stroke="#15666E" stroke-width="1.6"/>
+      <text class="sm-s" x="346" y="140">우측면도</text>
+
+      <text class="st-m" x="210" y="180">등각은 <tspan font-weight="600">보여 주려고</tspan>, 정투상은 <tspan font-weight="600">만들려고</tspan> 그립니다</text>
+      <text class="st-m" x="210" y="196">치수를 정확히 적을 수 있는 쪽은 정투상도입니다</text>
+    </svg>
+    <p class="fig-c">정투상도는 우리나라에서 <b>제3각법</b>으로 그립니다 —
+    정면도를 가운데 두고, <b>위에서 본 것은 위에, 오른쪽에서 본 것은 오른쪽에</b> 놓습니다.
+    보는 방향과 그림 위치가 <b>같은 쪽</b>이라 헷갈리지 않습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="make">
+  <div class="step-no"><span class="num">7</span><span class="lbl">제작</span></div>
+  <h2>다용도 정리함 만들기</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 6 · 설계부터 완성까지</p>
+    <svg viewBox="0 0 420 226" role="img" aria-label="정리함을 만드는 전체 순서">
+      <rect class="sb-k" x="8" y="10" width="404" height="30" rx="3"/>
+      <text class="sm-s" x="210" y="29">① 설계 — 쓸 곳과 크기를 정하고 제작도를 그린다</text>
+      <rect class="sb" x="8" y="44" width="404" height="30" rx="3"/>
+      <text class="sm-s" x="210" y="63">② 재료 준비 — 재료표대로 모은다</text>
+      <rect class="sb" x="8" y="78" width="404" height="30" rx="3"/>
+      <text class="sm-s" x="210" y="97">③ 금긋기 — 제작도의 치수를 재료에 옮겨 긋는다</text>
+      <rect class="sb" x="8" y="112" width="404" height="30" rx="3"/>
+      <text class="sm-s" x="210" y="131">④ 자르기 — 그은 선의 바깥쪽을 톱으로 자른다</text>
+      <rect class="sb" x="8" y="146" width="404" height="30" rx="3"/>
+      <text class="sm-s" x="210" y="165">⑤ 다듬기 — 줄과 사포로 치수를 정확히 맞춘다</text>
+      <rect class="sb" x="8" y="180" width="404" height="30" rx="3"/>
+      <text class="sm-s" x="210" y="199">⑥ 조립 — 못·나사·접착제로 붙이고 ⑦ 마무리 칠</text>
+      <text class="st-m" x="210" y="222">④에서 선 바깥을 자르는 이유 — 다듬으면서 깎여 나가기 때문입니다</text>
+    </svg>
+    <p class="fig-c">시험에 잘 나오는 자리는 <b>④번</b>입니다.
+    <b>금 바깥쪽을 자르는 까닭</b>은, 선 위를 자르면 다듬고 난 뒤 치수가 <b>작아져 버리기</b> 때문입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="quiz">
+  <div class="step-no"><span class="num">8</span><span class="lbl">확인</span></div>
+  <h2>문제 20개</h2>
+  <p>선택지를 누르면 바로 채점되고 해설이 열립니다. 단답형은 답을 쓰고 <b>확인</b>을 누릅니다.</p>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="score">맞힌 개수 <b class="sv">0 / 20</b><span id="doneCount">0문제 풀었습니다</span>
+    <button class="reset" id="resetAll">기록 지우기</button></div>
+
+<div class="qbox" id="t5q1" data-type="mc" data-a="0">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">욕실에 둘 선반을 만들려고 한다. 가장 알맞은 재료와 그 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>플라스틱 — 물에 젖어도 썩거나 녹슬지 않기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>천연 목재 — 가볍고 가공하기 쉽기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>철금속 — 가장 튼튼하기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>합판 — 값이 싸기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>재료는 <b>단점부터 지워 가며</b> 고릅니다. 목재는 물에 약하고 철은 녹슬기 때문에, 물이 많은 곳에는 플라스틱이 맞습니다.</div>
+</div>
+<div class="qbox" id="t5q2" data-type="mc" data-a="0">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">목재의 단점으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>습기에 약하고 휘거나 갈라지기 쉽다</span></button><button class="opt" type="button"><span class="n">②</span><span>너무 무거워 다루기 어렵다</span></button><button class="opt" type="button"><span class="n">③</span><span>전기가 잘 통해 위험하다</span></button><button class="opt" type="button"><span class="n">④</span><span>가공하기가 매우 어렵다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>목재는 가볍고 가공이 쉬운 것이 장점이고, <b>물과 불에 약하고 휘거나 갈라지는 것</b>이 단점입니다.</div>
+</div>
+<div class="qbox" id="t5q3" data-type="mc" data-a="0">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">합판이 천연 목재보다 잘 휘지 않는 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>얇은 판을 나뭇결이 서로 엇갈리게 겹쳐 붙였기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>아주 단단한 나무만 골라 썼기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>물에 오래 담갔다가 말렸기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>나이테를 모두 없앴기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>한쪽 판이 휘려 하면 결이 엇갈린 옆 판이 <b>반대 방향으로 붙잡아</b> 줍니다. 그래서 크고 고른 판을 얻을 수 있습니다.</div>
+</div>
+<div class="qbox" id="t5q4" data-type="mc" data-a="0">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">나무의 나이를 알 수 있는 방법으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>나이테의 개수를 센다</span></button><button class="opt" type="button"><span class="n">②</span><span>나뭇결의 방향을 본다</span></button><button class="opt" type="button"><span class="n">③</span><span>옹이의 개수를 센다</span></button><button class="opt" type="button"><span class="n">④</span><span>껍질의 두께를 잰다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>나이테는 <b>한 해에 한 줄씩</b> 생깁니다. 그래서 나이테를 세면 나무가 몇 해를 살았는지 알 수 있습니다.</div>
+</div>
+<div class="qbox" id="t5q5" data-type="mc" data-a="0">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">비철금속에 해당하는 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>알루미늄</span></button><button class="opt" type="button"><span class="n">②</span><span>강철</span></button><button class="opt" type="button"><span class="n">③</span><span>주철</span></button><button class="opt" type="button"><span class="n">④</span><span>탄소강</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>철이 들어가면 철금속(강철·주철·탄소강), 철이 아닌 것이 비철금속(알루미늄·구리·아연)입니다.</div>
+</div>
+<div class="qbox" id="t5q6" data-type="mc" data-a="0">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">전선의 속을 구리로 만드는 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>전기가 잘 통하기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>값이 가장 싸기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>가장 가볍기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>녹이 전혀 슬지 않기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>구리는 <b>전기 전도성</b>이 뛰어납니다. 알루미늄은 가벼워서 창틀이나 음료 캔에 많이 씁니다.</div>
+</div>
+<div class="qbox" id="t5q7" data-type="mc" data-a="0">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">냄비 손잡이를 열경화성 플라스틱으로 만드는 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>한 번 굳으면 열을 받아도 다시 물렁해지지 않기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>열을 받으면 쉽게 모양을 바꿀 수 있기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>재활용하기에 가장 좋기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>전기가 잘 통하기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>열가소성은 열을 주면 다시 물렁해지므로 손잡이로 쓰면 녹습니다. <b>다시 녹여 재활용할 수 있는 쪽은 열가소성</b>입니다.</div>
+</div>
+<div class="qbox" id="t5q8" data-type="mc" data-a="0">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">구부러져도 열을 가하면 원래 모양으로 돌아오는 신소재는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>형상 기억 합금</span></button><button class="opt" type="button"><span class="n">②</span><span>광섬유</span></button><button class="opt" type="button"><span class="n">③</span><span>초전도체</span></button><button class="opt" type="button"><span class="n">④</span><span>나노 소재</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>안경테나 치아 교정기에 쓰입니다. 이름 그대로 <b>모양을 기억</b>하는 합금입니다.</div>
+</div>
+<div class="qbox" id="t5q9" data-type="mc" data-a="0">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">광섬유가 주로 쓰이는 곳으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>인터넷 통신선과 내시경</span></button><button class="opt" type="button"><span class="n">②</span><span>자기 부상 열차</span></button><button class="opt" type="button"><span class="n">③</span><span>항균 섬유</span></button><button class="opt" type="button"><span class="n">④</span><span>음료 캔</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>광섬유는 <b>빛을 휘어서 멀리 전달</b>합니다. 그래서 통신선과 몸속을 들여다보는 내시경에 씁니다.</div>
+</div>
+<div class="qbox" id="t5q10" data-type="mc" data-a="0">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">재료를 가공할 때 가장 먼저 해야 할 일은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>치수를 정확히 측정한다</span></button><button class="opt" type="button"><span class="n">②</span><span>톱으로 자른다</span></button><button class="opt" type="button"><span class="n">③</span><span>사포로 다듬는다</span></button><button class="opt" type="button"><span class="n">④</span><span>못으로 조립한다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>자르고 나면 되돌릴 수 없습니다. 목공에서 하는 말 그대로 <b>“두 번 재고 한 번 자른다”</b>입니다.</div>
+</div>
+<div class="qbox" id="t5q11" data-type="mc" data-a="0">
+  <span class="qn">11 · 객관식</span>
+  <p class="qt">드릴로 구멍을 뚫을 때의 안전 수칙으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>재료를 바이스로 고정하고 장갑은 끼지 않는다</span></button><button class="opt" type="button"><span class="n">②</span><span>재료를 손으로 꽉 잡고 작업한다</span></button><button class="opt" type="button"><span class="n">③</span><span>두꺼운 장갑을 반드시 낀다</span></button><button class="opt" type="button"><span class="n">④</span><span>빠르게 끝내려고 힘껏 눌러 뚫는다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>장갑은 <b>회전하는 날에 말려 들어갈</b> 수 있어 위험합니다. 재료는 반드시 바이스나 클램프로 고정합니다.</div>
+</div>
+<div class="qbox" id="t5q12" data-type="mc" data-a="0">
+  <span class="qn">12 · 객관식</span>
+  <p class="qt">제작도(정투상도)를 구상도 대신 그리는 까닭으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>치수를 정확히 나타내어 그대로 만들 수 있기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>모양을 한눈에 멋지게 보여 주기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>색을 칠하기 좋기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>그리기가 더 쉽기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span><b>등각 투상도는 보여 주려고, 정투상도는 만들려고</b> 그립니다. 치수를 정확히 적을 수 있는 쪽은 정투상도입니다.</div>
+</div>
+<div class="qbox" id="t5q13" data-type="mc" data-a="0">
+  <span class="qn">13 · 객관식</span>
+  <p class="qt">우리나라에서 쓰는 제3각법의 배치로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>정면도를 가운데 두고 평면도는 위, 우측면도는 오른쪽에 놓는다</span></button><button class="opt" type="button"><span class="n">②</span><span>정면도를 가운데 두고 평면도는 아래, 우측면도는 왼쪽에 놓는다</span></button><button class="opt" type="button"><span class="n">③</span><span>모든 그림을 한 줄로 나란히 놓는다</span></button><button class="opt" type="button"><span class="n">④</span><span>정면도만 그리고 나머지는 생략한다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>제3각법은 <b>보는 방향과 그림 위치가 같은 쪽</b>이라 헷갈리지 않습니다.</div>
+</div>
+<div class="qbox" id="t5q14" data-type="mc" data-a="0">
+  <span class="qn">14 · 객관식</span>
+  <p class="qt">톱으로 자를 때 그은 선의 <b>바깥쪽</b>을 자르는 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>자른 뒤 다듬으면서 깎여 나가 치수가 작아지기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>톱날이 상하지 않게 하기 위해서</span></button><button class="opt" type="button"><span class="n">③</span><span>선이 잘 보이게 하기 위해서</span></button><button class="opt" type="button"><span class="n">④</span><span>자르는 속도가 빨라지기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>선 위를 자르면 다듬은 뒤 치수가 <b>설계보다 작아집니다.</b> 그래서 여유를 두고 바깥을 자릅니다.</div>
+</div>
+<div class="qbox" id="t5q15" data-type="mc" data-a="0">
+  <span class="qn">15 · 객관식</span>
+  <p class="qt">제품을 설계할 때 따져야 할 조건으로 보기 <b>어려운</b> 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>만든 사람의 나이</span></button><button class="opt" type="button"><span class="n">②</span><span>기능과 구조</span></button><button class="opt" type="button"><span class="n">③</span><span>재료와 비용</span></button><button class="opt" type="button"><span class="n">④</span><span>안전과 환경</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>설계 조건은 <b>기능·구조·재료·비용·안전·환경</b>입니다. 설계는 만들기 전에 실수를 미리 해 보는 일입니다.</div>
+</div>
+<div class="qbox" id="t5q16" data-type="mc" data-a="0">
+  <span class="qn">16 · 객관식</span>
+  <p class="qt">정리함을 만드는 순서로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>금긋기 → 자르기 → 다듬기 → 조립</span></button><button class="opt" type="button"><span class="n">②</span><span>자르기 → 금긋기 → 조립 → 다듬기</span></button><button class="opt" type="button"><span class="n">③</span><span>조립 → 자르기 → 금긋기 → 다듬기</span></button><button class="opt" type="button"><span class="n">④</span><span>다듬기 → 조립 → 자르기 → 금긋기</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>순서를 바꾸면 안 됩니다. <b>조립한 뒤에는 다듬을 수 없기</b> 때문입니다.</div>
+</div>
+<div class="qbox" id="t5q17" data-type="sa" data-a="MDF|mdf|엠디에프">
+  <span class="qn">17 · 단답형</span>
+  <p class="qt">나무를 잘게 부순 섬유를 눌러 굳혀 만든 인공 목재의 이름은? (알파벳 세 글자)</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 MDF</span>MDF입니다. 표면이 아주 고르고 값이 싸지만 물에는 약합니다.</div>
+</div>
+<div class="qbox" id="t5q18" data-type="sa" data-a="열가소성 수지|열가소성|열가소성 플라스틱">
+  <span class="qn">18 · 단답형</span>
+  <p class="qt">열을 가하면 다시 물렁해져 모양을 바꿀 수 있어 재활용이 쉬운 플라스틱을 무엇이라 하는가?</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 열가소성 수지</span>열가소성 수지입니다. ‘가소(可塑)’는 <b>빚을 수 있다</b>는 뜻입니다. 반대는 열경화성입니다.</div>
+</div>
+<div class="qbox" id="t5q19" data-type="sa" data-a="바이스|클램프|바이스(클램프)">
+  <span class="qn">19 · 단답형</span>
+  <p class="qt">톱질, 드릴 작업을 할 때 재료가 움직이지 않도록 붙잡아 고정하는 공구의 이름은?</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 바이스</span>바이스(또는 클램프)입니다. 손으로 잡고 작업하는 것이 가장 많이 어기는 안전 수칙입니다.</div>
+</div>
+<div class="qbox" id="t5q20" data-type="sa" data-a="등각 투상도|등각투상도|등각 투상법">
+  <span class="qn">20 · 단답형</span>
+  <p class="qt">물체의 세 면을 한 번에 나타내어 모양을 한눈에 알아보기 쉽게 그린 그림을 무엇이라 하는가?</p>
+  <div class="sa"><input type="text" inputmode="text" autocomplete="off" placeholder="답을 입력하세요"><button type="button">확인</button></div>
+  <div class="exp"><span class="ans">정답 등각 투상도</span>등각 투상도입니다. 보여 주기에 좋지만, 정확한 치수를 적어 만들려면 <b>정투상도</b>가 필요합니다.</div>
+</div>
+</section>
+
+<footer>Ⅴ 재료의 활용과 제품 제작 · 중2 기술·가정 단원 정리 · 도식 6장 + 문제 20개</footer>
+</div>
+<script>
+(function(){
+  var KEY="tech5_v1";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return{}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function norm(s){return (s||"").replace(/\s+/g,"").replace(/[.,·’'"()]/g,"").toLowerCase();}
+  var total=document.querySelectorAll(".qbox").length;
+
+  function mark(box,right){
+    box.dataset.done="1";
+    box.querySelector(".exp").classList.add("show");
+    var s=load(); s[box.id]=right?1:0; save(s); paint();
+  }
+  document.querySelectorAll(".qbox[data-type=mc]").forEach(function(box){
+    var ans=parseInt(box.dataset.a,10);
+    box.querySelectorAll(".opt").forEach(function(btn,i){
+      btn.addEventListener("click",function(){
+        if(box.dataset.done) return;
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true;
+          if(j===ans) b.classList.add("ok"); else if(j===i) b.classList.add("no");
+        });
+        mark(box, i===ans);
+      });
+    });
+  });
+  document.querySelectorAll(".qbox[data-type=sa]").forEach(function(box){
+    var accept=(box.dataset.a||"").split("|").map(norm);
+    var input=box.querySelector("input"), btn=box.querySelector("button");
+    function check(){
+      if(box.dataset.done) return;
+      var right=accept.indexOf(norm(input.value))>=0;
+      input.classList.add(right?"ok":"no");
+      input.readOnly=true; btn.disabled=true;
+      mark(box,right);
+    }
+    btn.addEventListener("click",check);
+    input.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  });
+
+  function paint(){
+    var s=load(), right=0, done=0;
+    document.querySelectorAll(".qbox").forEach(function(b){
+      if(b.id in s){done++; if(s[b.id]===1) right++;}
+    });
+    document.querySelectorAll(".sv").forEach(function(el){ el.textContent=right+" / "+total; });
+    var d=document.getElementById("doneCount");
+    if(d) d.textContent=done+"문제 풀었습니다";
+    var bar=document.getElementById("bar");
+    if(bar) bar.style.width=(total?done/total*100:0)+"%";
+  }
+  function restore(){
+    var s=load();
+    document.querySelectorAll(".qbox").forEach(function(box){
+      if(!(box.id in s)) return;
+      box.dataset.done="1"; box.querySelector(".exp").classList.add("show");
+      if(box.dataset.type==="mc"){
+        var ans=parseInt(box.dataset.a,10);
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true; if(j===ans) b.classList.add("ok");
+        });
+        if(s[box.id]===0) box.querySelector(".exp").insertAdjacentHTML("afterbegin",
+          '<span class="ans" style="color:var(--bad)">지난번에 틀린 문제입니다</span>');
+      } else {
+        var inp=box.querySelector("input"), bt=box.querySelector("button");
+        inp.value=(box.dataset.a||"").split("|")[0];
+        inp.classList.add(s[box.id]===1?"ok":"no"); inp.readOnly=true; bt.disabled=true;
+      }
+    });
+    paint();
+  }
+  restore();
+  var r=document.getElementById("resetAll");
+  if(r) r.addEventListener("click",function(){
+    if(confirm("이 단원의 문제 기록을 모두 지울까요?")){ save({}); location.reload(); }
+  });
+
+  var links=[].slice.call(document.querySelectorAll("nav.jump a[href^='#']"));
+  if(links.length){
+    var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+    var onScroll=function(){
+      var y=window.scrollY+130,idx=0;
+      secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+      links.forEach(function(a,i){a.classList.toggle("now",i===idx);});
+    };
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  }
+})();
+</script>
+</body>
+</html>
