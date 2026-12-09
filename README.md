@@ -107,6 +107,7 @@ GitHub 저장소 → **Settings → Pages → Branch: main, / (root)** 선택 �
   - Ⅳ 기술과 발명: `.../tech_quest/unit4.html`
   - Ⅴ 재료의 활용과 제품 제작: `.../tech_quest/unit5.html`
   - Ⅵ 친환경 에너지와 수송 기술: `.../tech_quest/unit6.html`
+  - 🗝️ 정답과 해설 60제 (답안지, 부모용): `.../tech_quest/answers.html`
 - 🏛️ **역사 항해 12주**: `https://saigomad7.github.io/family-location/history_quest/`
   한국사 전체 흐름을 연표 한 장으로 잇는 주차별 학습 문서입니다. 과학과 같은 리듬으로 진행합니다.
 - 📐 **수학 사다리 12주**: `https://saigomad7.github.io/family-location/math_quest/`

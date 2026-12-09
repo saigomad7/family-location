@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE2DB">
+<title>기술·가정 정답과 해설 60제</title>
+<meta name="description" content="중2 기술·가정 Ⅳ·Ⅴ·Ⅵ단원 문제 60개의 정답과 해설을 한 문서에 모은 답안지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+  --good:#15666E; --bad:#8C2F3E; --good-bg:#DDEDEF; --bad-bg:#F6E4E7;
+  --key:#15666E; --kline:#92BFC4; --surface2:#EFF3EC;
+
+    --ink:#131C18; --ink2:#2C3A33; --muted:#5F6E66; --faint:#8A968F;
+    --mist:#DCE2DB; --surface:#F8FAF6; --surface2:#EFF3EC;
+    --line:#C3CCC1; --hair:#DDE4DB;
+    --kelp:#15666E; --kelp-wash:#DDEDEF; --kelp-line:#92BFC4;
+    --amber:#8F6209; --amber-wash:#F5EAD0; --amber-line:#DCC79B;
+    --berry:#8C2F3E; --berry-wash:#F3DFE2; --berry-line:#D9A8B0;
+    --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"D2Coding",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.75;letter-spacing:-0.01em;
+    padding:0 18px calc(70px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ===== 표지 ===== */
+  .cover{padding:44px 0 30px;border-bottom:2px solid var(--ink);}
+  .cover .kicker{font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--kelp);margin:0 0 16px;}
+  .cover h1{font-size:clamp(27px,6vw,44px);font-weight:700;line-height:1.24;
+    letter-spacing:-0.035em;margin:0 0 16px;max-width:21ch;}
+  .cover .lede{font-size:clamp(15.5px,2vw,18px);font-weight:300;color:var(--ink2);
+    max-width:62ch;margin:0 0 24px;line-height:1.72;}
+  .cover .lede b{font-weight:600;color:var(--ink);}
+  .metaline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);
+    font-size:11.5px;color:var(--muted);letter-spacing:0.03em;}
+  .metaline b{color:var(--ink);font-weight:500;}
+
+  .summary{background:var(--ink);border-radius:3px;padding:26px 22px 24px;margin:28px 0 0;}
+  .summary h2{color:#F6FAF5;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-0.02em;}
+  .summary .sd{color:#93A399;font-size:13.5px;font-weight:300;margin:0 0 22px;line-height:1.65;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;}
+  .kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#7E8F84;display:block;margin-bottom:5px;}
+  .kpi .kv{font-size:clamp(21px,3.2vw,28px);font-weight:700;color:#93D6DE;
+    letter-spacing:-0.03em;display:block;line-height:1.1;}
+  .kpi .kn{font-size:12px;color:#B9C6BC;display:block;margin-top:6px;
+    font-weight:300;line-height:1.5;}
+
+  /* ===== 이동 바 ===== */
+  nav.jump{position:sticky;top:0;z-index:40;margin:0 -18px;padding:0 18px;
+    background:rgba(220,226,219,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.jump .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.jump .row::-webkit-scrollbar{display:none;}
+  nav.jump a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    padding:6px 11px;border-radius:2px;text-decoration:none;}
+  nav.jump a.now{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+
+  /* ===== 섹션 ===== */
+  .sec{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:56px;}
+  .sec:last-of-type{border-bottom:0;}
+  .step-no{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .step-no .num{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:var(--kelp);width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-no .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--muted);}
+  .step-no .day{margin-left:auto;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.1em;color:var(--kelp);background:var(--kelp-wash);
+    border:1px solid var(--kelp-line);padding:3px 9px;border-radius:2px;}
+  .sec h2{font-size:clamp(22px,3.4vw,29px);font-weight:600;letter-spacing:-0.03em;
+    line-height:1.34;margin:0 0 14px;max-width:30ch;}
+  .sec h3{font-size:17.5px;font-weight:600;letter-spacing:-0.02em;margin:30px 0 10px;}
+  .sec > p{max-width:70ch;color:var(--ink2);margin:0 0 16px;}
+  .sec strong,.sec b{font-weight:600;color:var(--ink);}
+  .sec code{font-family:var(--mono);font-size:0.86em;background:var(--surface2);
+    border:1px solid var(--hair);padding:1px 5px;border-radius:2px;}
+
+  .plain{background:var(--surface2);border-left:3px solid var(--kelp);
+    padding:14px 17px;margin:0 0 20px;border-radius:0 2px 2px 0;max-width:74ch;}
+  .plain p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;}
+  .plain p + p{margin-top:10px;}
+  .plain b{color:var(--kelp);font-weight:600;}
+
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:20px 16px 16px;margin:20px 0 12px;}
+  .fig-t{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--kelp);margin:0 0 16px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fig.wide svg{min-width:640px;}
+  .fig-c{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:300;
+    line-height:1.65;padding-top:12px;border-top:1px solid var(--hair);}
+  .fig-c b{color:var(--ink);font-weight:600;}
+
+  .sb{fill:#fff;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-k{fill:#DDEDEF;stroke:#15666E;stroke-width:2;}
+  .sb-b{fill:#F3DFE2;stroke:#D9A8B0;stroke-width:1.5;}
+  .sb-a{fill:#F5EAD0;stroke:#DCC79B;stroke-width:1.5;}
+  .sb-g{fill:#EFF3EC;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-d{fill:#fff;stroke:#15666E;stroke-width:1.6;stroke-dasharray:5 4;}
+  .st{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#131C18;
+    text-anchor:middle;letter-spacing:-0.3px;}
+  .st-s{font-family:var(--sans);font-size:11.5px;font-weight:400;fill:#5F6E66;text-anchor:middle;}
+  .st-k{fill:#15666E;} .st-b{fill:#8C2F3E;} .st-a{fill:#8F6209;}
+  .sm{font-family:var(--mono);font-size:12px;fill:#131C18;text-anchor:middle;font-weight:500;}
+  .sm-s{font-family:var(--mono);font-size:10.5px;fill:#5F6E66;text-anchor:middle;}
+  .st-m{font-family:var(--mono);font-size:11px;fill:#8A968F;text-anchor:middle;letter-spacing:0.5px;}
+  .sl{stroke:#8A968F;stroke-width:1.6;fill:none;}
+  .sl-k{stroke:#15666E;stroke-width:2;fill:none;}
+  .sl-a{stroke:#8F6209;stroke-width:1.8;fill:none;}
+  .sl-d{stroke:#8A968F;stroke-width:1.4;fill:none;stroke-dasharray:4 4;}
+  .sa{fill:#8A968F;} .sa-k{fill:#15666E;} .sa-a{fill:#8F6209;}
+  .dot-k{fill:#15666E;} .dot-a{fill:#C99A2E;} .dot-b{fill:#8C2F3E;}
+
+  /* ===== 표 ===== */
+  .tw{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  .tw.wide table{min-width:560px;}
+  thead th{background:var(--ink);color:#E8EFE7;text-align:left;font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:11px 13px;}
+  tbody td{padding:11px 13px;border-top:1px solid var(--hair);vertical-align:top;
+    color:var(--ink2);line-height:1.62;}
+  tbody tr:nth-child(even) td{background:var(--surface2);}
+  td.hd{font-weight:600;color:var(--ink);}
+  td.mn{font-family:var(--mono);font-size:12.5px;}
+  td.ok{color:var(--kelp);font-weight:600;}
+  td.no{color:var(--berry);font-weight:600;}
+  td.wa{color:var(--amber);font-weight:600;}
+  td.fill{font-family:var(--mono);color:var(--faint);}
+
+  .note{background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .note p{margin:0;font-size:14px;color:#5C440C;line-height:1.72;}
+  .note p + p{margin-top:9px;}
+  .note b{font-weight:600;}
+  .note .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .alert{background:var(--berry-wash);border:1px solid var(--berry-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .alert p{margin:0;font-size:14px;color:#6B2430;line-height:1.72;}
+  .alert p + p{margin-top:9px;}
+  .alert b{font-weight:600;}
+  .alert .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+
+  /* ===== 카드 묶음 ===== */
+  .cards{display:grid;gap:12px;margin:18px 0 8px;}
+  @media(min-width:680px){.cards.two{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:15px 17px;}
+  .card .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--kelp);display:block;margin-bottom:7px;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;}
+
+  /* ===== 요일 할 일 ===== */
+  .todo{list-style:none;margin:20px 0 8px;padding:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .todo li + li{border-top:1px solid var(--hair);}
+  .todo label{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start;
+    padding:15px 16px;cursor:pointer;font-size:14.5px;line-height:1.65;color:var(--ink2);min-height:54px;}
+  .todo input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:1px 0 0;
+    border:1.5px solid var(--line);border-radius:2px;background:#fff;
+    display:grid;place-content:center;cursor:pointer;}
+  .todo input::after{content:"✓";font-size:13px;font-weight:700;color:#fff;transform:scale(0);}
+  .todo input:checked{background:var(--kelp);border-color:var(--kelp);}
+  .todo input:checked::after{transform:scale(1);}
+  .todo input:focus-visible{outline:2px solid var(--kelp);outline-offset:2px;}
+  .todo input:checked ~ .tt{color:var(--faint);text-decoration:line-through;}
+  .todo .tt b{color:var(--ink);font-weight:600;}
+
+  /* ===== 문제 ===== */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:15px 17px;margin:12px 0;}
+  .q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--kelp);
+    letter-spacing:0.12em;}
+  .q > p{margin:6px 0 0;font-size:15.5px;color:var(--ink);line-height:1.7;}
+  .q details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;}
+  .q summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;
+    font-weight:600;color:var(--kelp);letter-spacing:0.06em;padding:3px 0;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";}
+  .q details[open] summary::before{content:"− ";}
+  .q .ans{margin-top:9px;background:var(--kelp-wash);border-radius:2px;padding:12px 14px;
+    font-size:14px;color:var(--ink2);line-height:1.7;}
+  .q .ans b{color:var(--kelp);font-weight:600;}
+
+  /* ===== 설명 대본 ===== */
+  .script{background:var(--surface);border:1px solid var(--kelp-line);border-radius:3px;
+    padding:16px 18px;margin:18px 0 8px;}
+  .script .row{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px;
+    color:var(--ink2);line-height:1.7;}
+  .script .row + .row{margin-top:11px;padding-top:11px;border-top:1px solid var(--hair);}
+  .script .s{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--kelp);
+    font-weight:600;padding-top:4px;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:2px;padding:7px 14px;margin-top:14px;letter-spacing:0.04em;}
+
+  /* ===== 주차 목록 (허브) ===== */
+  .wlist{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;}
+  a.wk{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p" "d d";
+    gap:2px 14px;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--kelp);border-radius:3px;padding:15px 17px;
+    text-decoration:none;color:var(--ink);}
+  a.wk .n{grid-area:n;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:0.12em;color:var(--kelp);}
+  a.wk .t{grid-area:t;font-size:17px;font-weight:600;letter-spacing:-0.02em;}
+  a.wk .d{grid-area:d;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300;}
+  a.wk .p{grid-area:p;align-self:center;font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--hair);border-radius:2px;padding:4px 9px;white-space:nowrap;}
+  a.wk .p.done{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+  a.wk .p.ing{color:var(--amber);background:var(--amber-wash);border-color:var(--amber-line);}
+  .wk.soon{border-left-color:var(--line);opacity:.62;pointer-events:none;}
+  .wk.soon .n,.wk.soon .t{color:var(--muted);}
+
+  /* ===== 진행 막대 ===== */
+  .bar{height:7px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:12px;
+    border:1px solid var(--line);}
+  .bar i{display:block;height:100%;background:var(--kelp);width:0;transition:width .3s;}
+
+  /* ===== 페이지 이동 ===== */
+  .pager{display:flex;gap:9px;margin:26px 0 0;}
+  .pager a{flex:1;text-align:center;font-size:13.5px;font-weight:600;text-decoration:none;
+    color:var(--ink2);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;padding:14px 8px;}
+  .pager a.main{background:var(--kelp);border-color:var(--kelp);color:#fff;}
+  footer{padding:26px 0 10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:0.03em;line-height:1.8;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  /* 단원 집중 문서 전용 */
+  .fillin{background:#fff;border:1px dashed var(--line);border-radius:3px;
+    padding:13px 15px;margin:16px 0;font-size:14.5px;color:var(--muted);}
+  .fillin b{color:var(--ink);}
+  .two-col{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+  @media(min-width:620px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--kelp);
+    border-radius:2px;padding:13px 15px;font-size:14.5px;color:var(--ink2);}
+  .mini h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .mini p{margin:0;}
+  .sl-b{stroke:#8C2F3E;stroke-width:2;fill:none;}
+
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 17px;margin:12px 0}
+  .qbox .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--key);letter-spacing:.1em}
+  .qbox .qt{margin:7px 0 0;font-size:16px;line-height:1.68}
+  .qbox code{font-family:var(--mono);font-size:.9em;background:var(--surface2);border:1px solid var(--hair);
+    padding:1px 5px;border-radius:2px}
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+  .opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:inherit;
+    font-size:15px;color:var(--ink2);cursor:pointer;min-height:46px}
+  .opt .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+  .opt:active{background:var(--surface2)}
+  .opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.ok .n{color:var(--good)}
+  .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.no .n{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .sa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sa input{flex:1 1 180px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .sa input:focus{outline:2px solid var(--kline);outline-offset:-1px}
+  .sa button{flex:0 0 auto;padding:11px 18px;border:0;border-radius:3px;background:var(--key);color:#fff;
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sa input.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+  .sa input.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .exp{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2);
+    line-height:1.7;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--key)}
+  .exp .ans{font-family:var(--mono);font-size:13px;color:var(--key);display:block;margin-bottom:5px}
+
+  .wkfoot{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;
+    background:var(--surface2);border-radius:3px;font-size:14px;color:var(--muted)}
+  .wkfoot b{font-family:var(--mono);color:var(--key)}
+  .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:0}
+
+  .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
+    background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
+  .score b{font-family:var(--mono);color:var(--key);font-size:16px}
+  .bar{height:5px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .toc h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.9}
+  .toc ol b{color:var(--ink)}
+
+  ol.ans{list-style:none;margin:0;padding:0}
+  ol.ans li{display:flex;gap:11px;padding:14px 0;border-top:1px solid var(--hair)}
+  ol.ans li:first-child{border-top:0}
+  ol.ans .no{flex:0 0 26px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted);padding-top:3px}
+  ol.ans .bd{flex:1 1 auto;min-width:0}
+  ol.ans .qq{display:block;font-size:14px;color:var(--muted);margin-bottom:5px;line-height:1.6}
+  ol.ans .a{font-size:15.5px;font-weight:600;color:var(--key);display:block;line-height:1.55}
+  ol.ans .a .c{font-family:var(--mono);margin-right:5px}
+  ol.ans .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--faint);
+    border:1px solid var(--hair);border-radius:2px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+  ol.ans .alt{display:block;font-size:12.5px;color:var(--faint);font-family:var(--mono);margin-top:3px}
+  ol.ans .e{display:block;font-size:13.5px;color:var(--ink2);margin-top:5px;line-height:1.62}
+  .uhead{margin:36px -18px 0;padding:24px 18px 20px;background:var(--ink);color:#fff}
+  .uhead .t{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--kline);margin:0 0 7px}
+  .uhead h2{margin:0;font-size:23px;font-weight:700;letter-spacing:-.03em}
+  .uhead .d{margin:7px 0 0;font-size:13.5px;color:#B8C4BC;font-weight:300}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <p class="kicker">답안지 · 중2 기술·가정 · Ⅳ · Ⅴ · Ⅵ단원 · 60문제</p>
+  <h1>정답과 해설 60제</h1>
+  <p class="lede">세 단원 문서에 실린 <b>문제 60개의 정답</b>을 한 장에 모았습니다.
+  문제집 안에서도 선택지를 누르면 바로 정답과 해설이 열리지만,
+  <b>채점하거나 한꺼번에 훑어볼 때</b>는 이 문서가 빠릅니다.</p>
+  <div class="metaline">
+    <span>단원 <b>3단원</b></span><span>문항 <b>60문제</b></span>
+    <span>구성 <b>객관식 48 · 단답형 12</b></span>
+  </div>
+
+  <div class="note">
+    <h3>읽는 법</h3>
+    <p><b>객관식</b>은 선택지 번호(①~④)와 정답 내용을 함께 적었습니다. 문제 문서의 번호와 그대로 맞습니다.
+    <b>단답형</b>은 대표 정답을 굵게, 그 아래 <b>같이 정답 처리되는 표기</b>를 함께 적었습니다.</p>
+    <p style="margin-top:8px">문제 문서에서는 답을 눌러야 해설이 열리므로,
+    <b>이 답안지는 아이 폰에 같이 넣지 않는 편</b>이 좋습니다.</p>
+  </div>
+</header>
+
+<nav class="jump"><div class="row">
+<a href="#unit4">Ⅳ 기술과 발명</a>
+<a href="#unit5">Ⅴ 재료의 활용과 제품 제작</a>
+<a href="#unit6">Ⅵ 친환경 에너지와 수송 기술</a>
+</div></nav>
+
+<section id="unit4">
+  <div class="uhead">
+    <p class="t">Ⅳ단원 · 20문제</p>
+    <h2>기술과 발명</h2>
+    <p class="d">교과서 130 ~ 169쪽</p>
+  </div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">기술을 가장 알맞게 설명한 것은?</span><span class="a"><span class="c">③</span>사람이 생활을 더 편리하게 하려고 지식·도구·방법을 활용하는 모든 활동<span class="tag">객관식</span></span><span class="e">기술은 거창한 기계만이 아니라 <b>불편한 것을 편하게 만들려는 모든 활동</b>입니다. 지식·도구·방법이 함께 쓰입니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">기술의 특성 중 <b>협동성</b>에 해당하는 설명은?</span><span class="a"><span class="c">①</span>여러 사람이 함께 힘을 모아야 이루어진다<span class="tag">객관식</span></span><span class="e">기술의 특성은 <b>혁신성(끊임없이 나아짐) · 협동성(여럿이 함께) · 창조성(없던 것을 만듦)</b>입니다. 자연 법칙을 발견하는 것은 과학입니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">다리와 터널을 만드는 일은 어떤 기술 영역에 속하는가?</span><span class="a"><span class="c">①</span>건설 기술<span class="tag">객관식</span></span><span class="e">공간과 구조물을 만드는 것이 건설 기술입니다. 물건을 만들면 제조, 이동시키면 수송입니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">기술의 영역과 사례를 바르게 짝지은 것은?</span><span class="a"><span class="c">④</span>생명 기술 — 품종 개량<span class="tag">객관식</span></span><span class="e">생물을 이용하는 것이 생명 기술입니다. 지하철 운행은 수송, 스마트폰 제작은 제조, 백신 개발은 생명 기술입니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">1차 산업 혁명을 이끈 핵심 기술은?</span><span class="a"><span class="c">②</span>증기 기관<span class="tag">객관식</span></span><span class="e">1차는 증기 기관(힘), 2차는 전기(대량 생산), 3차는 컴퓨터와 인터넷(연결), 4차는 인공지능(판단)입니다. <b>힘 → 대량 → 연결 → 판단</b>으로 기억하세요.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">4차 산업 혁명의 특징으로 알맞은 것은?</span><span class="a"><span class="c">④</span>인공지능·사물인터넷·빅데이터로 기계가 스스로 판단한다<span class="tag">객관식</span></span><span class="e">기계가 사람의 <b>근육</b>을 대신하던 단계를 지나, 이제 <b>머리(판단)</b>를 돕는 단계입니다.</span></span></li>
+    <li><span class="no">07</span><span class="bd"><span class="qq">기술의 양면성을 보여 주는 예로 가장 알맞은 것은?</span><span class="a"><span class="c">②</span>자동차는 이동을 편리하게 했지만 사고와 대기 오염을 일으켰다<span class="tag">객관식</span></span><span class="e">양면성은 <b>같은 기술이 도움도 되고 해도 된다</b>는 뜻입니다. 좋은 점만 말하거나 나쁜 점만 말하면 양면성이 아닙니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">표준화를 통해 얻을 수 있는 가장 큰 이익은?</span><span class="a"><span class="c">③</span>부품을 서로 바꿔 끼울 수 있는 호환성<span class="tag">객관식</span></span><span class="e">표준화의 핵심 이익은 <b>호환성</b>입니다. 덕분에 대량 생산이 쉬워지고 값이 싸지며, 고장 난 부품만 갈아 끼울 수 있습니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">적정 기술의 조건으로 보기 <b>어려운</b> 것은?</span><span class="a"><span class="c">④</span>세계에서 가장 앞선 최신 기술을 쓸 것<span class="tag">객관식</span></span><span class="e">적정 기술은 <b>최신이 아니라 그곳에 알맞은</b> 기술입니다. 전기가 없는 곳에 최신 전기 제품을 주면 쓸 수 없습니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">항아리 냉장고가 전기 없이 시원해지는 까닭은?</span><span class="a"><span class="c">④</span>젖은 모래의 물이 증발하면서 열을 가져가기 때문<span class="tag">객관식</span></span><span class="e">과학에서 배운 <b>증발</b> 원리입니다. 물이 수증기로 변할 때 주위의 열을 가져가 온도가 내려갑니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">기술적 문제 해결 과정의 순서로 옳은 것은?</span><span class="a"><span class="c">②</span>문제 확인 → 해결 방안 탐색 → 실현 → 평가<span class="tag">객관식</span></span><span class="e">평가에서 문제가 발견되면 다시 <b>처음으로 돌아가</b> 고칩니다. 한 번에 끝나는 과정이 아닙니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">브레인스토밍을 할 때 지켜야 할 규칙으로 알맞은 것은?</span><span class="a"><span class="c">①</span>아이디어를 내는 동안에는 비판하지 않는다<span class="tag">객관식</span></span><span class="e">비판하면서 아이디어를 내면 좋은 생각이 나오다 맙니다. <b>먼저 많이 내고(확산), 그다음에 고릅니다(수렴).</b></span></span></li>
+    <li><span class="no">13</span><span class="bd"><span class="qq">지우개가 달린 연필은 어떤 발명 기법을 쓴 것인가?</span><span class="a"><span class="c">④</span>더하기<span class="tag">객관식</span></span><span class="e">연필과 지우개라는 <b>두 가지를 합친</b> 더하기 기법입니다.</span></span></li>
+    <li><span class="no">14</span><span class="bd"><span class="qq">포스트잇이 만들어진 과정이 보여 주는 것으로 알맞은 것은?</span><span class="a"><span class="c">①</span>잘 붙지 않는 접착제의 쓸모를 새로 찾아낸 용도 바꾸기<span class="tag">객관식</span></span><span class="e">실패한 접착제였지만 <b>“잘 안 붙는 게 오히려 좋은 데가 어디일까?”</b>라고 물어 메모지가 되었습니다. 발명은 새 물건보다 <b>새 쓸모</b>를 찾는 일일 때가 많습니다.</span></span></li>
+    <li><span class="no">15</span><span class="bd"><span class="qq">산업재산권에 해당하지 <b>않는</b> 것은?</span><span class="a"><span class="c">④</span>저작권<span class="tag">객관식</span></span><span class="e">산업재산권은 <b>특허·실용신안·디자인·상표</b> 네 가지입니다. 저작권은 따로 구분합니다.</span></span></li>
+    <li><span class="no">16</span><span class="bd"><span class="qq">저작권에 대한 설명으로 옳은 것은?</span><span class="a"><span class="c">③</span>작품을 만든 순간 자동으로 생긴다<span class="tag">객관식</span></span><span class="e">가장 큰 차이입니다 — <b>산업재산권은 등록해야 생기고, 저작권은 만든 순간 자동으로 생깁니다.</b></span></span></li>
+    <li><span class="no">17</span><span class="bd"><span class="qq">우리나라의 국가 표준을 나타내는 기호는 무엇인가? (알파벳 두 글자)</span><span class="a">KS<span class="tag">단답형</span></span><span class="alt">같이 정답: ks / 케이에스</span><span class="e">우리나라 표준은 <b>KS</b>, 국제 표준은 <b>ISO</b>입니다.</span></span></li>
+    <li><span class="no">18</span><span class="bd"><span class="qq">아이디어를 평가하지 않고 가능한 한 많이 떠올리는 사고 방식을 무엇이라 하는가?</span><span class="a">확산적 사고<span class="tag">단답형</span></span><span class="alt">같이 정답: 확산적사고 / 확산 사고</span><span class="e">확산적 사고입니다. 반대로 그중에서 가장 좋은 것을 골라내는 것은 <b>수렴적 사고</b>입니다.</span></span></li>
+    <li><span class="no">19</span><span class="bd"><span class="qq">씨 없는 수박은 어떤 발명 기법을 쓴 것인가? (두 글자)</span><span class="a">빼기<span class="tag">단답형</span></span><span class="alt">같이 정답: 빼기 기법</span><span class="e">있던 것(씨)을 없앤 <b>빼기</b> 기법입니다.</span></span></li>
+    <li><span class="no">20</span><span class="bd"><span class="qq">특허를 받기 위한 세 가지 조건 중, 세상에 없던 새로운 것이어야 한다는 조건을 무엇이라 하는가?</span><span class="a">신규성<span class="tag">단답형</span></span><span class="e">특허 요건은 <b>신규성·진보성·산업상 이용 가능성</b> 세 가지입니다. 이미 있던 것이거나 만들 수 없는 것은 특허가 되지 않습니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="unit5">
+  <div class="uhead">
+    <p class="t">Ⅴ단원 · 20문제</p>
+    <h2>재료의 활용과 제품 제작</h2>
+    <p class="d">교과서 170 ~ 203쪽</p>
+  </div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">욕실에 둘 선반을 만들려고 한다. 가장 알맞은 재료와 그 까닭은?</span><span class="a"><span class="c">③</span>플라스틱 — 물에 젖어도 썩거나 녹슬지 않기 때문<span class="tag">객관식</span></span><span class="e">재료는 <b>단점부터 지워 가며</b> 고릅니다. 목재는 물에 약하고 철은 녹슬기 때문에, 물이 많은 곳에는 플라스틱이 맞습니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">목재의 단점으로 알맞은 것은?</span><span class="a"><span class="c">③</span>습기에 약하고 휘거나 갈라지기 쉽다<span class="tag">객관식</span></span><span class="e">목재는 가볍고 가공이 쉬운 것이 장점이고, <b>물과 불에 약하고 휘거나 갈라지는 것</b>이 단점입니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">합판이 천연 목재보다 잘 휘지 않는 까닭은?</span><span class="a"><span class="c">①</span>얇은 판을 나뭇결이 서로 엇갈리게 겹쳐 붙였기 때문<span class="tag">객관식</span></span><span class="e">한쪽 판이 휘려 하면 결이 엇갈린 옆 판이 <b>반대 방향으로 붙잡아</b> 줍니다. 그래서 크고 고른 판을 얻을 수 있습니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">나무의 나이를 알 수 있는 방법으로 옳은 것은?</span><span class="a"><span class="c">②</span>나이테의 개수를 센다<span class="tag">객관식</span></span><span class="e">나이테는 <b>한 해에 한 줄씩</b> 생깁니다. 그래서 나이테를 세면 나무가 몇 해를 살았는지 알 수 있습니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">비철금속에 해당하는 것은?</span><span class="a"><span class="c">④</span>알루미늄<span class="tag">객관식</span></span><span class="e">철이 들어가면 철금속(강철·주철·탄소강), 철이 아닌 것이 비철금속(알루미늄·구리·아연)입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">전선의 속을 구리로 만드는 까닭은?</span><span class="a"><span class="c">④</span>전기가 잘 통하기 때문<span class="tag">객관식</span></span><span class="e">구리는 <b>전기 전도성</b>이 뛰어납니다. 알루미늄은 가벼워서 창틀이나 음료 캔에 많이 씁니다.</span></span></li>
+    <li><span class="no">07</span><span class="bd"><span class="qq">냄비 손잡이를 열경화성 플라스틱으로 만드는 까닭은?</span><span class="a"><span class="c">③</span>한 번 굳으면 열을 받아도 다시 물렁해지지 않기 때문<span class="tag">객관식</span></span><span class="e">열가소성은 열을 주면 다시 물렁해지므로 손잡이로 쓰면 녹습니다. <b>다시 녹여 재활용할 수 있는 쪽은 열가소성</b>입니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">구부러져도 열을 가하면 원래 모양으로 돌아오는 신소재는?</span><span class="a"><span class="c">③</span>형상 기억 합금<span class="tag">객관식</span></span><span class="e">안경테나 치아 교정기에 쓰입니다. 이름 그대로 <b>모양을 기억</b>하는 합금입니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">광섬유가 주로 쓰이는 곳으로 알맞은 것은?</span><span class="a"><span class="c">②</span>인터넷 통신선과 내시경<span class="tag">객관식</span></span><span class="e">광섬유는 <b>빛을 휘어서 멀리 전달</b>합니다. 그래서 통신선과 몸속을 들여다보는 내시경에 씁니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">재료를 가공할 때 가장 먼저 해야 할 일은?</span><span class="a"><span class="c">①</span>치수를 정확히 측정한다<span class="tag">객관식</span></span><span class="e">자르고 나면 되돌릴 수 없습니다. 목공에서 하는 말 그대로 <b>“두 번 재고 한 번 자른다”</b>입니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">드릴로 구멍을 뚫을 때의 안전 수칙으로 옳은 것은?</span><span class="a"><span class="c">④</span>재료를 바이스로 고정하고 장갑은 끼지 않는다<span class="tag">객관식</span></span><span class="e">장갑은 <b>회전하는 날에 말려 들어갈</b> 수 있어 위험합니다. 재료는 반드시 바이스나 클램프로 고정합니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">제작도(정투상도)를 구상도 대신 그리는 까닭으로 알맞은 것은?</span><span class="a"><span class="c">①</span>치수를 정확히 나타내어 그대로 만들 수 있기 때문<span class="tag">객관식</span></span><span class="e"><b>등각 투상도는 보여 주려고, 정투상도는 만들려고</b> 그립니다. 치수를 정확히 적을 수 있는 쪽은 정투상도입니다.</span></span></li>
+    <li><span class="no">13</span><span class="bd"><span class="qq">우리나라에서 쓰는 제3각법의 배치로 옳은 것은?</span><span class="a"><span class="c">①</span>정면도를 가운데 두고 평면도는 위, 우측면도는 오른쪽에 놓는다<span class="tag">객관식</span></span><span class="e">제3각법은 <b>보는 방향과 그림 위치가 같은 쪽</b>이라 헷갈리지 않습니다.</span></span></li>
+    <li><span class="no">14</span><span class="bd"><span class="qq">톱으로 자를 때 그은 선의 <b>바깥쪽</b>을 자르는 까닭은?</span><span class="a"><span class="c">②</span>자른 뒤 다듬으면서 깎여 나가 치수가 작아지기 때문<span class="tag">객관식</span></span><span class="e">선 위를 자르면 다듬은 뒤 치수가 <b>설계보다 작아집니다.</b> 그래서 여유를 두고 바깥을 자릅니다.</span></span></li>
+    <li><span class="no">15</span><span class="bd"><span class="qq">제품을 설계할 때 따져야 할 조건으로 보기 <b>어려운</b> 것은?</span><span class="a"><span class="c">①</span>만든 사람의 나이<span class="tag">객관식</span></span><span class="e">설계 조건은 <b>기능·구조·재료·비용·안전·환경</b>입니다. 설계는 만들기 전에 실수를 미리 해 보는 일입니다.</span></span></li>
+    <li><span class="no">16</span><span class="bd"><span class="qq">정리함을 만드는 순서로 옳은 것은?</span><span class="a"><span class="c">①</span>금긋기 → 자르기 → 다듬기 → 조립<span class="tag">객관식</span></span><span class="e">순서를 바꾸면 안 됩니다. <b>조립한 뒤에는 다듬을 수 없기</b> 때문입니다.</span></span></li>
+    <li><span class="no">17</span><span class="bd"><span class="qq">나무를 잘게 부순 섬유를 눌러 굳혀 만든 인공 목재의 이름은? (알파벳 세 글자)</span><span class="a">MDF<span class="tag">단답형</span></span><span class="alt">같이 정답: mdf / 엠디에프</span><span class="e">MDF입니다. 표면이 아주 고르고 값이 싸지만 물에는 약합니다.</span></span></li>
+    <li><span class="no">18</span><span class="bd"><span class="qq">열을 가하면 다시 물렁해져 모양을 바꿀 수 있어 재활용이 쉬운 플라스틱을 무엇이라 하는가?</span><span class="a">열가소성 수지<span class="tag">단답형</span></span><span class="alt">같이 정답: 열가소성 / 열가소성 플라스틱</span><span class="e">열가소성 수지입니다. ‘가소(可塑)’는 <b>빚을 수 있다</b>는 뜻입니다. 반대는 열경화성입니다.</span></span></li>
+    <li><span class="no">19</span><span class="bd"><span class="qq">톱질, 드릴 작업을 할 때 재료가 움직이지 않도록 붙잡아 고정하는 공구의 이름은?</span><span class="a">바이스<span class="tag">단답형</span></span><span class="alt">같이 정답: 클램프 / 바이스(클램프)</span><span class="e">바이스(또는 클램프)입니다. 손으로 잡고 작업하는 것이 가장 많이 어기는 안전 수칙입니다.</span></span></li>
+    <li><span class="no">20</span><span class="bd"><span class="qq">물체의 세 면을 한 번에 나타내어 모양을 한눈에 알아보기 쉽게 그린 그림을 무엇이라 하는가?</span><span class="a">등각 투상도<span class="tag">단답형</span></span><span class="alt">같이 정답: 등각투상도 / 등각 투상법</span><span class="e">등각 투상도입니다. 보여 주기에 좋지만, 정확한 치수를 적어 만들려면 <b>정투상도</b>가 필요합니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="unit6">
+  <div class="uhead">
+    <p class="t">Ⅵ단원 · 20문제</p>
+    <h2>친환경 에너지와 수송 기술</h2>
+    <p class="d">교과서 204 ~ 245쪽</p>
+  </div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">화석 연료의 문제점으로 알맞게 짝지은 것은?</span><span class="a"><span class="c">④</span>언젠가 바닥나고, 태울 때 환경을 오염시킨다<span class="tag">객관식</span></span><span class="e">화석 연료는 만들어지는 데 수억 년이 걸리지만 쓰는 데는 수백 년입니다. 또 태우면 <b>이산화탄소</b>가 나와 지구 온난화를 일으킵니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">‘신재생 에너지’라는 이름에서 ‘재생’이 뜻하는 것은?</span><span class="a"><span class="c">②</span>다시 채워져 계속 쓸 수 있다는 뜻<span class="tag">객관식</span></span><span class="e">석유는 쓰면 없어지지만 <b>햇빛과 바람은 내일도 옵니다.</b> 그래서 재생 에너지라고 합니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">태양광 발전과 태양열 발전의 차이로 옳은 것은?</span><span class="a"><span class="c">②</span>태양광은 빛으로 전기를, 태양열은 열로 물을 데운다<span class="tag">객관식</span></span><span class="e">이름에 답이 있습니다 — <b>광(光) = 빛 = 전기</b>, <b>열 = 온수</b>.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">밀물과 썰물의 힘을 이용하는 발전 방식은?</span><span class="a"><span class="c">③</span>조력 발전<span class="tag">객관식</span></span><span class="e">수력은 <b>강에서 떨어지는 물</b>, 조력은 <b>바다의 밀물과 썰물</b>을 이용합니다. 둘 다 물이지만 강이냐 바다냐로 갈립니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">신재생 에너지의 공통된 약점으로 알맞은 것은?</span><span class="a"><span class="c">②</span>설치비가 비싸고 날씨·장소에 따라 생산량이 일정하지 않다<span class="tag">객관식</span></span><span class="e"><b>태양광은 밤에, 풍력은 바람이 없을 때</b> 만들지 못합니다. 이 들쑥날쑥함이 가장 큰 숙제입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">음식물 쓰레기나 식물을 이용해 얻는 에너지를 무엇이라 하는가?</span><span class="a"><span class="c">④</span>바이오 에너지<span class="tag">객관식</span></span><span class="e">바이오(bio)는 <b>생물</b>이라는 뜻입니다. 생물에서 얻으므로 바이오 에너지입니다.</span></span></li>
+    <li><span class="no">07</span><span class="bd"><span class="qq">태양 전지 선풍기에서 에너지가 바뀌는 순서로 옳은 것은?</span><span class="a"><span class="c">④</span>빛 에너지 → 전기 에너지 → 운동 에너지<span class="tag">객관식</span></span><span class="e">태양 전지가 빛을 전기로 바꾸고, <b>모터</b>가 전기를 회전으로 바꿉니다. 과학에서 배운 전동기와 같은 원리입니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">태양 전지를 직렬로 더 연결했을 때 나타나는 변화로 옳은 것은?</span><span class="a"><span class="c">③</span>전압이 커져 모터가 더 힘차게 돈다<span class="tag">객관식</span></span><span class="e">직렬은 전압이 커지고, 병렬은 전류가 커져 더 오래 버팁니다. 선풍기가 약하면 <b>직렬 연결</b>을 늘려 봅니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">많은 양의 화물을 먼 나라로 싸게 보낼 때 가장 알맞은 수송 수단은?</span><span class="a"><span class="c">②</span>배 — 느리지만 많이 싣고 값이 싸다<span class="tag">객관식</span></span><span class="e">수송 수단은 <b>속도·비용·양·안전</b>을 따져 고릅니다. 모두 좋은 수단은 없어서 급한 것은 비행기, 많은 것은 배로 보냅니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">자동차에서 엔진이 만든 힘을 바퀴까지 보내는 장치는?</span><span class="a"><span class="c">④</span>동력 전달 장치<span class="tag">객관식</span></span><span class="e">힘을 <b>만드는</b> 것이 동력 발생 장치(엔진·모터), <b>보내는</b> 것이 동력 전달 장치(기어·축)입니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">‘제동 장치’가 하는 일은?</span><span class="a"><span class="c">③</span>달리던 차를 멈춘다<span class="tag">객관식</span></span><span class="e">제동(制動)은 <b>움직임(動)을 제지한다</b>는 뜻입니다. 브레이크가 여기에 해당합니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">울퉁불퉁한 길에서 차가 덜 흔들리게 해 주는 장치는?</span><span class="a"><span class="c">③</span>현가 장치<span class="tag">객관식</span></span><span class="e">현가(懸架)는 차체를 <b>매달아 둔다</b>는 뜻으로, 스프링이 충격을 흡수합니다.</span></span></li>
+    <li><span class="no">13</span><span class="bd"><span class="qq">4행정 기관의 순서로 옳은 것은?</span><span class="a"><span class="c">③</span>흡입 → 압축 → 폭발 → 배기<span class="tag">객관식</span></span><span class="e"><b>흡·압·폭·배</b>로 외웁니다. 들이마시고, 누르고, 터뜨리고, 내뱉습니다.</span></span></li>
+    <li><span class="no">14</span><span class="bd"><span class="qq">4행정 중 실제로 자동차를 움직이는 힘이 나오는 단계는?</span><span class="a"><span class="c">①</span>폭발 행정<span class="tag">객관식</span></span><span class="e">힘을 내는 단계는 <b>폭발 하나뿐</b>이고, 나머지 셋은 폭발을 준비하고 치우는 과정입니다.</span></span></li>
+    <li><span class="no">15</span><span class="bd"><span class="qq">수소 자동차의 가장 큰 장점은?</span><span class="a"><span class="c">①</span>움직일 때 나오는 것이 주로 물이어서 공기를 더럽히지 않는다<span class="tag">객관식</span></span><span class="e">수소와 산소를 반응시켜 전기를 만들고 <b>물</b>이 나옵니다. 다만 수소를 만들고 보관하기가 어려운 것이 숙제입니다.</span></span></li>
+    <li><span class="no">16</span><span class="bd"><span class="qq">자율 주행차에 대한 설명으로 알맞지 <b>않은</b> 것은?</span><span class="a"><span class="c">①</span>사고가 나도 책임질 사람이 분명해서 문제가 없다<span class="tag">객관식</span></span><span class="e">오히려 <b>“사고가 나면 누구 책임인가”</b>가 가장 큰 논쟁거리입니다. 기술이 좋아진 만큼 새로운 질문이 생깁니다.</span></span></li>
+    <li><span class="no">17</span><span class="bd"><span class="qq">햇빛을 받아 전기를 직접 만들어 내는 장치의 이름은?</span><span class="a">태양 전지<span class="tag">단답형</span></span><span class="alt">같이 정답: 태양전지 / 태양광 전지</span><span class="e">태양 전지입니다. 빛 에너지를 전기 에너지로 바꿉니다.</span></span></li>
+    <li><span class="no">18</span><span class="bd"><span class="qq">자동차에서 달리는 방향을 바꾸는 역할을 하는 장치는? (네 글자)</span><span class="a">조향 장치<span class="tag">단답형</span></span><span class="alt">같이 정답: 조향장치 / 조향</span><span class="e">조향 장치입니다. 향(向)을 조절한다는 뜻이고, 핸들이 여기에 해당합니다.</span></span></li>
+    <li><span class="no">19</span><span class="bd"><span class="qq">공기를 뺀 관 속을 아주 빠른 속도로 달리는 미래 수송 수단의 이름은?</span><span class="a">하이퍼루프<span class="tag">단답형</span></span><span class="alt">같이 정답: 하이퍼 루프</span><span class="e">하이퍼루프입니다. 공기 저항이 거의 없어 비행기만큼 빠르지만 건설비가 매우 큽니다.</span></span></li>
+    <li><span class="no">20</span><span class="bd"><span class="qq">땅속의 열을 이용해 전기를 만들거나 난방을 하는 에너지를 무엇이라 하는가? (두 글자)</span><span class="a">지열<span class="tag">단답형</span></span><span class="alt">같이 정답: 지열 에너지 / 지열에너지</span><span class="e">지열입니다. 땅(地)의 열(熱)이라는 뜻으로, 화산 지대가 많은 아이슬란드에서 널리 씁니다.</span></span></li>
+  </ol>
+</section>
+
+<footer>
+  기술·가정 정답과 해설 60제 · Ⅳ · Ⅴ · Ⅵ단원 문제 문서의 답안지<br>
+  단답형은 띄어쓰기와 문장 부호 차이를 무시하고 채점합니다
+</footer>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll("nav.jump a[href^='#']"));
+  if(!links.length) return;
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+  var onScroll=function(){
+    var y=window.scrollY+130,idx=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+    links.forEach(function(a,i){a.classList.toggle("now",i===idx);});
+  };
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
