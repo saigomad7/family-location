@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE2DB">
+<title>한국사 기말 쪽집게 — 이것만</title>
+<meta name="description" content="중2 한국사 기말고사 범위를 단원별 핵심 요약과 쪽집게 문제로 정리한 문서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+  --good:#8C2F3E; --bad:#8C2F3E; --good-bg:#F6E4E7; --bad-bg:#F6E4E7;
+  --key:#8C2F3E; --kline:#D9A8B0; --surface2:#EFF3EC;
+
+    --ink:#131C18; --ink2:#2C3A33; --muted:#5F6E66; --faint:#8A968F;
+    --mist:#DCE2DB; --surface:#F8FAF6; --surface2:#EFF3EC;
+    --line:#C3CCC1; --hair:#DDE4DB;
+    --kelp:#8C2F3E; --kelp-wash:#F6E4E7; --kelp-line:#D9A8B0;
+    --amber:#8F6209; --amber-wash:#F5EAD0; --amber-line:#DCC79B;
+    --berry:#8C2F3E; --berry-wash:#F3DFE2; --berry-line:#D9A8B0;
+    --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"D2Coding",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.75;letter-spacing:-0.01em;
+    padding:0 18px calc(70px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ===== 표지 ===== */
+  .cover{padding:44px 0 30px;border-bottom:2px solid var(--ink);}
+  .cover .kicker{font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--kelp);margin:0 0 16px;}
+  .cover h1{font-size:clamp(27px,6vw,44px);font-weight:700;line-height:1.24;
+    letter-spacing:-0.035em;margin:0 0 16px;max-width:21ch;}
+  .cover .lede{font-size:clamp(15.5px,2vw,18px);font-weight:300;color:var(--ink2);
+    max-width:62ch;margin:0 0 24px;line-height:1.72;}
+  .cover .lede b{font-weight:600;color:var(--ink);}
+  .metaline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);
+    font-size:11.5px;color:var(--muted);letter-spacing:0.03em;}
+  .metaline b{color:var(--ink);font-weight:500;}
+
+  .summary{background:var(--ink);border-radius:3px;padding:26px 22px 24px;margin:28px 0 0;}
+  .summary h2{color:#F6FAF5;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-0.02em;}
+  .summary .sd{color:#93A399;font-size:13.5px;font-weight:300;margin:0 0 22px;line-height:1.65;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;}
+  .kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#7E8F84;display:block;margin-bottom:5px;}
+  .kpi .kv{font-size:clamp(21px,3.2vw,28px);font-weight:700;color:#F0AEB8;
+    letter-spacing:-0.03em;display:block;line-height:1.1;}
+  .kpi .kn{font-size:12px;color:#B9C6BC;display:block;margin-top:6px;
+    font-weight:300;line-height:1.5;}
+
+  /* ===== 이동 바 ===== */
+  nav.jump{position:sticky;top:0;z-index:40;margin:0 -18px;padding:0 18px;
+    background:rgba(220,226,219,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.jump .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.jump .row::-webkit-scrollbar{display:none;}
+  nav.jump a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    padding:6px 11px;border-radius:2px;text-decoration:none;}
+  nav.jump a.now{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+
+  /* ===== 섹션 ===== */
+  .sec{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:56px;}
+  .sec:last-of-type{border-bottom:0;}
+  .step-no{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .step-no .num{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:var(--kelp);width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-no .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--muted);}
+  .step-no .day{margin-left:auto;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.1em;color:var(--kelp);background:var(--kelp-wash);
+    border:1px solid var(--kelp-line);padding:3px 9px;border-radius:2px;}
+  .sec h2{font-size:clamp(22px,3.4vw,29px);font-weight:600;letter-spacing:-0.03em;
+    line-height:1.34;margin:0 0 14px;max-width:30ch;}
+  .sec h3{font-size:17.5px;font-weight:600;letter-spacing:-0.02em;margin:30px 0 10px;}
+  .sec > p{max-width:70ch;color:var(--ink2);margin:0 0 16px;}
+  .sec strong,.sec b{font-weight:600;color:var(--ink);}
+  .sec code{font-family:var(--mono);font-size:0.86em;background:var(--surface2);
+    border:1px solid var(--hair);padding:1px 5px;border-radius:2px;}
+
+  .plain{background:var(--surface2);border-left:3px solid var(--kelp);
+    padding:14px 17px;margin:0 0 20px;border-radius:0 2px 2px 0;max-width:74ch;}
+  .plain p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;}
+  .plain p + p{margin-top:10px;}
+  .plain b{color:var(--kelp);font-weight:600;}
+
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:20px 16px 16px;margin:20px 0 12px;}
+  .fig-t{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--kelp);margin:0 0 16px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fig.wide svg{min-width:640px;}
+  .fig-c{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:300;
+    line-height:1.65;padding-top:12px;border-top:1px solid var(--hair);}
+  .fig-c b{color:var(--ink);font-weight:600;}
+
+  .sb{fill:#fff;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-k{fill:#F6E4E7;stroke:#8C2F3E;stroke-width:2;}
+  .sb-b{fill:#F3DFE2;stroke:#D9A8B0;stroke-width:1.5;}
+  .sb-a{fill:#F5EAD0;stroke:#DCC79B;stroke-width:1.5;}
+  .sb-g{fill:#EFF3EC;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-d{fill:#fff;stroke:#8C2F3E;stroke-width:1.6;stroke-dasharray:5 4;}
+  .st{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#131C18;
+    text-anchor:middle;letter-spacing:-0.3px;}
+  .st-s{font-family:var(--sans);font-size:11.5px;font-weight:400;fill:#5F6E66;text-anchor:middle;}
+  .st-k{fill:#8C2F3E;} .st-b{fill:#8C2F3E;} .st-a{fill:#8F6209;}
+  .sm{font-family:var(--mono);font-size:12px;fill:#131C18;text-anchor:middle;font-weight:500;}
+  .sm-s{font-family:var(--mono);font-size:10.5px;fill:#5F6E66;text-anchor:middle;}
+  .st-m{font-family:var(--mono);font-size:11px;fill:#8A968F;text-anchor:middle;letter-spacing:0.5px;}
+  .sl{stroke:#8A968F;stroke-width:1.6;fill:none;}
+  .sl-k{stroke:#8C2F3E;stroke-width:2;fill:none;}
+  .sl-a{stroke:#8F6209;stroke-width:1.8;fill:none;}
+  .sl-d{stroke:#8A968F;stroke-width:1.4;fill:none;stroke-dasharray:4 4;}
+  .sa{fill:#8A968F;} .sa-k{fill:#8C2F3E;} .sa-a{fill:#8F6209;}
+  .dot-k{fill:#8C2F3E;} .dot-a{fill:#C99A2E;} .dot-b{fill:#8C2F3E;}
+
+  /* ===== 표 ===== */
+  .tw{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  .tw.wide table{min-width:560px;}
+  thead th{background:var(--ink);color:#E8EFE7;text-align:left;font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:11px 13px;}
+  tbody td{padding:11px 13px;border-top:1px solid var(--hair);vertical-align:top;
+    color:var(--ink2);line-height:1.62;}
+  tbody tr:nth-child(even) td{background:var(--surface2);}
+  td.hd{font-weight:600;color:var(--ink);}
+  td.mn{font-family:var(--mono);font-size:12.5px;}
+  td.ok{color:var(--kelp);font-weight:600;}
+  td.no{color:var(--berry);font-weight:600;}
+  td.wa{color:var(--amber);font-weight:600;}
+  td.fill{font-family:var(--mono);color:var(--faint);}
+
+  .note{background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .note p{margin:0;font-size:14px;color:#5C440C;line-height:1.72;}
+  .note p + p{margin-top:9px;}
+  .note b{font-weight:600;}
+  .note .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .alert{background:var(--berry-wash);border:1px solid var(--berry-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .alert p{margin:0;font-size:14px;color:#6B2430;line-height:1.72;}
+  .alert p + p{margin-top:9px;}
+  .alert b{font-weight:600;}
+  .alert .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+
+  /* ===== 카드 묶음 ===== */
+  .cards{display:grid;gap:12px;margin:18px 0 8px;}
+  @media(min-width:680px){.cards.two{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:15px 17px;}
+  .card .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--kelp);display:block;margin-bottom:7px;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;}
+
+  /* ===== 요일 할 일 ===== */
+  .todo{list-style:none;margin:20px 0 8px;padding:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .todo li + li{border-top:1px solid var(--hair);}
+  .todo label{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start;
+    padding:15px 16px;cursor:pointer;font-size:14.5px;line-height:1.65;color:var(--ink2);min-height:54px;}
+  .todo input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:1px 0 0;
+    border:1.5px solid var(--line);border-radius:2px;background:#fff;
+    display:grid;place-content:center;cursor:pointer;}
+  .todo input::after{content:"✓";font-size:13px;font-weight:700;color:#fff;transform:scale(0);}
+  .todo input:checked{background:var(--kelp);border-color:var(--kelp);}
+  .todo input:checked::after{transform:scale(1);}
+  .todo input:focus-visible{outline:2px solid var(--kelp);outline-offset:2px;}
+  .todo input:checked ~ .tt{color:var(--faint);text-decoration:line-through;}
+  .todo .tt b{color:var(--ink);font-weight:600;}
+
+  /* ===== 문제 ===== */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:15px 17px;margin:12px 0;}
+  .q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--kelp);
+    letter-spacing:0.12em;}
+  .q > p{margin:6px 0 0;font-size:15.5px;color:var(--ink);line-height:1.7;}
+  .q details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;}
+  .q summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;
+    font-weight:600;color:var(--kelp);letter-spacing:0.06em;padding:3px 0;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";}
+  .q details[open] summary::before{content:"− ";}
+  .q .ans{margin-top:9px;background:var(--kelp-wash);border-radius:2px;padding:12px 14px;
+    font-size:14px;color:var(--ink2);line-height:1.7;}
+  .q .ans b{color:var(--kelp);font-weight:600;}
+
+  /* ===== 설명 대본 ===== */
+  .script{background:var(--surface);border:1px solid var(--kelp-line);border-radius:3px;
+    padding:16px 18px;margin:18px 0 8px;}
+  .script .row{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px;
+    color:var(--ink2);line-height:1.7;}
+  .script .row + .row{margin-top:11px;padding-top:11px;border-top:1px solid var(--hair);}
+  .script .s{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--kelp);
+    font-weight:600;padding-top:4px;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:2px;padding:7px 14px;margin-top:14px;letter-spacing:0.04em;}
+
+  /* ===== 주차 목록 (허브) ===== */
+  .wlist{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;}
+  a.wk{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p" "d d";
+    gap:2px 14px;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--kelp);border-radius:3px;padding:15px 17px;
+    text-decoration:none;color:var(--ink);}
+  a.wk .n{grid-area:n;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:0.12em;color:var(--kelp);}
+  a.wk .t{grid-area:t;font-size:17px;font-weight:600;letter-spacing:-0.02em;}
+  a.wk .d{grid-area:d;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300;}
+  a.wk .p{grid-area:p;align-self:center;font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--hair);border-radius:2px;padding:4px 9px;white-space:nowrap;}
+  a.wk .p.done{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+  a.wk .p.ing{color:var(--amber);background:var(--amber-wash);border-color:var(--amber-line);}
+  .wk.soon{border-left-color:var(--line);opacity:.62;pointer-events:none;}
+  .wk.soon .n,.wk.soon .t{color:var(--muted);}
+
+  /* ===== 진행 막대 ===== */
+  .bar{height:7px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:12px;
+    border:1px solid var(--line);}
+  .bar i{display:block;height:100%;background:var(--kelp);width:0;transition:width .3s;}
+
+  /* ===== 페이지 이동 ===== */
+  .pager{display:flex;gap:9px;margin:26px 0 0;}
+  .pager a{flex:1;text-align:center;font-size:13.5px;font-weight:600;text-decoration:none;
+    color:var(--ink2);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;padding:14px 8px;}
+  .pager a.main{background:var(--kelp);border-color:var(--kelp);color:#fff;}
+  footer{padding:26px 0 10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:0.03em;line-height:1.8;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  /* 단원 집중 문서 전용 */
+  .fillin{background:#fff;border:1px dashed var(--line);border-radius:3px;
+    padding:13px 15px;margin:16px 0;font-size:14.5px;color:var(--muted);}
+  .fillin b{color:var(--ink);}
+  .two-col{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+  @media(min-width:620px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--kelp);
+    border-radius:2px;padding:13px 15px;font-size:14.5px;color:var(--ink2);}
+  .mini h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .mini p{margin:0;}
+  .sl-b{stroke:#8C2F3E;stroke-width:2;fill:none;}
+
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 17px;margin:12px 0}
+  .qbox .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--key);letter-spacing:.1em}
+  .qbox .qt{margin:7px 0 0;font-size:16px;line-height:1.68}
+  .qbox code{font-family:var(--mono);font-size:.9em;background:var(--surface2);border:1px solid var(--hair);
+    padding:1px 5px;border-radius:2px}
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+  .opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:inherit;
+    font-size:15px;color:var(--ink2);cursor:pointer;min-height:46px}
+  .opt .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+  .opt:active{background:var(--surface2)}
+  .opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.ok .n{color:var(--good)}
+  .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.no .n{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .sa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sa input{flex:1 1 180px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .sa input:focus{outline:2px solid var(--kline);outline-offset:-1px}
+  .sa button{flex:0 0 auto;padding:11px 18px;border:0;border-radius:3px;background:var(--key);color:#fff;
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sa input.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+  .sa input.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .exp{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2);
+    line-height:1.7;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--key)}
+  .exp .ans{font-family:var(--mono);font-size:13px;color:var(--key);display:block;margin-bottom:5px}
+
+  .wkfoot{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;
+    background:var(--surface2);border-radius:3px;font-size:14px;color:var(--muted)}
+  .wkfoot b{font-family:var(--mono);color:var(--key)}
+  .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:0}
+
+  .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
+    background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
+  .score b{font-family:var(--mono);color:var(--key);font-size:16px}
+  .bar{height:5px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .toc h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.9}
+  .toc ol b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <p class="kicker">중2 한국사 · 기말고사 대비 · 핵심 요약 + 쪽집게 문제</p>
+  <h1>이것만</h1>
+  <p class="lede">
+    역사가 어려운 건 머리가 나빠서가 아닙니다. <b>외울 게 너무 많아 보여서</b>입니다.
+    그런데 시험에 실제로 나오는 건 생각보다 적습니다.
+    이 문서는 <b>시험에 나오는 것만</b> 남기고 전부 덜어 냈습니다.
+    한 단원에 <b>핵심 6~7개</b>, 그게 전부입니다.
+  </p>
+  <div class="metaline">
+    <span>단원 <b>4단원</b></span>
+    <span>핵심 <b>27개</b></span>
+    <span>문제 <b>40개</b></span>
+    <span>내 점수 <b class="sv">0 / 40</b></span>
+  </div>
+
+  <div class="summary">
+    <h2>먼저 이것만 알고 시작하세요</h2>
+    <p class="sd">공부를 시작하기 전에 마음부터 가볍게 만드는 것이 이 문서의 첫 번째 일입니다.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="kl">한 단원</span><span class="kv">20분</span>
+        <span class="kn">요약 읽고 문제 10개 · 그게 끝</span></div>
+      <div class="kpi"><span class="kl">외울 것</span><span class="kv">27개</span>
+        <span class="kn">교과서 전부가 아니라 27개</span></div>
+      <div class="kpi"><span class="kl">연도</span><span class="kv">8개</span>
+        <span class="kn">나머지는 외우지 않아도 됩니다</span></div>
+      <div class="kpi"><span class="kl">목표</span><span class="kv">절반 이상</span>
+        <span class="kn">만점이 아니라 ‘되는 만큼’</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump"><div class="row">
+  <a href="#how">쓰는 법</a>
+  <a href="#u1">Ⅲ 고려</a>
+  <a href="#u2">Ⅳ 조선 전기</a>
+  <a href="#u3">Ⅴ 조선 후기</a>
+  <a href="#u4">Ⅵ 근현대</a>
+  <a href="#year">연도 8개</a>
+  <a href="#last">시험 전날</a>
+</div></nav>
+
+<section class="sec" id="how">
+  <div class="step-no"><span class="num">0</span><span class="lbl">시작</span></div>
+  <h2>역사 점수가 안 나오는 진짜 이유</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 1 · 어디서 막히는 걸까</p>
+    <svg viewBox="0 0 420 192" role="img" aria-label="사건을 낱개로 외울 때와 흐름으로 꿸 때의 차이">
+      <rect class="sb" x="8" y="12" width="194" height="124" rx="3"/>
+      <text class="st-s st-b" x="105" y="34">이렇게 공부하면 안 외워집니다</text>
+      <rect class="sb-b" x="26" y="48" width="48" height="24" rx="2"/>
+      <rect class="sb-b" x="86" y="48" width="48" height="24" rx="2"/>
+      <rect class="sb-b" x="146" y="48" width="38" height="24" rx="2"/>
+      <rect class="sb-b" x="26" y="80" width="48" height="24" rx="2"/>
+      <rect class="sb-b" x="86" y="80" width="48" height="24" rx="2"/>
+      <rect class="sb-b" x="146" y="80" width="38" height="24" rx="2"/>
+      <text class="sm-s" x="105" y="126">사건을 낱개로 · 서로 따로</text>
+
+      <rect class="sb" x="218" y="12" width="194" height="124" rx="3"/>
+      <text class="st-s st-k" x="315" y="34">이렇게 하면 외워집니다</text>
+      <rect class="sb-k" x="236" y="60" width="44" height="26" rx="2"/>
+      <rect class="sb-k" x="294" y="60" width="44" height="26" rx="2"/>
+      <rect class="sb-k" x="352" y="60" width="44" height="26" rx="2"/>
+      <path class="sl-k" d="M280 73 L290 73"/><polygon class="sa-k" points="290,68 298,73 290,78"/>
+      <path class="sl-k" d="M338 73 L348 73"/><polygon class="sa-k" points="348,68 356,73 348,78"/>
+      <text class="sm-s" x="315" y="108">앞 사건이 뒤 사건의 원인</text>
+      <text class="sm-s" x="315" y="126">하나를 알면 옆이 딸려 옴</text>
+
+      <text class="st-m" x="210" y="172">그래서 이 문서는 모든 핵심을 <tspan font-weight="600">“왜 그렇게 됐나”</tspan>로 적었습니다</text>
+    </svg>
+    <p class="fig-c">외운 것은 시험장에서 사라지지만, <b>이유를 아는 것은 사라지지 않습니다.</b>
+    사건 이름이 기억 안 나도 <b>“아 그거, 세금이 너무 무거워서 일어난 거”</b>라고 떠오르면 답이 보입니다.</p>
+  </div>
+
+  <div class="plain">
+    <p><b>푸는 순서</b> — ① 단원 요약표를 한 번 읽습니다(5분).
+    ② 바로 그 단원 문제 10개를 풉니다. ③ 틀린 것만 요약표에서 다시 봅니다.
+    <b>처음부터 다 외우려 하지 마세요.</b> 문제를 먼저 풀면 <b>무엇이 중요한지</b>가 저절로 드러납니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="u1">
+  <div class="step-no"><span class="num">1</span><span class="lbl">Ⅲ단원</span></div>
+  <h2>고려 — 한 줄로 말하면</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“밖에서 쳐들어오는 걸 계속 막아 낸 나라”</b>입니다.
+    거란 → 여진 → 몽골 → 홍건적·왜구. 고려사의 절반은 <b>누가 쳐들어왔고 누가 막았나</b>입니다.</p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">왕건</td><td>후삼국 통일 · 호족과 혼인 · 북진 정책</td><td>고려를 세운 사람. 호족을 <b>힘으로가 아니라 혼인으로</b> 끌어안음</td></tr>
+      <tr><td class="hd">광종</td><td><b>노비안검법 · 과거제</b></td><td>호족 힘 빼기 + 왕이 직접 인재 뽑기 = <b>왕권 강화</b></td></tr>
+      <tr><td class="hd">서희</td><td>거란 1차 침입 때 <b>담판</b>으로 강동 6주 획득</td><td><b>싸우지 않고 땅을 얻은</b> 사례. 단골 문제</td></tr>
+      <tr><td class="hd">강감찬</td><td>거란 3차 침입 <b>귀주 대첩</b></td><td>서희(말)와 강감찬(싸움)을 <b>짝으로</b> 기억</td></tr>
+      <tr><td class="hd">무신정변</td><td>문신 우대·무신 차별에 쌓인 불만 폭발</td><td>이후 100년간 무신이 정권을 잡음</td></tr>
+      <tr><td class="hd">몽골 항쟁</td><td><b>강화도 천도 · 팔만대장경 · 삼별초</b></td><td>셋을 묶어서 외우면 한 문제는 건집니다</td></tr>
+      <tr><td class="hd">공민왕</td><td>원 간섭에서 벗어나려 개혁 · 쌍성총관부 수복</td><td>고려 마지막 개혁. 몽골 풍습 금지</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="hfu1q1" data-type="mc" data-a="2">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">광종이 실시한 정책으로 왕권 강화에 도움이 된 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>위화도 회군</span></button><button class="opt" type="button"><span class="n">②</span><span>대동법 실시</span></button><button class="opt" type="button"><span class="n">③</span><span>노비안검법과 과거제</span></button><button class="opt" type="button"><span class="n">④</span><span>훈민정음 창제</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>노비안검법은 호족의 힘을 빼고, 과거제는 왕이 직접 인재를 뽑게 했습니다. <b>둘 다 왕권 강화</b>로 이어집니다.</div>
+</div>
+<div class="qbox" id="hfu1q2" data-type="mc" data-a="2">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">거란의 1차 침입 때 담판으로 강동 6주를 얻어 낸 인물은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>윤관</span></button><button class="opt" type="button"><span class="n">②</span><span>강감찬</span></button><button class="opt" type="button"><span class="n">③</span><span>서희</span></button><button class="opt" type="button"><span class="n">④</span><span>최영</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span><b>서희는 말로, 강감찬은 싸움으로</b> 거란을 막았습니다. 짝으로 외우면 헷갈리지 않습니다.</div>
+</div>
+<div class="qbox" id="hfu1q3" data-type="mc" data-a="1">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">강감찬이 거란을 크게 물리친 전투의 이름은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>한산도 대첩</span></button><button class="opt" type="button"><span class="n">②</span><span>귀주 대첩</span></button><button class="opt" type="button"><span class="n">③</span><span>살수 대첩</span></button><button class="opt" type="button"><span class="n">④</span><span>행주 대첩</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>귀주 대첩(1019)입니다. 살수 대첩은 고구려 을지문덕, 한산도·행주는 임진왜란입니다.</div>
+</div>
+<div class="qbox" id="hfu1q4" data-type="mc" data-a="1">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">무신정변이 일어난 까닭으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>과거제가 없어졌기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>문신은 우대받고 무신은 차별받는 데 불만이 쌓였기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>몽골이 쳐들어왔기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>왕이 무신만 지나치게 아꼈기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>차별에 쌓인 불만이 터진 것입니다. 이후 <b>약 100년간 무신이 정권</b>을 잡습니다.</div>
+</div>
+<div class="qbox" id="hfu1q5" data-type="mc" data-a="2">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">몽골이 쳐들어오자 고려가 도읍을 옮긴 곳은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>제주도</span></button><button class="opt" type="button"><span class="n">②</span><span>평양</span></button><button class="opt" type="button"><span class="n">③</span><span>강화도</span></button><button class="opt" type="button"><span class="n">④</span><span>진도</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>바다에 약한 몽골군을 피해 강화도로 옮겼습니다. <b>강화도 천도 · 팔만대장경 · 삼별초</b>를 한 묶음으로 외우세요.</div>
+</div>
+<div class="qbox" id="hfu1q6" data-type="mc" data-a="2">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">몽골의 침입을 부처의 힘으로 이겨 내려고 만든 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>고려청자</span></button><button class="opt" type="button"><span class="n">②</span><span>직지심체요절</span></button><button class="opt" type="button"><span class="n">③</span><span>팔만대장경</span></button><button class="opt" type="button"><span class="n">④</span><span>삼국사기</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>팔만대장경입니다. 지금은 합천 해인사에 보관되어 있습니다.</div>
+</div>
+<div class="qbox" id="hfu1q7" data-type="mc" data-a="3">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">끝까지 몽골에 맞서 강화도에서 진도, 제주도로 옮겨 가며 싸운 군대는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>훈련도감</span></button><button class="opt" type="button"><span class="n">②</span><span>별기군</span></button><button class="opt" type="button"><span class="n">③</span><span>화랑도</span></button><button class="opt" type="button"><span class="n">④</span><span>삼별초</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>삼별초입니다. 이동 순서는 <b>강화도 → 진도 → 제주도</b>입니다.</div>
+</div>
+<div class="qbox" id="hfu1q8" data-type="mc" data-a="1">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">공민왕이 펼친 개혁으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>훈민정음을 만들었다</span></button><button class="opt" type="button"><span class="n">②</span><span>쌍성총관부를 되찾고 몽골 풍습을 금지했다</span></button><button class="opt" type="button"><span class="n">③</span><span>과거제를 처음 실시했다</span></button><button class="opt" type="button"><span class="n">④</span><span>수도를 강화도로 옮겼다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>원의 간섭에서 벗어나려 한 개혁입니다. 고려의 <b>마지막 개혁</b>으로 기억하세요.</div>
+</div>
+<div class="qbox" id="hfu1q9" data-type="mc" data-a="3">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">왕건이 호족 세력을 자기편으로 만들기 위해 쓴 방법은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>호족에게 세금을 두 배로 걷었다</span></button><button class="opt" type="button"><span class="n">②</span><span>호족을 모두 처형했다</span></button><button class="opt" type="button"><span class="n">③</span><span>호족을 외국으로 보냈다</span></button><button class="opt" type="button"><span class="n">④</span><span>여러 호족 집안과 혼인을 맺었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>힘으로 누르지 않고 <b>혼인으로 끌어안은</b> 것이 왕건의 방법입니다.</div>
+</div>
+<div class="qbox" id="hfu1q10" data-type="mc" data-a="2">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">고려를 한 줄로 설명할 때 가장 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>신분 제도가 아예 없던 나라</span></button><button class="opt" type="button"><span class="n">②</span><span>유교를 나라의 기본 이념으로 삼은 나라</span></button><button class="opt" type="button"><span class="n">③</span><span>거란·여진·몽골의 침입을 계속 막아 낸 나라</span></button><button class="opt" type="button"><span class="n">④</span><span>전쟁이 한 번도 없었던 평화로운 나라</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>고려사의 절반은 <b>누가 쳐들어왔고 누가 막았나</b>입니다. 유교를 기본으로 삼은 것은 조선입니다.</div>
+</div>
+</section>
+
+<section class="sec" id="u2">
+  <div class="step-no"><span class="num">2</span><span class="lbl">Ⅳ단원</span></div>
+  <h2>조선 전기 — 한 줄로 말하면</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“나라의 틀을 만든 시기”</b>입니다. 법(경국대전), 글자(훈민정음), 국경(4군 6진), 신분.
+    고려가 불교의 나라였다면 조선은 <b>성리학(유교)의 나라</b>입니다. 이 한 줄이 비교 문제의 답입니다.</p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">이성계</td><td><b>위화도 회군</b>으로 실권 장악 → 조선 건국</td><td>요동 치러 가다 <b>군대를 되돌린</b> 사건</td></tr>
+      <tr><td class="hd">통치 이념</td><td><b>성리학(유교)</b></td><td>고려=불교 ↔ 조선=유교. 비교 문제 단골</td></tr>
+      <tr><td class="hd">세종</td><td><b>훈민정음 · 측우기 · 4군 6진</b></td><td>백성이 글을 몰라 억울한 일을 당해서 만듦</td></tr>
+      <tr><td class="hd">경국대전</td><td>조선의 기본 법전 · <b>성종</b> 때 완성</td><td>“세종이 만들었다”로 내는 함정 주의</td></tr>
+      <tr><td class="hd">신분 제도</td><td>양반 · 중인 · 상민 · 천민</td><td>법으로는 양인/천민 둘, 실제로는 넷</td></tr>
+      <tr><td class="hd">임진왜란</td><td><b>1592</b> · 이순신(한산도) · 의병 · 거북선</td><td>이순신 + 의병 + 명의 지원, 셋이 이긴 이유</td></tr>
+      <tr><td class="hd">병자호란</td><td><b>1636</b> · 인조가 삼전도에서 항복</td><td>임진왜란(일본)과 병자호란(청)을 헷갈리지 말 것</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="hfu2q1" data-type="mc" data-a="0">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">이성계가 조선을 세우는 계기가 된 사건은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>위화도 회군</span></button><button class="opt" type="button"><span class="n">②</span><span>귀주 대첩</span></button><button class="opt" type="button"><span class="n">③</span><span>무신정변</span></button><button class="opt" type="button"><span class="n">④</span><span>임진왜란</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>요동을 치러 가다가 위화도에서 <b>군대를 되돌려</b> 실권을 잡았습니다.</div>
+</div>
+<div class="qbox" id="hfu2q2" data-type="mc" data-a="0">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">조선이 나라를 다스리는 기본 이념으로 삼은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>성리학(유교)</span></button><button class="opt" type="button"><span class="n">②</span><span>천주교</span></button><button class="opt" type="button"><span class="n">③</span><span>도교</span></button><button class="opt" type="button"><span class="n">④</span><span>불교</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span><b>고려는 불교, 조선은 유교</b>입니다. 두 나라를 비교하는 문제의 단골 답입니다.</div>
+</div>
+<div class="qbox" id="hfu2q3" data-type="mc" data-a="2">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">세종이 훈민정음을 만든 가장 큰 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>관리를 뽑는 시험을 치르기 위해서</span></button><button class="opt" type="button"><span class="n">②</span><span>외국에 자랑하기 위해서</span></button><button class="opt" type="button"><span class="n">③</span><span>백성이 글을 몰라 억울한 일을 당하는 것을 안타깝게 여겨서</span></button><button class="opt" type="button"><span class="n">④</span><span>중국과 무역을 하기 위해서</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>훈민정음은 <b>백성을 가르치는 바른 소리</b>라는 뜻입니다.</div>
+</div>
+<div class="qbox" id="hfu2q4" data-type="mc" data-a="1">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">조선의 기본 법전인 경국대전이 완성된 왕은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>영조</span></button><button class="opt" type="button"><span class="n">②</span><span>성종</span></button><button class="opt" type="button"><span class="n">③</span><span>태조</span></button><button class="opt" type="button"><span class="n">④</span><span>세종</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>세조 때 만들기 시작해 <b>성종</b> 때 완성되었습니다. “세종이 만들었다”는 함정에 주의하세요.</div>
+</div>
+<div class="qbox" id="hfu2q5" data-type="mc" data-a="0">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">세종 때의 업적으로 알맞지 <b>않은</b> 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>경국대전 완성</span></button><button class="opt" type="button"><span class="n">②</span><span>훈민정음 창제</span></button><button class="opt" type="button"><span class="n">③</span><span>4군 6진 개척</span></button><button class="opt" type="button"><span class="n">④</span><span>측우기 제작</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>경국대전은 성종 때 완성되었습니다. 나머지 셋은 모두 세종의 업적입니다.</div>
+</div>
+<div class="qbox" id="hfu2q6" data-type="mc" data-a="1">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">임진왜란이 일어난 해는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>1876년</span></button><button class="opt" type="button"><span class="n">②</span><span>1592년</span></button><button class="opt" type="button"><span class="n">③</span><span>1636년</span></button><button class="opt" type="button"><span class="n">④</span><span>1392년</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>1592년입니다. <b>임진왜란은 일본, 병자호란(1636)은 청</b>이라는 것만 구분하면 됩니다.</div>
+</div>
+<div class="qbox" id="hfu2q7" data-type="mc" data-a="3">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">이순신이 학익진 전법으로 크게 이긴 해전은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>살수 대첩</span></button><button class="opt" type="button"><span class="n">②</span><span>청산리 대첩</span></button><button class="opt" type="button"><span class="n">③</span><span>귀주 대첩</span></button><button class="opt" type="button"><span class="n">④</span><span>한산도 대첩</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>한산도 대첩입니다. 학이 날개를 편 모양으로 적을 감쌌습니다.</div>
+</div>
+<div class="qbox" id="hfu2q8" data-type="mc" data-a="2">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">임진왜란 때 백성들이 스스로 조직해 싸운 군대를 무엇이라 하는가?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>관군</span></button><button class="opt" type="button"><span class="n">②</span><span>별기군</span></button><button class="opt" type="button"><span class="n">③</span><span>의병</span></button><button class="opt" type="button"><span class="n">④</span><span>삼별초</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>의병입니다. 곽재우 등이 이끌었고, <b>이순신 + 의병 + 명의 지원</b>이 전쟁을 버틴 힘이었습니다.</div>
+</div>
+<div class="qbox" id="hfu2q9" data-type="mc" data-a="3">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">병자호란의 결과로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>일본과 조약을 맺었다</span></button><button class="opt" type="button"><span class="n">②</span><span>조선이 수도를 옮겼다</span></button><button class="opt" type="button"><span class="n">③</span><span>조선이 크게 이겨 청을 물리쳤다</span></button><button class="opt" type="button"><span class="n">④</span><span>인조가 삼전도에서 항복하고 청과 군신 관계를 맺었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>1637년 인조가 남한산성에서 나와 삼전도에서 항복했습니다.</div>
+</div>
+<div class="qbox" id="hfu2q10" data-type="mc" data-a="2">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">조선의 신분 구분으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>왕족 · 귀족 · 평민</span></button><button class="opt" type="button"><span class="n">②</span><span>사림 · 훈구 · 상민</span></button><button class="opt" type="button"><span class="n">③</span><span>양반 · 중인 · 상민 · 천민</span></button><button class="opt" type="button"><span class="n">④</span><span>호족 · 농민 · 노비</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>법으로는 양인과 천민 둘이지만, 실제 생활에서는 <b>네 층</b>으로 나뉘었습니다.</div>
+</div>
+</section>
+
+<section class="sec" id="u3">
+  <div class="step-no"><span class="num">3</span><span class="lbl">Ⅴ단원</span></div>
+  <h2>조선 후기 — 한 줄로 말하면</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“두 번의 전쟁으로 망가진 나라를 고치는 이야기”</b>입니다.
+    세금을 고치고(대동법·균역법), 정치 싸움을 줄이고(탕평책), 백성이 문화를 갖기 시작합니다(판소리·한글 소설).
+    <b>“무너졌다 → 고쳤다 → 백성이 자랐다”</b> 이 순서로 보면 전부 이어집니다.</p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">대동법</td><td>특산물로 내던 공납을 <b>토지 기준 쌀</b>로</td><td>가진 땅만큼 내게 해서 <b>가난한 백성 부담이 줄음</b></td></tr>
+      <tr><td class="hd">균역법</td><td><b>영조</b> · 군포를 2필 → 1필로</td><td>대동법(공납)과 균역법(군포)을 구분할 것</td></tr>
+      <tr><td class="hd">탕평책</td><td><b>영조·정조</b>가 붕당을 가리지 않고 인재 등용</td><td>붕당 싸움을 줄이려는 정책</td></tr>
+      <tr><td class="hd">정조</td><td><b>수원 화성</b> 건설 (정약용의 거중기)</td><td>개혁의 상징 도시</td></tr>
+      <tr><td class="hd">모내기법</td><td>생산량↑ 일손↓ → <b>넓은 땅을 짓는 농민(광작)</b> 등장</td><td>빈부 차이가 커진 원인</td></tr>
+      <tr><td class="hd">실학</td><td>생활에 도움 되는 학문 (농업·상공업·우리 것 연구)</td><td>성리학이 현실 문제를 못 풀어서 나옴</td></tr>
+      <tr><td class="hd">서민 문화</td><td><b>판소리 · 탈춤 · 한글 소설 · 풍속화</b></td><td>김홍도·신윤복 = 풍속화가. 넷을 묶어 기억</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="hfu3q1" data-type="mc" data-a="0">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">대동법에 대한 설명으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>특산물로 내던 공납을 토지를 기준으로 쌀 등으로 내게 한 제도</span></button><button class="opt" type="button"><span class="n">②</span><span>군대에 가는 대신 베를 내게 한 제도</span></button><button class="opt" type="button"><span class="n">③</span><span>과거를 없앤 제도</span></button><button class="opt" type="button"><span class="n">④</span><span>노비를 없앤 제도</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span><b>가진 땅만큼</b> 내게 해서 가난한 백성의 부담을 크게 줄였습니다.</div>
+</div>
+<div class="qbox" id="hfu3q2" data-type="mc" data-a="0">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">영조가 백성의 군포 부담을 절반으로 줄여 준 제도는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>균역법</span></button><button class="opt" type="button"><span class="n">②</span><span>영정법</span></button><button class="opt" type="button"><span class="n">③</span><span>대동법</span></button><button class="opt" type="button"><span class="n">④</span><span>과전법</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>균역법입니다. <b>대동법은 공납, 균역법은 군포</b>로 구분하세요.</div>
+</div>
+<div class="qbox" id="hfu3q3" data-type="mc" data-a="3">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">영조와 정조가 붕당 사이의 다툼을 줄이려고 펼친 정책은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>대동법</span></button><button class="opt" type="button"><span class="n">②</span><span>호패법</span></button><button class="opt" type="button"><span class="n">③</span><span>균역법</span></button><button class="opt" type="button"><span class="n">④</span><span>탕평책</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>탕평책입니다. 어느 한 붕당에 치우치지 않고 인재를 고루 썼습니다.</div>
+</div>
+<div class="qbox" id="hfu3q4" data-type="mc" data-a="2">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">정조가 개혁의 상징으로 건설한 도시이자 성은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>강화 산성</span></button><button class="opt" type="button"><span class="n">②</span><span>한양 도성</span></button><button class="opt" type="button"><span class="n">③</span><span>수원 화성</span></button><button class="opt" type="button"><span class="n">④</span><span>남한산성</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>수원 화성입니다. 정약용이 만든 <b>거중기</b>가 쓰였습니다.</div>
+</div>
+<div class="qbox" id="hfu3q5" data-type="mc" data-a="1">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">조선 후기에 모내기법이 널리 퍼지면서 나타난 변화로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>농사가 어려워져 쌀 생산이 줄었다</span></button><button class="opt" type="button"><span class="n">②</span><span>수확량이 늘고 일손이 줄어 넓은 땅을 짓는 농민이 생겼다</span></button><button class="opt" type="button"><span class="n">③</span><span>농사를 짓는 사람이 사라졌다</span></button><button class="opt" type="button"><span class="n">④</span><span>농민이 모두 노비가 되었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>이를 <b>광작</b>이라 하며, 이 때문에 농민 사이의 빈부 차이가 커졌습니다.</div>
+</div>
+<div class="qbox" id="hfu3q6" data-type="mc" data-a="3">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">실학이 등장한 까닭으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>과거 시험 과목이 바뀌었기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>왕이 명령했기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>외국에서 강제로 들여왔기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>성리학이 현실의 문제를 해결하지 못했기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>실학은 <b>백성의 실제 생활에 도움이 되는 것</b>을 연구한 학문입니다.</div>
+</div>
+<div class="qbox" id="hfu3q7" data-type="mc" data-a="3">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">조선 후기 서민 문화에 해당하지 <b>않는</b> 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>판소리</span></button><button class="opt" type="button"><span class="n">②</span><span>탈춤</span></button><button class="opt" type="button"><span class="n">③</span><span>한글 소설</span></button><button class="opt" type="button"><span class="n">④</span><span>성리학 경전 연구</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>서민 문화는 <b>판소리·탈춤·한글 소설·풍속화</b> 넷입니다. 묶어서 외우면 한 문제를 건집니다.</div>
+</div>
+<div class="qbox" id="hfu3q8" data-type="mc" data-a="2">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">씨름, 서당 등 백성의 생활 모습을 그린 조선 후기의 대표 화가는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>안견</span></button><button class="opt" type="button"><span class="n">②</span><span>정선</span></button><button class="opt" type="button"><span class="n">③</span><span>김홍도</span></button><button class="opt" type="button"><span class="n">④</span><span>김정희</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>김홍도입니다. 신윤복도 대표적인 <b>풍속화가</b>입니다.</div>
+</div>
+<div class="qbox" id="hfu3q9" data-type="mc" data-a="3">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">조선 후기를 한 줄로 설명할 때 가장 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>나라의 틀을 처음 만든 시기</span></button><button class="opt" type="button"><span class="n">②</span><span>외국과 교류를 완전히 끊은 시기</span></button><button class="opt" type="button"><span class="n">③</span><span>전쟁이 한 번도 없던 평화로운 시기</span></button><button class="opt" type="button"><span class="n">④</span><span>두 차례 전쟁으로 무너진 나라를 고쳐 가며 백성 문화가 자란 시기</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span><b>무너졌다 → 고쳤다 → 백성이 자랐다</b>의 순서로 보면 이 단원이 전부 이어집니다.</div>
+</div>
+<div class="qbox" id="hfu3q10" data-type="mc" data-a="2">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">대동법과 균역법의 공통점으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>외국과 무역을 늘리려는 제도였다</span></button><button class="opt" type="button"><span class="n">②</span><span>노비를 없애려는 제도였다</span></button><button class="opt" type="button"><span class="n">③</span><span>백성의 세금 부담을 줄이려는 제도였다</span></button><button class="opt" type="button"><span class="n">④</span><span>과거 제도를 바꾸려는 제도였다</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>둘 다 <b>세금 제도 개혁</b>입니다. 전쟁으로 어려워진 백성의 부담을 덜어 주려 한 것입니다.</div>
+</div>
+</section>
+
+<section class="sec" id="u4">
+  <div class="step-no"><span class="num">4</span><span class="lbl">Ⅵ단원</span></div>
+  <h2>근현대 — 한 줄로 말하면</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“문을 열었고 → 빼앗겼고 → 되찾았고 → 다시 싸웠다”</b>입니다.
+    사건이 많아 보이지만 <b>이 네 덩어리</b>에 전부 들어갑니다.
+    새 사건을 만나면 <b>네 덩어리 중 어디인지</b>부터 찾으세요.</p>
+  </div>
+
+  <div class="fig">
+    <p class="fig-t">도식 2 · 근현대를 네 덩어리로</p>
+    <svg viewBox="0 0 420 180" role="img" aria-label="개항 일제강점기 광복과 전쟁 산업화와 민주화의 네 덩어리">
+      <rect class="sb-k" x="8" y="12" width="98" height="64" rx="3"/>
+      <text class="st-s st-k" x="57" y="34">① 열다</text>
+      <text class="sm-s" x="57" y="52">강화도 조약</text>
+      <text class="sm-s" x="57" y="68">1876</text>
+      <rect class="sb-b" x="114" y="12" width="98" height="64" rx="3"/>
+      <text class="st-s st-b" x="163" y="34">② 빼앗기다</text>
+      <text class="sm-s" x="163" y="52">일제 강점기</text>
+      <text class="sm-s" x="163" y="68">1910~1945</text>
+      <rect class="sb-k" x="220" y="12" width="98" height="64" rx="3"/>
+      <text class="st-s st-k" x="269" y="34">③ 되찾다</text>
+      <text class="sm-s" x="269" y="52">광복 · 분단 · 전쟁</text>
+      <text class="sm-s" x="269" y="68">1945~1953</text>
+      <rect class="sb-a" x="326" y="12" width="86" height="64" rx="3"/>
+      <text class="st-s st-a" x="369" y="34">④ 세우다</text>
+      <text class="sm-s" x="369" y="52">산업화·민주화</text>
+      <text class="sm-s" x="369" y="68">1960~</text>
+
+      <rect class="sb" x="8" y="90" width="404" height="52" rx="3"/>
+      <text class="sm-s" x="210" y="110">새 사건이 나오면 이렇게 물으세요</text>
+      <text class="st-s" x="210" y="130">“이건 열 때야, 빼앗겼을 때야, 되찾을 때야, 세울 때야?”</text>
+      <text class="st-m" x="210" y="166">그것만 정해도 보기 네 개 중 둘은 지워집니다</text>
+    </svg>
+    <p class="fig-c">시험에서 모르는 사건이 나와도 <b>덩어리만 맞히면 찍기 확률이 2배</b>가 됩니다.
+    이것이 이 단원에서 가장 쓸모 있는 기술입니다.</p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">강화도 조약</td><td><b>1876</b> · 최초의 근대적 조약이자 <b>불평등 조약</b></td><td>‘최초’와 ‘불평등’ 두 낱말이 핵심</td></tr>
+      <tr><td class="hd">동학 농민 운동</td><td><b>1894</b> · 전봉준 · 탐관오리 처벌과 신분 차별 폐지 요구</td><td>백성이 스스로 일어난 운동</td></tr>
+      <tr><td class="hd">갑오개혁</td><td><b>신분제·과거제 폐지</b></td><td>조선의 신분제가 공식적으로 끝난 지점</td></tr>
+      <tr><td class="hd">3·1 운동</td><td><b>1919</b> · 전국 만세 운동 → <b>대한민국 임시정부</b></td><td>운동과 임시정부를 <b>원인-결과</b>로 묶을 것</td></tr>
+      <tr><td class="hd">민족 말살 통치</td><td>1930~40년대 · 신사 참배 · 창씨개명 · 우리말 금지</td><td>1910년대 무단 통치와 구분</td></tr>
+      <tr><td class="hd">광복과 분단</td><td><b>1945.8.15</b> 광복 → 38도선 → <b>1948.8.15</b> 정부 수립</td><td>두 8·15를 헷갈리지 말 것</td></tr>
+      <tr><td class="hd">6·25 전쟁</td><td><b>1950</b> 북한 남침 · 인천 상륙 작전 · <b>1953</b> 정전</td><td>끝난 게 아니라 <b>멈춘</b> 것(정전)</td></tr>
+      <tr><td class="hd">민주화</td><td>4·19(1960) → 5·18(1980) → <b>6월 민주 항쟁</b>(1987)</td><td>6월 항쟁의 결과 = <b>대통령 직선제</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="hfu4q1" data-type="mc" data-a="1">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">1876년 일본과 맺은 강화도 조약의 성격으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>우리나라에 매우 유리한 조약</span></button><button class="opt" type="button"><span class="n">②</span><span>우리나라 최초의 근대적 조약이자 불평등 조약</span></button><button class="opt" type="button"><span class="n">③</span><span>청과 맺은 조약</span></button><button class="opt" type="button"><span class="n">④</span><span>전쟁을 끝낸 조약</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span><b>‘최초’와 ‘불평등’</b> 두 낱말이 핵심입니다. 이 조약으로 개항이 시작되었습니다.</div>
+</div>
+<div class="qbox" id="hfu4q2" data-type="mc" data-a="1">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">1894년 전봉준을 중심으로 일어난 농민 운동에서 내세운 요구는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>수도 이전</span></button><button class="opt" type="button"><span class="n">②</span><span>탐관오리 처벌과 신분 차별 폐지</span></button><button class="opt" type="button"><span class="n">③</span><span>과거제 부활</span></button><button class="opt" type="button"><span class="n">④</span><span>불교 장려</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>동학 농민 운동입니다. <b>백성이 스스로 일어난</b> 운동이라는 점이 중요합니다.</div>
+</div>
+<div class="qbox" id="hfu4q3" data-type="mc" data-a="3">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">갑오개혁의 내용으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>서원을 새로 세웠다</span></button><button class="opt" type="button"><span class="n">②</span><span>한글을 처음 만들었다</span></button><button class="opt" type="button"><span class="n">③</span><span>군대를 없앴다</span></button><button class="opt" type="button"><span class="n">④</span><span>신분제와 과거제를 폐지했다</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>조선의 신분제가 <b>공식적으로 끝난</b> 지점입니다.</div>
+</div>
+<div class="qbox" id="hfu4q4" data-type="mc" data-a="1">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">3·1 운동의 결과로 세워진 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>독립협회</span></button><button class="opt" type="button"><span class="n">②</span><span>대한민국 임시정부</span></button><button class="opt" type="button"><span class="n">③</span><span>신간회</span></button><button class="opt" type="button"><span class="n">④</span><span>대한제국</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>3·1 운동(1919) → 임시정부. <b>원인과 결과로 묶어서</b> 외우세요.</div>
+</div>
+<div class="qbox" id="hfu4q5" data-type="mc" data-a="2">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">1930~40년대 일제가 실시한 민족 말살 통치의 내용으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>한글 교육을 크게 늘렸다</span></button><button class="opt" type="button"><span class="n">②</span><span>세금을 모두 없앴다</span></button><button class="opt" type="button"><span class="n">③</span><span>신사 참배와 창씨개명을 강요하고 우리말 사용을 금지했다</span></button><button class="opt" type="button"><span class="n">④</span><span>조선에 자치권을 주었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>1910년대의 <b>무단 통치</b>(헌병 경찰)와 구분해야 합니다.</div>
+</div>
+<div class="qbox" id="hfu4q6" data-type="mc" data-a="1">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">광복을 맞은 날과 대한민국 정부가 수립된 날을 바르게 짝지은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>1948년 8월 15일 광복 — 1953년 정부 수립</span></button><button class="opt" type="button"><span class="n">②</span><span>1945년 8월 15일 광복 — 1948년 8월 15일 정부 수립</span></button><button class="opt" type="button"><span class="n">③</span><span>1919년 광복 — 1945년 정부 수립</span></button><button class="opt" type="button"><span class="n">④</span><span>1945년 8월 15일 광복 — 1950년 6월 25일 정부 수립</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span><b>두 개의 8·15</b>를 헷갈리지 않는 것이 핵심입니다. 광복은 1945년, 정부 수립은 1948년입니다.</div>
+</div>
+<div class="qbox" id="hfu4q7" data-type="mc" data-a="3">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">6·25 전쟁에 대한 설명으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>1945년에 시작되어 1948년에 끝났다</span></button><button class="opt" type="button"><span class="n">②</span><span>1950년 남한이 먼저 북진해 시작되었다</span></button><button class="opt" type="button"><span class="n">③</span><span>전쟁이 완전히 끝나 평화 조약이 맺어졌다</span></button><button class="opt" type="button"><span class="n">④</span><span>1950년 북한의 남침으로 시작되어 1953년 정전 협정으로 멈췄다</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>끝난 것이 아니라 <b>멈춘 것(정전)</b>이라는 점이 중요합니다.</div>
+</div>
+<div class="qbox" id="hfu4q8" data-type="mc" data-a="0">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">1987년 6월 민주 항쟁의 가장 큰 성과는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>대통령 직선제 개헌을 이끌어 냈다</span></button><button class="opt" type="button"><span class="n">②</span><span>일제로부터 독립했다</span></button><button class="opt" type="button"><span class="n">③</span><span>남북이 통일되었다</span></button><button class="opt" type="button"><span class="n">④</span><span>6·25 전쟁을 끝냈다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>6·29 선언으로 <b>대통령을 국민이 직접 뽑는 직선제</b>가 되살아났습니다.</div>
+</div>
+<div class="qbox" id="hfu4q9" data-type="mc" data-a="3">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">1960년 3·15 부정 선거에 항의해 일어난 사건은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>5·18 민주화 운동</span></button><button class="opt" type="button"><span class="n">②</span><span>3·1 운동</span></button><button class="opt" type="button"><span class="n">③</span><span>6월 민주 항쟁</span></button><button class="opt" type="button"><span class="n">④</span><span>4·19 혁명</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>4·19 혁명입니다. 그 결과 이승만 대통령이 물러났습니다. 민주화는 <b>4·19 → 5·18 → 6월 항쟁</b> 순서입니다.</div>
+</div>
+<div class="qbox" id="hfu4q10" data-type="mc" data-a="2">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">근현대사를 네 덩어리로 나눌 때 그 순서로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>산업화 → 개항 → 광복 → 일제 강점기</span></button><button class="opt" type="button"><span class="n">②</span><span>일제 강점기 → 개항 → 산업화 → 광복</span></button><button class="opt" type="button"><span class="n">③</span><span>개항 → 일제 강점기 → 광복과 전쟁 → 산업화와 민주화</span></button><button class="opt" type="button"><span class="n">④</span><span>광복 → 개항 → 전쟁 → 일제 강점기</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span><b>열다 → 빼앗기다 → 되찾다 → 세우다</b>입니다. 모르는 사건이 나와도 이 중 어디인지만 정하면 보기 두 개는 지울 수 있습니다.</div>
+</div>
+</section>
+
+<section class="sec" id="year">
+  <div class="step-no"><span class="num">5</span><span class="lbl">최소한</span></div>
+  <h2>연도는 이 8개만</h2>
+
+  <p>연도를 다 외우려 하면 역사가 싫어집니다. <b>시험에 반복해서 나오는 건 사실 몇 개 안 됩니다.</b>
+  아래 8개만 외우고 나머지는 <b>“누가 먼저인지”</b>만 알면 됩니다.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>연도</th><th>사건</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">1392</td><td>조선 건국</td></tr>
+      <tr><td class="hd">1443</td><td>훈민정음 창제 (반포는 1446)</td></tr>
+      <tr><td class="hd">1592</td><td>임진왜란</td></tr>
+      <tr><td class="hd">1876</td><td>강화도 조약 (개항)</td></tr>
+      <tr><td class="hd">1894</td><td>동학 농민 운동 · 갑오개혁</td></tr>
+      <tr><td class="hd">1919</td><td>3·1 운동 · 임시정부</td></tr>
+      <tr><td class="hd">1945</td><td>광복 (8월 15일)</td></tr>
+      <tr><td class="hd">1950</td><td>6·25 전쟁</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="plain">
+    <p><b>외우는 요령</b> — <b>1392 → 1592 → 1876 → 1919 → 1945 → 1950.</b>
+    조선 세우고(1392), 200년 뒤 전쟁(1592), 그로부터 300년 뒤 문 열고(1876),
+    40여 년 뒤 만세(1919), 그 뒤 광복(1945), 5년 뒤 전쟁(1950).
+    <b>숫자가 아니라 간격으로</b> 외우면 훨씬 덜 헷갈립니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="last">
+  <div class="step-no"><span class="num">6</span><span class="lbl">마지막</span></div>
+  <h2>시험 전날과 시험장에서</h2>
+
+  <div class="two-col">
+    <div class="mini"><h4>전날 30분이면 되는 것</h4>
+      <p>① 단원마다 <b>“한 줄로 말하면”</b> 네 줄만 다시 읽기<br>
+      ② 연도 8개 소리 내어 읽기<br>
+      ③ <b>틀렸던 문제만</b> 다시 보기<br>
+      새로운 걸 보지 마세요. 전날은 <b>이미 아는 것을 굳히는 날</b>입니다.</p></div>
+    <div class="mini"><h4>모르는 문제가 나오면</h4>
+      <p>① 이게 <b>어느 시대</b> 이야기인지부터 정합니다<br>
+      ② 시대가 다른 보기를 지웁니다 (보통 1~2개가 지워집니다)<br>
+      ③ 남은 것 중 <b>“백성에게 유리한 쪽”</b>이 답인 경우가 많습니다<br>
+      빈칸으로 두지 마세요. <b>지우고 찍으면 확률이 올라갑니다.</b></p></div>
+  </div>
+
+  <div class="alert"><span class="lb">마지막으로</span>
+    <p>역사는 <b>한 번에 다 알게 되는 과목이 아닙니다.</b>
+    이번 시험에서 전부 맞힐 필요도 없습니다.
+    이 문서의 40문제 중 <b>절반만 확실히 해도</b> 점수는 확실히 올라갑니다.
+    <b>다 하려다 아무것도 안 하는 것보다, 반만 제대로 하는 게 낫습니다.</b></p>
+  </div>
+
+  <div class="score">맞힌 개수 <b class="sv">0 / 40</b><span id="doneCount">0문제 풀었습니다</span>
+    <button class="reset" id="resetAll">기록 지우기</button></div>
+  <div class="bar"><i id="bar"></i></div>
+</section>
+
+<footer>한국사 기말 쪽집게 · 중2 2학기 · 핵심 27개 + 문제 40개</footer>
+</div>
+<script>
+(function(){
+  var KEY="hist_final_v1";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return{}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function norm(s){return (s||"").replace(/\s+/g,"").replace(/[.,·’'"()]/g,"").toLowerCase();}
+  var total=document.querySelectorAll(".qbox").length;
+
+  function mark(box,right){
+    box.dataset.done="1";
+    box.querySelector(".exp").classList.add("show");
+    var s=load(); s[box.id]=right?1:0; save(s); paint();
+  }
+  document.querySelectorAll(".qbox[data-type=mc]").forEach(function(box){
+    var ans=parseInt(box.dataset.a,10);
+    box.querySelectorAll(".opt").forEach(function(btn,i){
+      btn.addEventListener("click",function(){
+        if(box.dataset.done) return;
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true;
+          if(j===ans) b.classList.add("ok"); else if(j===i) b.classList.add("no");
+        });
+        mark(box, i===ans);
+      });
+    });
+  });
+  document.querySelectorAll(".qbox[data-type=sa]").forEach(function(box){
+    var accept=(box.dataset.a||"").split("|").map(norm);
+    var input=box.querySelector("input"), btn=box.querySelector("button");
+    function check(){
+      if(box.dataset.done) return;
+      var right=accept.indexOf(norm(input.value))>=0;
+      input.classList.add(right?"ok":"no");
+      input.readOnly=true; btn.disabled=true;
+      mark(box,right);
+    }
+    btn.addEventListener("click",check);
+    input.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  });
+
+  function paint(){
+    var s=load(), right=0, done=0;
+    document.querySelectorAll(".qbox").forEach(function(b){
+      if(b.id in s){done++; if(s[b.id]===1) right++;}
+    });
+    document.querySelectorAll(".sv").forEach(function(el){ el.textContent=right+" / "+total; });
+    var d=document.getElementById("doneCount");
+    if(d) d.textContent=done+"문제 풀었습니다";
+    var bar=document.getElementById("bar");
+    if(bar) bar.style.width=(total?done/total*100:0)+"%";
+  }
+  function restore(){
+    var s=load();
+    document.querySelectorAll(".qbox").forEach(function(box){
+      if(!(box.id in s)) return;
+      box.dataset.done="1"; box.querySelector(".exp").classList.add("show");
+      if(box.dataset.type==="mc"){
+        var ans=parseInt(box.dataset.a,10);
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true; if(j===ans) b.classList.add("ok");
+        });
+        if(s[box.id]===0) box.querySelector(".exp").insertAdjacentHTML("afterbegin",
+          '<span class="ans" style="color:var(--bad)">지난번에 틀린 문제입니다</span>');
+      } else {
+        var inp=box.querySelector("input"), bt=box.querySelector("button");
+        inp.value=(box.dataset.a||"").split("|")[0];
+        inp.classList.add(s[box.id]===1?"ok":"no"); inp.readOnly=true; bt.disabled=true;
+      }
+    });
+    paint();
+  }
+  restore();
+  var r=document.getElementById("resetAll");
+  if(r) r.addEventListener("click",function(){
+    if(confirm("이 단원의 문제 기록을 모두 지울까요?")){ save({}); location.reload(); }
+  });
+
+  var links=[].slice.call(document.querySelectorAll("nav.jump a[href^='#']"));
+  if(links.length){
+    var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+    var onScroll=function(){
+      var y=window.scrollY+130,idx=0;
+      secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+      links.forEach(function(a,i){a.classList.toggle("now",i===idx);});
+    };
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  }
+})();
+</script>
+</body>
+</html>

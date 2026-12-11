@@ -103,6 +103,12 @@ GitHub 저장소 → **Settings → Pages → Branch: main, / (root)** 선택 �
 - ✍️ **국어 · 연역과 귀납** (단원 집중 문서, 도식 10장): `https://saigomad7.github.io/family-location/korean_quest/logic.html`
   논증 방법을 화살표 방향 하나로 가르고, 예제는 모두 중학생 생활에서 가져왔습니다.
 
+- 🎯 **역사 기말 쪽집게** (기말고사 대비 · 핵심 요약 + 문제 40개)
+  - 한국사(역사②): `.../history_quest/final.html` · 답안지 `.../history_quest/final-answers.html`
+  - 세계사(역사①): `.../world_quest/final.html` · 답안지 `.../world_quest/final-answers.html`
+
+  양을 최대한 줄인 문서입니다. 단원마다 핵심 6~7개와 쪽집게 문제 10개, 한 단원에 20분.
+
 - 🔧 **기술·가정 Ⅳ·Ⅴ·Ⅵ단원** (개념 정리 + 단원별 문제 20개)
   - Ⅳ 기술과 발명: `.../tech_quest/unit4.html`
   - Ⅴ 재료의 활용과 제품 제작: `.../tech_quest/unit5.html`

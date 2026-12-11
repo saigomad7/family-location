@@ -85,3 +85,18 @@ https://saigomad7.github.io/family-location/world_quest/
 - 정답을 한눈에 보려면 저장소 루트의 [`answers.html`](../answers.html)(네 과목 통합 답안지)을 쓰세요.
 
 주소: `https://saigomad7.github.io/family-location/world_quest/quiz.html`
+
+## 기말 쪽집게 (`final.html` · `final-answers.html`)
+
+세계사를 어려워할 때 쓰는 **기말고사 대비 문서**입니다. 12주 과정과 달리 **양을 최대한 줄였습니다.**
+
+- 단원마다 **"한 줄로 말하면"** + 꼭 나오는 것 6~7개 표 + **쪽집게 문제 10개**
+- 4단원 = 핵심 약 27개 + 문제 40개. 한 단원에 **20분**이면 끝납니다
+- 선택지를 누르면 즉시 채점되고 해설이 열립니다 (기록: `world_final_v1`)
+- `final-answers.html` — 40문제의 정답과 해설을 모은 **아빠용 답안지**
+  (완성된 문제 문서에서 직접 추출해 번호가 어긋나지 않습니다)
+
+설계 의도는 **"다 하려다 아무것도 안 하는 것"을 막는 것**입니다.
+그래서 연도도 8개만 추렸고, 시험장에서 쓰는 **찍기 요령**까지 넣었습니다.
+
+주소: `https://saigomad7.github.io/family-location/world_quest/final.html`

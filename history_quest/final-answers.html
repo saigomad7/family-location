@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE2DB">
+<title>한국사 기말 쪽집게 정답</title>
+<meta name="description" content="중2 한국사 기말 쪽집게 40문제의 정답과 해설.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+  --good:#8C2F3E; --bad:#8C2F3E; --good-bg:#F6E4E7; --bad-bg:#F6E4E7;
+  --key:#8C2F3E; --kline:#D9A8B0; --surface2:#EFF3EC;
+
+    --ink:#131C18; --ink2:#2C3A33; --muted:#5F6E66; --faint:#8A968F;
+    --mist:#DCE2DB; --surface:#F8FAF6; --surface2:#EFF3EC;
+    --line:#C3CCC1; --hair:#DDE4DB;
+    --kelp:#8C2F3E; --kelp-wash:#F6E4E7; --kelp-line:#D9A8B0;
+    --amber:#8F6209; --amber-wash:#F5EAD0; --amber-line:#DCC79B;
+    --berry:#8C2F3E; --berry-wash:#F3DFE2; --berry-line:#D9A8B0;
+    --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"D2Coding",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.75;letter-spacing:-0.01em;
+    padding:0 18px calc(70px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ===== 표지 ===== */
+  .cover{padding:44px 0 30px;border-bottom:2px solid var(--ink);}
+  .cover .kicker{font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--kelp);margin:0 0 16px;}
+  .cover h1{font-size:clamp(27px,6vw,44px);font-weight:700;line-height:1.24;
+    letter-spacing:-0.035em;margin:0 0 16px;max-width:21ch;}
+  .cover .lede{font-size:clamp(15.5px,2vw,18px);font-weight:300;color:var(--ink2);
+    max-width:62ch;margin:0 0 24px;line-height:1.72;}
+  .cover .lede b{font-weight:600;color:var(--ink);}
+  .metaline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);
+    font-size:11.5px;color:var(--muted);letter-spacing:0.03em;}
+  .metaline b{color:var(--ink);font-weight:500;}
+
+  .summary{background:var(--ink);border-radius:3px;padding:26px 22px 24px;margin:28px 0 0;}
+  .summary h2{color:#F6FAF5;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-0.02em;}
+  .summary .sd{color:#93A399;font-size:13.5px;font-weight:300;margin:0 0 22px;line-height:1.65;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;}
+  .kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#7E8F84;display:block;margin-bottom:5px;}
+  .kpi .kv{font-size:clamp(21px,3.2vw,28px);font-weight:700;color:#F0AEB8;
+    letter-spacing:-0.03em;display:block;line-height:1.1;}
+  .kpi .kn{font-size:12px;color:#B9C6BC;display:block;margin-top:6px;
+    font-weight:300;line-height:1.5;}
+
+  /* ===== 이동 바 ===== */
+  nav.jump{position:sticky;top:0;z-index:40;margin:0 -18px;padding:0 18px;
+    background:rgba(220,226,219,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.jump .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.jump .row::-webkit-scrollbar{display:none;}
+  nav.jump a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    padding:6px 11px;border-radius:2px;text-decoration:none;}
+  nav.jump a.now{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+
+  /* ===== 섹션 ===== */
+  .sec{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:56px;}
+  .sec:last-of-type{border-bottom:0;}
+  .step-no{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .step-no .num{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:var(--kelp);width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-no .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--muted);}
+  .step-no .day{margin-left:auto;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.1em;color:var(--kelp);background:var(--kelp-wash);
+    border:1px solid var(--kelp-line);padding:3px 9px;border-radius:2px;}
+  .sec h2{font-size:clamp(22px,3.4vw,29px);font-weight:600;letter-spacing:-0.03em;
+    line-height:1.34;margin:0 0 14px;max-width:30ch;}
+  .sec h3{font-size:17.5px;font-weight:600;letter-spacing:-0.02em;margin:30px 0 10px;}
+  .sec > p{max-width:70ch;color:var(--ink2);margin:0 0 16px;}
+  .sec strong,.sec b{font-weight:600;color:var(--ink);}
+  .sec code{font-family:var(--mono);font-size:0.86em;background:var(--surface2);
+    border:1px solid var(--hair);padding:1px 5px;border-radius:2px;}
+
+  .plain{background:var(--surface2);border-left:3px solid var(--kelp);
+    padding:14px 17px;margin:0 0 20px;border-radius:0 2px 2px 0;max-width:74ch;}
+  .plain p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;}
+  .plain p + p{margin-top:10px;}
+  .plain b{color:var(--kelp);font-weight:600;}
+
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:20px 16px 16px;margin:20px 0 12px;}
+  .fig-t{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--kelp);margin:0 0 16px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fig.wide svg{min-width:640px;}
+  .fig-c{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:300;
+    line-height:1.65;padding-top:12px;border-top:1px solid var(--hair);}
+  .fig-c b{color:var(--ink);font-weight:600;}
+
+  .sb{fill:#fff;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-k{fill:#F6E4E7;stroke:#8C2F3E;stroke-width:2;}
+  .sb-b{fill:#F3DFE2;stroke:#D9A8B0;stroke-width:1.5;}
+  .sb-a{fill:#F5EAD0;stroke:#DCC79B;stroke-width:1.5;}
+  .sb-g{fill:#EFF3EC;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-d{fill:#fff;stroke:#8C2F3E;stroke-width:1.6;stroke-dasharray:5 4;}
+  .st{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#131C18;
+    text-anchor:middle;letter-spacing:-0.3px;}
+  .st-s{font-family:var(--sans);font-size:11.5px;font-weight:400;fill:#5F6E66;text-anchor:middle;}
+  .st-k{fill:#8C2F3E;} .st-b{fill:#8C2F3E;} .st-a{fill:#8F6209;}
+  .sm{font-family:var(--mono);font-size:12px;fill:#131C18;text-anchor:middle;font-weight:500;}
+  .sm-s{font-family:var(--mono);font-size:10.5px;fill:#5F6E66;text-anchor:middle;}
+  .st-m{font-family:var(--mono);font-size:11px;fill:#8A968F;text-anchor:middle;letter-spacing:0.5px;}
+  .sl{stroke:#8A968F;stroke-width:1.6;fill:none;}
+  .sl-k{stroke:#8C2F3E;stroke-width:2;fill:none;}
+  .sl-a{stroke:#8F6209;stroke-width:1.8;fill:none;}
+  .sl-d{stroke:#8A968F;stroke-width:1.4;fill:none;stroke-dasharray:4 4;}
+  .sa{fill:#8A968F;} .sa-k{fill:#8C2F3E;} .sa-a{fill:#8F6209;}
+  .dot-k{fill:#8C2F3E;} .dot-a{fill:#C99A2E;} .dot-b{fill:#8C2F3E;}
+
+  /* ===== 표 ===== */
+  .tw{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  .tw.wide table{min-width:560px;}
+  thead th{background:var(--ink);color:#E8EFE7;text-align:left;font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:11px 13px;}
+  tbody td{padding:11px 13px;border-top:1px solid var(--hair);vertical-align:top;
+    color:var(--ink2);line-height:1.62;}
+  tbody tr:nth-child(even) td{background:var(--surface2);}
+  td.hd{font-weight:600;color:var(--ink);}
+  td.mn{font-family:var(--mono);font-size:12.5px;}
+  td.ok{color:var(--kelp);font-weight:600;}
+  td.no{color:var(--berry);font-weight:600;}
+  td.wa{color:var(--amber);font-weight:600;}
+  td.fill{font-family:var(--mono);color:var(--faint);}
+
+  .note{background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .note p{margin:0;font-size:14px;color:#5C440C;line-height:1.72;}
+  .note p + p{margin-top:9px;}
+  .note b{font-weight:600;}
+  .note .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .alert{background:var(--berry-wash);border:1px solid var(--berry-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .alert p{margin:0;font-size:14px;color:#6B2430;line-height:1.72;}
+  .alert p + p{margin-top:9px;}
+  .alert b{font-weight:600;}
+  .alert .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+
+  /* ===== 카드 묶음 ===== */
+  .cards{display:grid;gap:12px;margin:18px 0 8px;}
+  @media(min-width:680px){.cards.two{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:15px 17px;}
+  .card .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--kelp);display:block;margin-bottom:7px;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;}
+
+  /* ===== 요일 할 일 ===== */
+  .todo{list-style:none;margin:20px 0 8px;padding:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .todo li + li{border-top:1px solid var(--hair);}
+  .todo label{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start;
+    padding:15px 16px;cursor:pointer;font-size:14.5px;line-height:1.65;color:var(--ink2);min-height:54px;}
+  .todo input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:1px 0 0;
+    border:1.5px solid var(--line);border-radius:2px;background:#fff;
+    display:grid;place-content:center;cursor:pointer;}
+  .todo input::after{content:"✓";font-size:13px;font-weight:700;color:#fff;transform:scale(0);}
+  .todo input:checked{background:var(--kelp);border-color:var(--kelp);}
+  .todo input:checked::after{transform:scale(1);}
+  .todo input:focus-visible{outline:2px solid var(--kelp);outline-offset:2px;}
+  .todo input:checked ~ .tt{color:var(--faint);text-decoration:line-through;}
+  .todo .tt b{color:var(--ink);font-weight:600;}
+
+  /* ===== 문제 ===== */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:15px 17px;margin:12px 0;}
+  .q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--kelp);
+    letter-spacing:0.12em;}
+  .q > p{margin:6px 0 0;font-size:15.5px;color:var(--ink);line-height:1.7;}
+  .q details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;}
+  .q summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;
+    font-weight:600;color:var(--kelp);letter-spacing:0.06em;padding:3px 0;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";}
+  .q details[open] summary::before{content:"− ";}
+  .q .ans{margin-top:9px;background:var(--kelp-wash);border-radius:2px;padding:12px 14px;
+    font-size:14px;color:var(--ink2);line-height:1.7;}
+  .q .ans b{color:var(--kelp);font-weight:600;}
+
+  /* ===== 설명 대본 ===== */
+  .script{background:var(--surface);border:1px solid var(--kelp-line);border-radius:3px;
+    padding:16px 18px;margin:18px 0 8px;}
+  .script .row{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px;
+    color:var(--ink2);line-height:1.7;}
+  .script .row + .row{margin-top:11px;padding-top:11px;border-top:1px solid var(--hair);}
+  .script .s{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--kelp);
+    font-weight:600;padding-top:4px;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:2px;padding:7px 14px;margin-top:14px;letter-spacing:0.04em;}
+
+  /* ===== 주차 목록 (허브) ===== */
+  .wlist{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;}
+  a.wk{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p" "d d";
+    gap:2px 14px;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--kelp);border-radius:3px;padding:15px 17px;
+    text-decoration:none;color:var(--ink);}
+  a.wk .n{grid-area:n;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:0.12em;color:var(--kelp);}
+  a.wk .t{grid-area:t;font-size:17px;font-weight:600;letter-spacing:-0.02em;}
+  a.wk .d{grid-area:d;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300;}
+  a.wk .p{grid-area:p;align-self:center;font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--hair);border-radius:2px;padding:4px 9px;white-space:nowrap;}
+  a.wk .p.done{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+  a.wk .p.ing{color:var(--amber);background:var(--amber-wash);border-color:var(--amber-line);}
+  .wk.soon{border-left-color:var(--line);opacity:.62;pointer-events:none;}
+  .wk.soon .n,.wk.soon .t{color:var(--muted);}
+
+  /* ===== 진행 막대 ===== */
+  .bar{height:7px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:12px;
+    border:1px solid var(--line);}
+  .bar i{display:block;height:100%;background:var(--kelp);width:0;transition:width .3s;}
+
+  /* ===== 페이지 이동 ===== */
+  .pager{display:flex;gap:9px;margin:26px 0 0;}
+  .pager a{flex:1;text-align:center;font-size:13.5px;font-weight:600;text-decoration:none;
+    color:var(--ink2);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;padding:14px 8px;}
+  .pager a.main{background:var(--kelp);border-color:var(--kelp);color:#fff;}
+  footer{padding:26px 0 10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:0.03em;line-height:1.8;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  /* 단원 집중 문서 전용 */
+  .fillin{background:#fff;border:1px dashed var(--line);border-radius:3px;
+    padding:13px 15px;margin:16px 0;font-size:14.5px;color:var(--muted);}
+  .fillin b{color:var(--ink);}
+  .two-col{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+  @media(min-width:620px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--kelp);
+    border-radius:2px;padding:13px 15px;font-size:14.5px;color:var(--ink2);}
+  .mini h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .mini p{margin:0;}
+  .sl-b{stroke:#8C2F3E;stroke-width:2;fill:none;}
+
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 17px;margin:12px 0}
+  .qbox .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--key);letter-spacing:.1em}
+  .qbox .qt{margin:7px 0 0;font-size:16px;line-height:1.68}
+  .qbox code{font-family:var(--mono);font-size:.9em;background:var(--surface2);border:1px solid var(--hair);
+    padding:1px 5px;border-radius:2px}
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+  .opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:inherit;
+    font-size:15px;color:var(--ink2);cursor:pointer;min-height:46px}
+  .opt .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+  .opt:active{background:var(--surface2)}
+  .opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.ok .n{color:var(--good)}
+  .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.no .n{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .sa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sa input{flex:1 1 180px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .sa input:focus{outline:2px solid var(--kline);outline-offset:-1px}
+  .sa button{flex:0 0 auto;padding:11px 18px;border:0;border-radius:3px;background:var(--key);color:#fff;
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sa input.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+  .sa input.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .exp{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2);
+    line-height:1.7;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--key)}
+  .exp .ans{font-family:var(--mono);font-size:13px;color:var(--key);display:block;margin-bottom:5px}
+
+  .wkfoot{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;
+    background:var(--surface2);border-radius:3px;font-size:14px;color:var(--muted)}
+  .wkfoot b{font-family:var(--mono);color:var(--key)}
+  .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:0}
+
+  .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
+    background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
+  .score b{font-family:var(--mono);color:var(--key);font-size:16px}
+  .bar{height:5px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .toc h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.9}
+  .toc ol b{color:var(--ink)}
+
+  ol.ans{list-style:none;margin:0;padding:0}
+  ol.ans li{display:flex;gap:11px;padding:14px 0;border-top:1px solid var(--hair)}
+  ol.ans li:first-child{border-top:0}
+  ol.ans .no{flex:0 0 26px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted);padding-top:3px}
+  ol.ans .bd{flex:1 1 auto;min-width:0}
+  ol.ans .qq{display:block;font-size:14px;color:var(--muted);margin-bottom:5px;line-height:1.6}
+  ol.ans .a{font-size:15.5px;font-weight:600;color:var(--key);display:block;line-height:1.55}
+  ol.ans .a .c{font-family:var(--mono);margin-right:5px}
+  ol.ans .e{display:block;font-size:13.5px;color:var(--ink2);margin-top:5px;line-height:1.62}
+  .uhead{margin:36px -18px 0;padding:24px 18px 20px;background:var(--ink);color:#fff}
+  .uhead .t{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--kline);margin:0 0 7px}
+  .uhead h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.03em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <p class="kicker">답안지 · 중2 한국사 기말 쪽집게 · 40문제</p>
+  <h1>정답과 해설</h1>
+  <p class="lede">「한국사 기말 쪽집게 — 이것만」에 실린 <b>문제 40개의 정답</b>을 한 장에 모았습니다.
+  문제 문서에서도 선택지를 누르면 바로 정답과 해설이 열리지만,
+  <b>채점하거나 한꺼번에 훑어볼 때</b>는 이 문서가 빠릅니다.</p>
+  <div class="metaline">
+    <span>단원 <b>4단원</b></span><span>문항 <b>40문제</b></span><span>형식 <b>객관식</b></span>
+  </div>
+  <div class="note">
+    <h3>읽는 법</h3>
+    <p>선택지 번호(①~④)와 정답 내용을 함께 적었습니다. <b>문제 문서의 번호와 그대로 맞습니다.</b></p>
+    <p style="margin-top:8px">문제 문서는 답을 눌러야 해설이 열리므로,
+    <b>이 답안지는 아이 폰에 같이 넣지 않는 편</b>이 좋습니다.</p>
+  </div>
+</header>
+
+<nav class="jump"><div class="row">
+<a href="#u1">Ⅲ 고려</a>
+<a href="#u2">Ⅳ 조선 전기</a>
+<a href="#u3">Ⅴ 조선 후기</a>
+<a href="#u4">Ⅵ 근현대</a>
+</div></nav>
+
+<section id="u1">
+  <div class="uhead"><p class="t">Ⅲ 고려 · 10문제</p><h2>Ⅲ 고려</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">광종이 실시한 정책으로 왕권 강화에 도움이 된 것은?</span><span class="a"><span class="c">③</span>노비안검법과 과거제</span><span class="e">노비안검법은 호족의 힘을 빼고, 과거제는 왕이 직접 인재를 뽑게 했습니다. <b>둘 다 왕권 강화</b>로 이어집니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">거란의 1차 침입 때 담판으로 강동 6주를 얻어 낸 인물은?</span><span class="a"><span class="c">③</span>서희</span><span class="e"><b>서희는 말로, 강감찬은 싸움으로</b> 거란을 막았습니다. 짝으로 외우면 헷갈리지 않습니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">강감찬이 거란을 크게 물리친 전투의 이름은?</span><span class="a"><span class="c">②</span>귀주 대첩</span><span class="e">귀주 대첩(1019)입니다. 살수 대첩은 고구려 을지문덕, 한산도·행주는 임진왜란입니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">무신정변이 일어난 까닭으로 알맞은 것은?</span><span class="a"><span class="c">②</span>문신은 우대받고 무신은 차별받는 데 불만이 쌓였기 때문</span><span class="e">차별에 쌓인 불만이 터진 것입니다. 이후 <b>약 100년간 무신이 정권</b>을 잡습니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">몽골이 쳐들어오자 고려가 도읍을 옮긴 곳은?</span><span class="a"><span class="c">③</span>강화도</span><span class="e">바다에 약한 몽골군을 피해 강화도로 옮겼습니다. <b>강화도 천도 · 팔만대장경 · 삼별초</b>를 한 묶음으로 외우세요.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">몽골의 침입을 부처의 힘으로 이겨 내려고 만든 것은?</span><span class="a"><span class="c">③</span>팔만대장경</span><span class="e">팔만대장경입니다. 지금은 합천 해인사에 보관되어 있습니다.</span></span></li>
+    <li><span class="no">07</span><span class="bd"><span class="qq">끝까지 몽골에 맞서 강화도에서 진도, 제주도로 옮겨 가며 싸운 군대는?</span><span class="a"><span class="c">④</span>삼별초</span><span class="e">삼별초입니다. 이동 순서는 <b>강화도 → 진도 → 제주도</b>입니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">공민왕이 펼친 개혁으로 알맞은 것은?</span><span class="a"><span class="c">②</span>쌍성총관부를 되찾고 몽골 풍습을 금지했다</span><span class="e">원의 간섭에서 벗어나려 한 개혁입니다. 고려의 <b>마지막 개혁</b>으로 기억하세요.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">왕건이 호족 세력을 자기편으로 만들기 위해 쓴 방법은?</span><span class="a"><span class="c">④</span>여러 호족 집안과 혼인을 맺었다</span><span class="e">힘으로 누르지 않고 <b>혼인으로 끌어안은</b> 것이 왕건의 방법입니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">고려를 한 줄로 설명할 때 가장 알맞은 것은?</span><span class="a"><span class="c">③</span>거란·여진·몽골의 침입을 계속 막아 낸 나라</span><span class="e">고려사의 절반은 <b>누가 쳐들어왔고 누가 막았나</b>입니다. 유교를 기본으로 삼은 것은 조선입니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="u2">
+  <div class="uhead"><p class="t">Ⅳ 조선 전기 · 10문제</p><h2>Ⅳ 조선 전기</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">이성계가 조선을 세우는 계기가 된 사건은?</span><span class="a"><span class="c">①</span>위화도 회군</span><span class="e">요동을 치러 가다가 위화도에서 <b>군대를 되돌려</b> 실권을 잡았습니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">조선이 나라를 다스리는 기본 이념으로 삼은 것은?</span><span class="a"><span class="c">①</span>성리학(유교)</span><span class="e"><b>고려는 불교, 조선은 유교</b>입니다. 두 나라를 비교하는 문제의 단골 답입니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">세종이 훈민정음을 만든 가장 큰 까닭은?</span><span class="a"><span class="c">③</span>백성이 글을 몰라 억울한 일을 당하는 것을 안타깝게 여겨서</span><span class="e">훈민정음은 <b>백성을 가르치는 바른 소리</b>라는 뜻입니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">조선의 기본 법전인 경국대전이 완성된 왕은?</span><span class="a"><span class="c">②</span>성종</span><span class="e">세조 때 만들기 시작해 <b>성종</b> 때 완성되었습니다. “세종이 만들었다”는 함정에 주의하세요.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">세종 때의 업적으로 알맞지 <b>않은</b> 것은?</span><span class="a"><span class="c">①</span>경국대전 완성</span><span class="e">경국대전은 성종 때 완성되었습니다. 나머지 셋은 모두 세종의 업적입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">임진왜란이 일어난 해는?</span><span class="a"><span class="c">②</span>1592년</span><span class="e">1592년입니다. <b>임진왜란은 일본, 병자호란(1636)은 청</b>이라는 것만 구분하면 됩니다.</span></span></li>
+    <li><span class="no">07</span><span class="bd"><span class="qq">이순신이 학익진 전법으로 크게 이긴 해전은?</span><span class="a"><span class="c">④</span>한산도 대첩</span><span class="e">한산도 대첩입니다. 학이 날개를 편 모양으로 적을 감쌌습니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">임진왜란 때 백성들이 스스로 조직해 싸운 군대를 무엇이라 하는가?</span><span class="a"><span class="c">③</span>의병</span><span class="e">의병입니다. 곽재우 등이 이끌었고, <b>이순신 + 의병 + 명의 지원</b>이 전쟁을 버틴 힘이었습니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">병자호란의 결과로 옳은 것은?</span><span class="a"><span class="c">④</span>인조가 삼전도에서 항복하고 청과 군신 관계를 맺었다</span><span class="e">1637년 인조가 남한산성에서 나와 삼전도에서 항복했습니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">조선의 신분 구분으로 옳은 것은?</span><span class="a"><span class="c">③</span>양반 · 중인 · 상민 · 천민</span><span class="e">법으로는 양인과 천민 둘이지만, 실제 생활에서는 <b>네 층</b>으로 나뉘었습니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="u3">
+  <div class="uhead"><p class="t">Ⅴ 조선 후기 · 10문제</p><h2>Ⅴ 조선 후기</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">대동법에 대한 설명으로 옳은 것은?</span><span class="a"><span class="c">①</span>특산물로 내던 공납을 토지를 기준으로 쌀 등으로 내게 한 제도</span><span class="e"><b>가진 땅만큼</b> 내게 해서 가난한 백성의 부담을 크게 줄였습니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">영조가 백성의 군포 부담을 절반으로 줄여 준 제도는?</span><span class="a"><span class="c">①</span>균역법</span><span class="e">균역법입니다. <b>대동법은 공납, 균역법은 군포</b>로 구분하세요.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">영조와 정조가 붕당 사이의 다툼을 줄이려고 펼친 정책은?</span><span class="a"><span class="c">④</span>탕평책</span><span class="e">탕평책입니다. 어느 한 붕당에 치우치지 않고 인재를 고루 썼습니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">정조가 개혁의 상징으로 건설한 도시이자 성은?</span><span class="a"><span class="c">③</span>수원 화성</span><span class="e">수원 화성입니다. 정약용이 만든 <b>거중기</b>가 쓰였습니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">조선 후기에 모내기법이 널리 퍼지면서 나타난 변화로 옳은 것은?</span><span class="a"><span class="c">②</span>수확량이 늘고 일손이 줄어 넓은 땅을 짓는 농민이 생겼다</span><span class="e">이를 <b>광작</b>이라 하며, 이 때문에 농민 사이의 빈부 차이가 커졌습니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">실학이 등장한 까닭으로 알맞은 것은?</span><span class="a"><span class="c">④</span>성리학이 현실의 문제를 해결하지 못했기 때문</span><span class="e">실학은 <b>백성의 실제 생활에 도움이 되는 것</b>을 연구한 학문입니다.</span></span></li>
+    <li><span class="no">07</span><span class="bd"><span class="qq">조선 후기 서민 문화에 해당하지 <b>않는</b> 것은?</span><span class="a"><span class="c">④</span>성리학 경전 연구</span><span class="e">서민 문화는 <b>판소리·탈춤·한글 소설·풍속화</b> 넷입니다. 묶어서 외우면 한 문제를 건집니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">씨름, 서당 등 백성의 생활 모습을 그린 조선 후기의 대표 화가는?</span><span class="a"><span class="c">③</span>김홍도</span><span class="e">김홍도입니다. 신윤복도 대표적인 <b>풍속화가</b>입니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">조선 후기를 한 줄로 설명할 때 가장 알맞은 것은?</span><span class="a"><span class="c">④</span>두 차례 전쟁으로 무너진 나라를 고쳐 가며 백성 문화가 자란 시기</span><span class="e"><b>무너졌다 → 고쳤다 → 백성이 자랐다</b>의 순서로 보면 이 단원이 전부 이어집니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">대동법과 균역법의 공통점으로 알맞은 것은?</span><span class="a"><span class="c">③</span>백성의 세금 부담을 줄이려는 제도였다</span><span class="e">둘 다 <b>세금 제도 개혁</b>입니다. 전쟁으로 어려워진 백성의 부담을 덜어 주려 한 것입니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="u4">
+  <div class="uhead"><p class="t">Ⅵ 근현대 · 10문제</p><h2>Ⅵ 근현대</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">1876년 일본과 맺은 강화도 조약의 성격으로 옳은 것은?</span><span class="a"><span class="c">②</span>우리나라 최초의 근대적 조약이자 불평등 조약</span><span class="e"><b>‘최초’와 ‘불평등’</b> 두 낱말이 핵심입니다. 이 조약으로 개항이 시작되었습니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">1894년 전봉준을 중심으로 일어난 농민 운동에서 내세운 요구는?</span><span class="a"><span class="c">②</span>탐관오리 처벌과 신분 차별 폐지</span><span class="e">동학 농민 운동입니다. <b>백성이 스스로 일어난</b> 운동이라는 점이 중요합니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">갑오개혁의 내용으로 옳은 것은?</span><span class="a"><span class="c">④</span>신분제와 과거제를 폐지했다</span><span class="e">조선의 신분제가 <b>공식적으로 끝난</b> 지점입니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">3·1 운동의 결과로 세워진 것은?</span><span class="a"><span class="c">②</span>대한민국 임시정부</span><span class="e">3·1 운동(1919) → 임시정부. <b>원인과 결과로 묶어서</b> 외우세요.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">1930~40년대 일제가 실시한 민족 말살 통치의 내용으로 알맞은 것은?</span><span class="a"><span class="c">③</span>신사 참배와 창씨개명을 강요하고 우리말 사용을 금지했다</span><span class="e">1910년대의 <b>무단 통치</b>(헌병 경찰)와 구분해야 합니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">광복을 맞은 날과 대한민국 정부가 수립된 날을 바르게 짝지은 것은?</span><span class="a"><span class="c">②</span>1945년 8월 15일 광복 — 1948년 8월 15일 정부 수립</span><span class="e"><b>두 개의 8·15</b>를 헷갈리지 않는 것이 핵심입니다. 광복은 1945년, 정부 수립은 1948년입니다.</span></span></li>
+    <li><span class="no">07</span><span class="bd"><span class="qq">6·25 전쟁에 대한 설명으로 옳은 것은?</span><span class="a"><span class="c">④</span>1950년 북한의 남침으로 시작되어 1953년 정전 협정으로 멈췄다</span><span class="e">끝난 것이 아니라 <b>멈춘 것(정전)</b>이라는 점이 중요합니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">1987년 6월 민주 항쟁의 가장 큰 성과는?</span><span class="a"><span class="c">①</span>대통령 직선제 개헌을 이끌어 냈다</span><span class="e">6·29 선언으로 <b>대통령을 국민이 직접 뽑는 직선제</b>가 되살아났습니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">1960년 3·15 부정 선거에 항의해 일어난 사건은?</span><span class="a"><span class="c">④</span>4·19 혁명</span><span class="e">4·19 혁명입니다. 그 결과 이승만 대통령이 물러났습니다. 민주화는 <b>4·19 → 5·18 → 6월 항쟁</b> 순서입니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">근현대사를 네 덩어리로 나눌 때 그 순서로 옳은 것은?</span><span class="a"><span class="c">③</span>개항 → 일제 강점기 → 광복과 전쟁 → 산업화와 민주화</span><span class="e"><b>열다 → 빼앗기다 → 되찾다 → 세우다</b>입니다. 모르는 사건이 나와도 이 중 어디인지만 정하면 보기 두 개는 지울 수 있습니다.</span></span></li>
+  </ol>
+</section>
+
+<footer>한국사 기말 쪽집게 정답과 해설 · 40문제</footer>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll("nav.jump a[href^='#']"));
+  if(!links.length) return;
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+  function onScroll(){
+    var y=window.scrollY+130,idx=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+    links.forEach(function(a,i){a.classList.toggle("now",i===idx);});
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>

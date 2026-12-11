@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE2DB">
+<title>세계사 기말 쪽집게 — 이것만</title>
+<meta name="description" content="중2 세계사(역사①) 기말고사 범위를 단원별 핵심 요약과 쪽집게 문제로 정리한 문서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+  --good:#8A5A22; --bad:#8C2F3E; --good-bg:#F3E7D2; --bad-bg:#F6E4E7;
+  --key:#8A5A22; --kline:#D6BE94; --surface2:#EFF3EC;
+
+    --ink:#131C18; --ink2:#2C3A33; --muted:#5F6E66; --faint:#8A968F;
+    --mist:#DCE2DB; --surface:#F8FAF6; --surface2:#EFF3EC;
+    --line:#C3CCC1; --hair:#DDE4DB;
+    --kelp:#8A5A22; --kelp-wash:#F3E7D2; --kelp-line:#D6BE94;
+    --amber:#8F6209; --amber-wash:#F5EAD0; --amber-line:#DCC79B;
+    --berry:#8C2F3E; --berry-wash:#F3DFE2; --berry-line:#D9A8B0;
+    --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"D2Coding",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.75;letter-spacing:-0.01em;
+    padding:0 18px calc(70px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ===== 표지 ===== */
+  .cover{padding:44px 0 30px;border-bottom:2px solid var(--ink);}
+  .cover .kicker{font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--kelp);margin:0 0 16px;}
+  .cover h1{font-size:clamp(27px,6vw,44px);font-weight:700;line-height:1.24;
+    letter-spacing:-0.035em;margin:0 0 16px;max-width:21ch;}
+  .cover .lede{font-size:clamp(15.5px,2vw,18px);font-weight:300;color:var(--ink2);
+    max-width:62ch;margin:0 0 24px;line-height:1.72;}
+  .cover .lede b{font-weight:600;color:var(--ink);}
+  .metaline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);
+    font-size:11.5px;color:var(--muted);letter-spacing:0.03em;}
+  .metaline b{color:var(--ink);font-weight:500;}
+
+  .summary{background:var(--ink);border-radius:3px;padding:26px 22px 24px;margin:28px 0 0;}
+  .summary h2{color:#F6FAF5;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-0.02em;}
+  .summary .sd{color:#93A399;font-size:13.5px;font-weight:300;margin:0 0 22px;line-height:1.65;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;}
+  .kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#7E8F84;display:block;margin-bottom:5px;}
+  .kpi .kv{font-size:clamp(21px,3.2vw,28px);font-weight:700;color:#E8C48A;
+    letter-spacing:-0.03em;display:block;line-height:1.1;}
+  .kpi .kn{font-size:12px;color:#B9C6BC;display:block;margin-top:6px;
+    font-weight:300;line-height:1.5;}
+
+  /* ===== 이동 바 ===== */
+  nav.jump{position:sticky;top:0;z-index:40;margin:0 -18px;padding:0 18px;
+    background:rgba(220,226,219,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.jump .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.jump .row::-webkit-scrollbar{display:none;}
+  nav.jump a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    padding:6px 11px;border-radius:2px;text-decoration:none;}
+  nav.jump a.now{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+
+  /* ===== 섹션 ===== */
+  .sec{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:56px;}
+  .sec:last-of-type{border-bottom:0;}
+  .step-no{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .step-no .num{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:var(--kelp);width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-no .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--muted);}
+  .step-no .day{margin-left:auto;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.1em;color:var(--kelp);background:var(--kelp-wash);
+    border:1px solid var(--kelp-line);padding:3px 9px;border-radius:2px;}
+  .sec h2{font-size:clamp(22px,3.4vw,29px);font-weight:600;letter-spacing:-0.03em;
+    line-height:1.34;margin:0 0 14px;max-width:30ch;}
+  .sec h3{font-size:17.5px;font-weight:600;letter-spacing:-0.02em;margin:30px 0 10px;}
+  .sec > p{max-width:70ch;color:var(--ink2);margin:0 0 16px;}
+  .sec strong,.sec b{font-weight:600;color:var(--ink);}
+  .sec code{font-family:var(--mono);font-size:0.86em;background:var(--surface2);
+    border:1px solid var(--hair);padding:1px 5px;border-radius:2px;}
+
+  .plain{background:var(--surface2);border-left:3px solid var(--kelp);
+    padding:14px 17px;margin:0 0 20px;border-radius:0 2px 2px 0;max-width:74ch;}
+  .plain p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;}
+  .plain p + p{margin-top:10px;}
+  .plain b{color:var(--kelp);font-weight:600;}
+
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:20px 16px 16px;margin:20px 0 12px;}
+  .fig-t{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--kelp);margin:0 0 16px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fig.wide svg{min-width:640px;}
+  .fig-c{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:300;
+    line-height:1.65;padding-top:12px;border-top:1px solid var(--hair);}
+  .fig-c b{color:var(--ink);font-weight:600;}
+
+  .sb{fill:#fff;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-k{fill:#F3E7D2;stroke:#8A5A22;stroke-width:2;}
+  .sb-b{fill:#F3DFE2;stroke:#D9A8B0;stroke-width:1.5;}
+  .sb-a{fill:#F5EAD0;stroke:#DCC79B;stroke-width:1.5;}
+  .sb-g{fill:#EFF3EC;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-d{fill:#fff;stroke:#8A5A22;stroke-width:1.6;stroke-dasharray:5 4;}
+  .st{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#131C18;
+    text-anchor:middle;letter-spacing:-0.3px;}
+  .st-s{font-family:var(--sans);font-size:11.5px;font-weight:400;fill:#5F6E66;text-anchor:middle;}
+  .st-k{fill:#8A5A22;} .st-b{fill:#8C2F3E;} .st-a{fill:#8F6209;}
+  .sm{font-family:var(--mono);font-size:12px;fill:#131C18;text-anchor:middle;font-weight:500;}
+  .sm-s{font-family:var(--mono);font-size:10.5px;fill:#5F6E66;text-anchor:middle;}
+  .st-m{font-family:var(--mono);font-size:11px;fill:#8A968F;text-anchor:middle;letter-spacing:0.5px;}
+  .sl{stroke:#8A968F;stroke-width:1.6;fill:none;}
+  .sl-k{stroke:#8A5A22;stroke-width:2;fill:none;}
+  .sl-a{stroke:#8F6209;stroke-width:1.8;fill:none;}
+  .sl-d{stroke:#8A968F;stroke-width:1.4;fill:none;stroke-dasharray:4 4;}
+  .sa{fill:#8A968F;} .sa-k{fill:#8A5A22;} .sa-a{fill:#8F6209;}
+  .dot-k{fill:#8A5A22;} .dot-a{fill:#C99A2E;} .dot-b{fill:#8C2F3E;}
+
+  /* ===== 표 ===== */
+  .tw{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  .tw.wide table{min-width:560px;}
+  thead th{background:var(--ink);color:#E8EFE7;text-align:left;font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:11px 13px;}
+  tbody td{padding:11px 13px;border-top:1px solid var(--hair);vertical-align:top;
+    color:var(--ink2);line-height:1.62;}
+  tbody tr:nth-child(even) td{background:var(--surface2);}
+  td.hd{font-weight:600;color:var(--ink);}
+  td.mn{font-family:var(--mono);font-size:12.5px;}
+  td.ok{color:var(--kelp);font-weight:600;}
+  td.no{color:var(--berry);font-weight:600;}
+  td.wa{color:var(--amber);font-weight:600;}
+  td.fill{font-family:var(--mono);color:var(--faint);}
+
+  .note{background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .note p{margin:0;font-size:14px;color:#5C440C;line-height:1.72;}
+  .note p + p{margin-top:9px;}
+  .note b{font-weight:600;}
+  .note .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .alert{background:var(--berry-wash);border:1px solid var(--berry-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .alert p{margin:0;font-size:14px;color:#6B2430;line-height:1.72;}
+  .alert p + p{margin-top:9px;}
+  .alert b{font-weight:600;}
+  .alert .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+
+  /* ===== 카드 묶음 ===== */
+  .cards{display:grid;gap:12px;margin:18px 0 8px;}
+  @media(min-width:680px){.cards.two{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:15px 17px;}
+  .card .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--kelp);display:block;margin-bottom:7px;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;}
+
+  /* ===== 요일 할 일 ===== */
+  .todo{list-style:none;margin:20px 0 8px;padding:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .todo li + li{border-top:1px solid var(--hair);}
+  .todo label{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start;
+    padding:15px 16px;cursor:pointer;font-size:14.5px;line-height:1.65;color:var(--ink2);min-height:54px;}
+  .todo input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:1px 0 0;
+    border:1.5px solid var(--line);border-radius:2px;background:#fff;
+    display:grid;place-content:center;cursor:pointer;}
+  .todo input::after{content:"✓";font-size:13px;font-weight:700;color:#fff;transform:scale(0);}
+  .todo input:checked{background:var(--kelp);border-color:var(--kelp);}
+  .todo input:checked::after{transform:scale(1);}
+  .todo input:focus-visible{outline:2px solid var(--kelp);outline-offset:2px;}
+  .todo input:checked ~ .tt{color:var(--faint);text-decoration:line-through;}
+  .todo .tt b{color:var(--ink);font-weight:600;}
+
+  /* ===== 문제 ===== */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:15px 17px;margin:12px 0;}
+  .q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--kelp);
+    letter-spacing:0.12em;}
+  .q > p{margin:6px 0 0;font-size:15.5px;color:var(--ink);line-height:1.7;}
+  .q details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;}
+  .q summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;
+    font-weight:600;color:var(--kelp);letter-spacing:0.06em;padding:3px 0;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";}
+  .q details[open] summary::before{content:"− ";}
+  .q .ans{margin-top:9px;background:var(--kelp-wash);border-radius:2px;padding:12px 14px;
+    font-size:14px;color:var(--ink2);line-height:1.7;}
+  .q .ans b{color:var(--kelp);font-weight:600;}
+
+  /* ===== 설명 대본 ===== */
+  .script{background:var(--surface);border:1px solid var(--kelp-line);border-radius:3px;
+    padding:16px 18px;margin:18px 0 8px;}
+  .script .row{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px;
+    color:var(--ink2);line-height:1.7;}
+  .script .row + .row{margin-top:11px;padding-top:11px;border-top:1px solid var(--hair);}
+  .script .s{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--kelp);
+    font-weight:600;padding-top:4px;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:2px;padding:7px 14px;margin-top:14px;letter-spacing:0.04em;}
+
+  /* ===== 주차 목록 (허브) ===== */
+  .wlist{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;}
+  a.wk{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p" "d d";
+    gap:2px 14px;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--kelp);border-radius:3px;padding:15px 17px;
+    text-decoration:none;color:var(--ink);}
+  a.wk .n{grid-area:n;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:0.12em;color:var(--kelp);}
+  a.wk .t{grid-area:t;font-size:17px;font-weight:600;letter-spacing:-0.02em;}
+  a.wk .d{grid-area:d;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300;}
+  a.wk .p{grid-area:p;align-self:center;font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--hair);border-radius:2px;padding:4px 9px;white-space:nowrap;}
+  a.wk .p.done{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+  a.wk .p.ing{color:var(--amber);background:var(--amber-wash);border-color:var(--amber-line);}
+  .wk.soon{border-left-color:var(--line);opacity:.62;pointer-events:none;}
+  .wk.soon .n,.wk.soon .t{color:var(--muted);}
+
+  /* ===== 진행 막대 ===== */
+  .bar{height:7px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:12px;
+    border:1px solid var(--line);}
+  .bar i{display:block;height:100%;background:var(--kelp);width:0;transition:width .3s;}
+
+  /* ===== 페이지 이동 ===== */
+  .pager{display:flex;gap:9px;margin:26px 0 0;}
+  .pager a{flex:1;text-align:center;font-size:13.5px;font-weight:600;text-decoration:none;
+    color:var(--ink2);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;padding:14px 8px;}
+  .pager a.main{background:var(--kelp);border-color:var(--kelp);color:#fff;}
+  footer{padding:26px 0 10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:0.03em;line-height:1.8;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  /* 단원 집중 문서 전용 */
+  .fillin{background:#fff;border:1px dashed var(--line);border-radius:3px;
+    padding:13px 15px;margin:16px 0;font-size:14.5px;color:var(--muted);}
+  .fillin b{color:var(--ink);}
+  .two-col{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+  @media(min-width:620px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--kelp);
+    border-radius:2px;padding:13px 15px;font-size:14.5px;color:var(--ink2);}
+  .mini h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .mini p{margin:0;}
+  .sl-b{stroke:#8C2F3E;stroke-width:2;fill:none;}
+
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 17px;margin:12px 0}
+  .qbox .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--key);letter-spacing:.1em}
+  .qbox .qt{margin:7px 0 0;font-size:16px;line-height:1.68}
+  .qbox code{font-family:var(--mono);font-size:.9em;background:var(--surface2);border:1px solid var(--hair);
+    padding:1px 5px;border-radius:2px}
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+  .opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:inherit;
+    font-size:15px;color:var(--ink2);cursor:pointer;min-height:46px}
+  .opt .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+  .opt:active{background:var(--surface2)}
+  .opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.ok .n{color:var(--good)}
+  .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.no .n{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .sa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sa input{flex:1 1 180px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .sa input:focus{outline:2px solid var(--kline);outline-offset:-1px}
+  .sa button{flex:0 0 auto;padding:11px 18px;border:0;border-radius:3px;background:var(--key);color:#fff;
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sa input.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+  .sa input.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .exp{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2);
+    line-height:1.7;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--key)}
+  .exp .ans{font-family:var(--mono);font-size:13px;color:var(--key);display:block;margin-bottom:5px}
+
+  .wkfoot{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;
+    background:var(--surface2);border-radius:3px;font-size:14px;color:var(--muted)}
+  .wkfoot b{font-family:var(--mono);color:var(--key)}
+  .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:0}
+
+  .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
+    background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
+  .score b{font-family:var(--mono);color:var(--key);font-size:16px}
+  .bar{height:5px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .toc h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.9}
+  .toc ol b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <p class="kicker">중2 역사 ①(세계사) · 기말고사 대비 · 핵심 요약 + 쪽집게 문제</p>
+  <h1>이것만</h1>
+  <p class="lede">
+    세계사가 어려운 건 <b>나라 이름이 낯설어서</b>입니다. 머리가 나빠서가 아닙니다.
+    그런데 시험에 나오는 건 이름이 아니라 <b>“왜 그렇게 됐나”</b>입니다.
+    이 문서는 그것만 남기고 전부 덜어 냈습니다. 한 단원에 <b>핵심 6~7개</b>면 됩니다.
+  </p>
+  <div class="metaline">
+    <span>단원 <b>4단원</b></span>
+    <span>핵심 <b>26개</b></span>
+    <span>문제 <b>40개</b></span>
+    <span>내 점수 <b class="sv">0 / 40</b></span>
+  </div>
+
+  <div class="summary">
+    <h2>먼저 이것만 알고 시작하세요</h2>
+    <p class="sd">세계사는 외우는 과목이 아니라 <b>고리를 잇는 과목</b>입니다.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="kl">한 단원</span><span class="kv">20분</span>
+        <span class="kn">요약 읽고 문제 10개 · 그게 끝</span></div>
+      <div class="kpi"><span class="kl">외울 것</span><span class="kv">26개</span>
+        <span class="kn">교과서 전부가 아니라 26개</span></div>
+      <div class="kpi"><span class="kl">연결</span><span class="kv">1개</span>
+        <span class="kn">앞 단원이 뒤 단원의 원인</span></div>
+      <div class="kpi"><span class="kl">목표</span><span class="kv">절반 이상</span>
+        <span class="kn">만점이 아니라 ‘되는 만큼’</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump"><div class="row">
+  <a href="#how">쓰는 법</a>
+  <a href="#u1">Ⅲ 교류와 변화</a>
+  <a href="#u2">Ⅳ 혁명과 제국주의</a>
+  <a href="#u3">Ⅴ 두 차례 대전</a>
+  <a href="#u4">Ⅵ 현대 세계</a>
+  <a href="#last">시험 전날</a>
+</div></nav>
+
+<section class="sec" id="how">
+  <div class="step-no"><span class="num">0</span><span class="lbl">시작</span></div>
+  <h2>세계사는 사슬 하나로 이어집니다</h2>
+
+  <div class="fig">
+    <p class="fig-t">도식 1 · 기말 범위 전체가 한 줄입니다</p>
+    <svg viewBox="0 0 420 232" role="img" aria-label="몽골에서 현대까지 원인과 결과로 이어지는 흐름">
+      <rect class="sb-k" x="8" y="12" width="404" height="34" rx="3"/>
+      <text class="st-s st-k" x="210" y="34">몽골이 길을 이어 화약·나침반이 유럽으로 갔다</text>
+      <path class="sl-k" d="M210 46 L210 56"/><polygon class="sa-k" points="204,56 210,66 216,56"/>
+      <rect class="sb" x="8" y="68" width="404" height="34" rx="3"/>
+      <text class="st-s" x="210" y="90">나침반이 있으니 바다로 나갔다 (신항로)</text>
+      <path class="sl-k" d="M210 102 L210 112"/><polygon class="sa-k" points="204,112 210,122 216,112"/>
+      <rect class="sb" x="8" y="124" width="404" height="34" rx="3"/>
+      <text class="st-s" x="210" y="146">식민지에서 번 돈으로 공장을 세웠다 (산업 혁명)</text>
+      <path class="sl-k" d="M210 158 L210 168"/><polygon class="sa-k" points="204,168 210,178 216,168"/>
+      <rect class="sb-a" x="8" y="180" width="404" height="34" rx="3"/>
+      <text class="st-s st-a" x="210" y="202">원료와 시장이 더 필요해 침략했다 → 두 번의 세계 대전</text>
+      <text class="st-m" x="210" y="228">기말 범위는 <tspan font-weight="600">이 사슬 하나</tspan>입니다</text>
+    </svg>
+    <p class="fig-c">단원을 따로 외우면 네 배로 힘듭니다.
+    <b>앞 단원이 뒤 단원의 원인</b>이라는 것만 잡으면, 하나가 생각나면 옆이 딸려 나옵니다.</p>
+  </div>
+
+  <div class="plain">
+    <p><b>푸는 순서</b> — ① 단원 요약표 한 번 읽기(5분) ② 바로 문제 10개 풀기
+    ③ 틀린 것만 표에서 다시 보기. <b>처음부터 다 외우려 하지 마세요.</b></p>
+  </div>
+</section>
+
+<section class="sec" id="u1">
+  <div class="step-no"><span class="num">1</span><span class="lbl">Ⅲ단원</span></div>
+  <h2>지역 세계의 교류와 변화 — 한 줄로</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“세계가 처음으로 하나로 이어진 이야기”</b>입니다.
+    육지로는 몽골이, 바다로는 유럽의 배가 이었습니다.
+    그리고 그 연결의 <b>대가를 아메리카와 아프리카가 치렀습니다.</b></p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">몽골 제국</td><td>칭기즈 칸 · <b>역참</b>과 통행증으로 길이 안전해짐</td><td>길이 안전해지니 상인·기술·종교가 오감</td></tr>
+      <tr><td class="hd">동 → 서로 간 것</td><td><b>화약 · 나침반 · 인쇄술</b></td><td>셋이 유럽의 다음 시대를 열었습니다. <b>무조건 외울 것</b></td></tr>
+      <tr><td class="hd">마르코 폴로</td><td>《동방견문록》</td><td>“동방에 부유한 세계가 있다” → 신항로의 동기</td></tr>
+      <tr><td class="hd">신항로 개척</td><td>향신료 값 + 오스만이 육로 차단 + 나침반</td><td>이유 <b>세 가지</b>를 묻는 문제가 자주 나옴</td></tr>
+      <tr><td class="hd">삼각 무역</td><td>유럽(총·술) → 아프리카(노예) → 아메리카(설탕·은)</td><td>아프리카에서 간 것이 <b>사람</b>이었다는 점</td></tr>
+      <tr><td class="hd">세 제국</td><td>명·청(중국) · 오스만(서아시아) · 무굴(인도)</td><td>지역만 짝지어도 한 문제는 맞힙니다</td></tr>
+      <tr><td class="hd">‘발견’이 아니다</td><td>아메리카에는 이미 사람과 문명이 있었다</td><td>서술형 단골. <b>도달·접촉</b>이 바른 표현</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="wfu1q1" data-type="mc" data-a="0">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">몽골 제국이 넓은 땅을 효율적으로 다스린 방법으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>역참과 통행증으로 사람과 소식이 안전하게 오가게 했다</span></button><button class="opt" type="button"><span class="n">②</span><span>모든 도시를 없애 초원으로 만들었다</span></button><button class="opt" type="button"><span class="n">③</span><span>무역을 전면 금지했다</span></button><button class="opt" type="button"><span class="n">④</span><span>한 가지 종교만 인정했다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>길이 안전해지자 상인·기술·종교가 함께 오갔습니다. <b>정복보다 연결이 더 중요한 결과</b>였습니다.</div>
+</div>
+<div class="qbox" id="wfu1q2" data-type="mc" data-a="1">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">몽골 제국 시기에 동쪽에서 서쪽으로 전해져 유럽의 다음 시대를 연 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>아라비아 숫자 · 천문학 · 의학</span></button><button class="opt" type="button"><span class="n">②</span><span>화약 · 나침반 · 인쇄술</span></button><button class="opt" type="button"><span class="n">③</span><span>감자 · 고추 · 옥수수</span></button><button class="opt" type="button"><span class="n">④</span><span>유리 · 포도주 · 알파벳</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>이 셋은 각각 <b>전쟁 방식 · 항해 · 지식 전달</b>을 바꿨습니다. 시험에 가장 자주 나오는 세 낱말입니다.</div>
+</div>
+<div class="qbox" id="wfu1q3" data-type="mc" data-a="2">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">유럽이 새 바닷길을 찾아 나선 까닭으로 보기 <b>어려운</b> 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>나침반과 항해술이 갖춰졌기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>향신료 값이 너무 비쌌기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>유럽에 사람이 살 땅이 부족했기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>오스만이 육지 길목을 쥐고 있었기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>이유는 <b>향신료 값 · 막힌 육로 · 항해 기술</b> 셋입니다. 여기에 《동방견문록》이 심은 호기심이 더해졌습니다.</div>
+</div>
+<div class="qbox" id="wfu1q4" data-type="mc" data-a="2">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">대서양 삼각 무역에서 아프리카에서 아메리카로 보내진 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>설탕과 담배</span></button><button class="opt" type="button"><span class="n">②</span><span>총과 술</span></button><button class="opt" type="button"><span class="n">③</span><span>노예가 된 사람들</span></button><button class="opt" type="button"><span class="n">④</span><span>은과 도자기</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>약 1,200만 명이 강제로 대서양을 건넜습니다. <b>사람이 물건처럼 거래된</b> 무역이었습니다.</div>
+</div>
+<div class="qbox" id="wfu1q5" data-type="mc" data-a="1">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">“콜럼버스가 아메리카를 발견했다”는 표현이 바르지 않은 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>콜럼버스가 그곳에 가지 않았기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>그곳에 이미 사람과 문명이 살고 있었기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>그 땅이 아시아였기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>다른 유럽인이 먼저 갔기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>유럽 입장에서 처음 닿았을 뿐이므로 <b>‘도달’이나 ‘접촉’</b>이 바른 표현입니다. 서술형 단골입니다.</div>
+</div>
+<div class="qbox" id="wfu1q6" data-type="mc" data-a="1">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">오스만 제국이 1453년에 함락시켜 수도로 삼은 도시는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>로마</span></button><button class="opt" type="button"><span class="n">②</span><span>콘스탄티노폴리스</span></button><button class="opt" type="button"><span class="n">③</span><span>베네치아</span></button><button class="opt" type="button"><span class="n">④</span><span>바그다드</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>이 일로 유럽은 동방으로 가는 육지 길이 막혔다고 느껴 <b>바닷길</b>을 찾게 됩니다.</div>
+</div>
+<div class="qbox" id="wfu1q7" data-type="mc" data-a="2">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">세 제국과 지역을 바르게 짝지은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>무굴 — 서아시아</span></button><button class="opt" type="button"><span class="n">②</span><span>오스만 — 중국</span></button><button class="opt" type="button"><span class="n">③</span><span>무굴 — 인도</span></button><button class="opt" type="button"><span class="n">④</span><span>명·청 — 인도</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span><b>명·청은 중국, 오스만은 서아시아, 무굴은 인도</b>입니다. 지역만 짝지어도 한 문제를 맞힙니다.</div>
+</div>
+<div class="qbox" id="wfu1q8" data-type="mc" data-a="1">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">《동방견문록》이 세계사에서 중요한 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>항해술을 설명한 책이었기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>유럽 사람들에게 동방에 부유한 세계가 있다는 생각을 심었기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>몽골의 법을 정리했기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>세계 최초의 지도책이었기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>이 호기심이 뒤에 <b>신항로 개척</b>으로 이어집니다. 책 한 권이 항해의 동기가 된 셈입니다.</div>
+</div>
+<div class="qbox" id="wfu1q9" data-type="mc" data-a="0">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">흑사병이 유럽까지 빠르게 퍼진 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>교역로가 잘 이어져 있었기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>도시가 없었기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>전쟁이 없었기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>날씨가 갑자기 더워졌기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>길이 열리면 <b>좋은 것도 나쁜 것도</b> 함께 빨라집니다. 확산 경로가 교역로와 거의 겹칩니다.</div>
+</div>
+<div class="qbox" id="wfu1q10" data-type="mc" data-a="1">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">Ⅲ단원 전체를 한 줄로 요약한 것으로 가장 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>유럽이 아시아의 지배를 받게 되었다</span></button><button class="opt" type="button"><span class="n">②</span><span>세계가 육지와 바다로 처음 하나로 이어졌고, 그 대가를 일부 대륙이 치렀다</span></button><button class="opt" type="button"><span class="n">③</span><span>종교 전쟁만 계속된 시기였다</span></button><button class="opt" type="button"><span class="n">④</span><span>세계가 서로 교류를 완전히 끊었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>연결의 밝은 면과 어두운 면을 <b>함께</b> 봐야 하는 단원입니다.</div>
+</div>
+</section>
+
+<section class="sec" id="u2">
+  <div class="step-no"><span class="num">2</span><span class="lbl">Ⅳ단원</span></div>
+  <h2>혁명과 제국주의 — 한 줄로</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“주인이 바뀌고, 그 힘이 밖으로 뻗은 이야기”</b>입니다.
+    시민 혁명은 <b>나라의 주인</b>을 왕에서 국민으로 바꿨고,
+    산업 혁명은 <b>만드는 방법</b>을 손에서 기계로 바꿨습니다.
+    그리고 공장이 커지자 원료와 시장을 찾아 <b>제국주의</b>가 시작됩니다.</p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">계몽사상</td><td>로크(천부인권) · 몽테스키외(삼권 분립) · 루소(국민 주권)</td><td>혁명은 <b>총보다 문장에서</b> 먼저 시작됨</td></tr>
+      <tr><td class="hd">영국 명예혁명</td><td><b>권리 장전</b> → 입헌 군주제</td><td>왕이 의회의 법 아래로 들어옴</td></tr>
+      <tr><td class="hd">프랑스 혁명</td><td><b>1789 · 인권 선언 · 신분제 폐지</b></td><td>“인간은 자유롭고 평등하게 태어난다”</td></tr>
+      <tr><td class="hd">산업 혁명</td><td>영국에서 시작 · <b>증기 기관</b> · 공장과 도시</td><td>석탄·철 + 식민지 시장 + 자본이 모여서</td></tr>
+      <tr><td class="hd">노동 문제</td><td>긴 노동 시간 · 어린이 노동 · 도시 빈민</td><td>발전의 이야기이자 <b>착취의 이야기</b></td></tr>
+      <tr><td class="hd">제국주의</td><td>원료와 시장을 힘으로 확보 → 아시아·아프리카 분할</td><td>산업 혁명의 <b>결과</b>라는 연결이 핵심</td></tr>
+      <tr><td class="hd">각국의 대응</td><td>인도 세포이 · 중국 아편 전쟁·신해혁명 · <b>일본 메이지 유신</b></td><td>일본만 제도까지 바꿈 → 스스로 침략국이 됨</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="wfu2q1" data-type="mc" data-a="1">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">시민 혁명과 산업 혁명이 바꾼 것을 바르게 짝지은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>둘 다 국경을 바꾸었다</span></button><button class="opt" type="button"><span class="n">②</span><span>시민 혁명 — 나라의 주인 / 산업 혁명 — 만드는 방법</span></button><button class="opt" type="button"><span class="n">③</span><span>시민 혁명 — 만드는 방법 / 산업 혁명 — 나라의 주인</span></button><button class="opt" type="button"><span class="n">④</span><span>둘 다 종교를 바꾸었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>시민 혁명은 <b>왕에서 국민으로</b>, 산업 혁명은 <b>손에서 기계로</b> 바꿨습니다.</div>
+</div>
+<div class="qbox" id="wfu2q2" data-type="mc" data-a="3">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">계몽사상가와 그 주장을 바르게 연결한 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>로크 — 신분제 유지</span></button><button class="opt" type="button"><span class="n">②</span><span>볼테르 — 노예제 찬성</span></button><button class="opt" type="button"><span class="n">③</span><span>루소 — 왕권신수설</span></button><button class="opt" type="button"><span class="n">④</span><span>몽테스키외 — 삼권 분립</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>로크는 천부인권과 저항권, 루소는 국민 주권을 말했습니다.</div>
+</div>
+<div class="qbox" id="wfu2q3" data-type="mc" data-a="1">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">영국 명예혁명의 결과로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>신분제가 완전히 사라졌다</span></button><button class="opt" type="button"><span class="n">②</span><span>권리 장전이 승인되어 왕이 의회의 법 아래 놓였다</span></button><button class="opt" type="button"><span class="n">③</span><span>왕이 없어지고 공화국이 되었다</span></button><button class="opt" type="button"><span class="n">④</span><span>식민지가 모두 독립했다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>입헌 군주제의 출발점입니다. <b>왕이 없어진 것은 아니라는</b> 점이 함정으로 자주 나옵니다.</div>
+</div>
+<div class="qbox" id="wfu2q4" data-type="mc" data-a="2">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">프랑스 혁명의 결과로 발표된 문서는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>권리 장전</span></button><button class="opt" type="button"><span class="n">②</span><span>대헌장</span></button><button class="opt" type="button"><span class="n">③</span><span>인권 선언</span></button><button class="opt" type="button"><span class="n">④</span><span>독립 선언서</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>“인간은 자유롭고 평등한 존재로 태어난다”로 시작하며, 이후 여러 나라 헌법의 뿌리가 됩니다.</div>
+</div>
+<div class="qbox" id="wfu2q5" data-type="mc" data-a="3">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">산업 혁명이 영국에서 먼저 시작된 까닭으로 보기 <b>어려운</b> 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>식민지에서 원료와 시장을 얻었기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>석탄과 철이 풍부했기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>자본과 증기 기관 기술이 있었기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>영국의 인구가 가장 적었기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>오히려 농업 변화로 <b>도시에 일할 사람이 몰린 것</b>이 조건 중 하나였습니다.</div>
+</div>
+<div class="qbox" id="wfu2q6" data-type="mc" data-a="2">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">산업 혁명이 낳은 사회 문제로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>공장이 모두 문을 닫은 것</span></button><button class="opt" type="button"><span class="n">②</span><span>도시가 사라진 것</span></button><button class="opt" type="button"><span class="n">③</span><span>긴 노동 시간과 어린이 노동, 도시 빈민 문제</span></button><button class="opt" type="button"><span class="n">④</span><span>농사지을 사람이 지나치게 늘어난 것</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>발전의 이야기이자 <b>착취의 이야기</b>였습니다. 여기서 사회주의 사상도 나옵니다.</div>
+</div>
+<div class="qbox" id="wfu2q7" data-type="mc" data-a="2">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">제국주의가 나타난 근본 원인은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>인구가 줄었기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>전쟁을 좋아했기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>산업이 커지며 더 많은 원료와 시장이 필요해졌기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>종교를 전파하기 위해서만</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span><b>산업 혁명 → 제국주의</b>라는 연결이 이 단원의 핵심입니다.</div>
+</div>
+<div class="qbox" id="wfu2q8" data-type="mc" data-a="1">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">아편 전쟁이 일어난 배경으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>영국이 비단을 사려 하지 않았기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>영국이 무역 적자를 메우려 아편을 팔았고 청이 이를 막았기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>청이 영국을 먼저 침략했기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>두 나라의 종교가 달랐기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>결과로 청이 패해 불평등 조약을 맺었고 <b>동아시아의 옛 질서</b>가 무너졌습니다.</div>
+</div>
+<div class="qbox" id="wfu2q9" data-type="mc" data-a="2">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">중국의 양무운동과 일본의 메이지 유신의 가장 큰 차이는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>둘 다 완전히 실패했다</span></button><button class="opt" type="button"><span class="n">②</span><span>양무운동이 더 늦게 시작되었다</span></button><button class="opt" type="button"><span class="n">③</span><span>메이지 유신은 제도까지 통째로 바꿨다</span></button><button class="opt" type="button"><span class="n">④</span><span>메이지 유신은 기술만 들여왔다</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>다만 일본은 그 힘으로 <b>이웃을 침략</b>했습니다. 근대화 자체가 아니라 <b>어디에 썼는가</b>로 평가해야 합니다.</div>
+</div>
+<div class="qbox" id="wfu2q10" data-type="mc" data-a="2">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">아프리카에 직선으로 그은 국경선이 많은 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>강과 산맥이 직선이기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>아프리카가 스스로 정했기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>유럽 열강이 회의 테이블에서 지도를 보고 나눴기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>측량 기술이 뛰어났기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>민족과 부족의 경계를 무시해서, 독립 이후에도 <b>분쟁의 원인</b>이 되었습니다.</div>
+</div>
+</section>
+
+<section class="sec" id="u3">
+  <div class="step-no"><span class="num">3</span><span class="lbl">Ⅴ단원</span></div>
+  <h2>두 차례 세계 대전 — 한 줄로</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“제국주의 경쟁이 전쟁이 되고, 그 전쟁이 또 전쟁을 부른 이야기”</b>입니다.
+    1차 대전 뒤 독일에 매긴 <b>가혹한 배상</b>과 <b>대공황</b>이 2차 대전의 씨앗이 됩니다.
+    <b>두 전쟁은 따로가 아니라 이어진 하나</b>로 보세요.</p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">1차 대전 계기·원인</td><td>계기=사라예보 암살 / 원인=<b>제국주의 경쟁과 동맹</b></td><td>계기와 원인을 구분해 묻는 문제가 단골</td></tr>
+      <tr><td class="hd">총력전</td><td>군인만이 아니라 공장·국민 전체가 동원</td><td>그래서 전쟁 뒤 <b>여성 참정권</b>이 확대됨</td></tr>
+      <tr><td class="hd">러시아 혁명</td><td><b>1917</b> · 세계 최초의 사회주의 정권</td><td>전쟁의 굶주림 속에서 일어남</td></tr>
+      <tr><td class="hd">민족 자결주의</td><td>패전국 식민지에만 적용 → 조선엔 적용 안 됨</td><td>그래도 <b>3·1 운동</b>에 큰 자극이 됨</td></tr>
+      <tr><td class="hd">대공황</td><td><b>1929</b> · 실업 → 불안 → 강한 지도자 요구</td><td>경제 위기가 <b>전체주의</b>를 불러온 고리</td></tr>
+      <tr><td class="hd">전체주의</td><td>나치·파시즘·군국주의 · <b>나치는 선거로 제1당</b></td><td>민주주의도 스스로 무너질 수 있다는 교훈</td></tr>
+      <tr><td class="hd">국제 연맹 vs UN</td><td>연맹=미국 불참·군사력 없음 / UN=강대국 참여·안보리</td><td>실패의 교훈으로 UN이 만들어짐</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="wfu3q1" data-type="mc" data-a="1">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">제1차 세계 대전의 계기와 원인을 바르게 구분한 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>계기는 제국주의 경쟁, 원인은 사라예보 암살</span></button><button class="opt" type="button"><span class="n">②</span><span>계기는 사라예보 암살, 원인은 제국주의 경쟁과 동맹 체제</span></button><button class="opt" type="button"><span class="n">③</span><span>계기와 원인이 모두 대공황이다</span></button><button class="opt" type="button"><span class="n">④</span><span>계기와 원인이 모두 러시아 혁명이다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>편이 이미 갈려 있었기 때문에 <b>작은 사건이 전체 전쟁</b>으로 번졌습니다.</div>
+</div>
+<div class="qbox" id="wfu3q2" data-type="mc" data-a="1">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">‘총력전’을 바르게 설명한 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>전쟁을 짧게 끝내는 방식</span></button><button class="opt" type="button"><span class="n">②</span><span>군인만이 아니라 공장·자원·국민 전체가 동원되는 방식</span></button><button class="opt" type="button"><span class="n">③</span><span>군인끼리만 싸우는 방식</span></button><button class="opt" type="button"><span class="n">④</span><span>무기를 쓰지 않는 전쟁</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>전선과 후방의 구분이 사라져, 전쟁이 끝난 뒤 <b>사회 자체가 달라졌습니다.</b></div>
+</div>
+<div class="qbox" id="wfu3q3" data-type="mc" data-a="2">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">총력전이 여성의 삶에 가져온 변화로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>아무 변화가 없었다</span></button><button class="opt" type="button"><span class="n">②</span><span>교육을 받을 수 없게 되었다</span></button><button class="opt" type="button"><span class="n">③</span><span>공장과 병원에서 일하게 되었고 이후 참정권 확대로 이어졌다</span></button><button class="opt" type="button"><span class="n">④</span><span>집 밖으로 나갈 수 없게 되었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>남자들이 전선에 가면서 여성이 사회의 여러 일을 맡게 된 것이 <b>권리 확대의 계기</b>가 되었습니다.</div>
+</div>
+<div class="qbox" id="wfu3q4" data-type="mc" data-a="1">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">1917년 러시아 혁명의 결과로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>왕정이 더 강해졌다</span></button><button class="opt" type="button"><span class="n">②</span><span>세계 최초의 사회주의 정권이 들어섰다</span></button><button class="opt" type="button"><span class="n">③</span><span>러시아가 식민지가 되었다</span></button><button class="opt" type="button"><span class="n">④</span><span>러시아가 전쟁에서 승리했다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>전쟁의 굶주림 속에서 <b>“빵과 평화”</b>를 요구하는 목소리가 차르 체제를 무너뜨렸습니다.</div>
+</div>
+<div class="qbox" id="wfu3q5" data-type="mc" data-a="0">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">민족 자결주의가 식민지 사람들에게 실망을 준 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>사실상 패전국의 식민지에만 적용되었기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>아무도 그 말을 하지 않았기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>전쟁이 끝나지 않았기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>식민지가 없었기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>승전국 일본의 식민지였던 조선에는 적용되지 않았습니다. 그럼에도 <b>3·1 운동</b>에 큰 자극이 되었습니다.</div>
+</div>
+<div class="qbox" id="wfu3q6" data-type="mc" data-a="2">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">대공황이 전쟁으로 이어진 고리로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>전쟁 → 실업 → 대공황 → 평화</span></button><button class="opt" type="button"><span class="n">②</span><span>실업 → 인구 증가 → 전쟁</span></button><button class="opt" type="button"><span class="n">③</span><span>실업 → 불안 → 강한 지도자 요구 → 전체주의 → 침략</span></button><button class="opt" type="button"><span class="n">④</span><span>대공황 → 민주주의 확대 → 평화 → 전쟁</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>경제 문제를 <b>밖에서 해결하려 한 것</b>이 침략 전쟁으로 이어졌습니다.</div>
+</div>
+<div class="qbox" id="wfu3q7" data-type="mc" data-a="1">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">나치가 권력을 잡은 과정에 대한 설명으로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>아무 일 없이 저절로 생겼다</span></button><button class="opt" type="button"><span class="n">②</span><span>선거를 통해 제1당이 되었다</span></button><button class="opt" type="button"><span class="n">③</span><span>왕이 임명했다</span></button><button class="opt" type="button"><span class="n">④</span><span>외국 군대의 힘으로 세워졌다</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span><b>민주주의도 스스로 무너질 수 있다</b>는 것이 이 시대의 가장 무거운 교훈입니다.</div>
+</div>
+<div class="qbox" id="wfu3q8" data-type="mc" data-a="0">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">미국이 대공황에 대응해 실시한 정책은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>뉴딜 정책 — 정부가 직접 일자리를 만들며 시장에 개입</span></button><button class="opt" type="button"><span class="n">②</span><span>블록 경제 — 식민지와만 무역</span></button><button class="opt" type="button"><span class="n">③</span><span>침략 전쟁으로 해결</span></button><button class="opt" type="button"><span class="n">④</span><span>아무 조치도 하지 않음</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>그전까지는 정부가 경제에 끼어들지 않는 것이 원칙이었습니다. <b>뉴딜이 그 원칙을 바꿨습니다.</b></div>
+</div>
+<div class="qbox" id="wfu3q9" data-type="mc" data-a="1">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">국제 연맹이 전쟁을 막지 못한 까닭으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>전쟁이 일어나지 않았기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>미국이 참여하지 않았고 강제할 군사력이 없었기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>본부가 없었기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>회원국이 너무 많았기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>이 실패를 교훈 삼아 제2차 세계 대전 뒤 <b>국제 연합(UN)</b>이 만들어집니다.</div>
+</div>
+<div class="qbox" id="wfu3q10" data-type="mc" data-a="0">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">두 차례 세계 대전의 관계로 가장 알맞은 설명은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>1차 대전 뒤의 가혹한 배상과 대공황이 2차 대전의 씨앗이 되었다</span></button><button class="opt" type="button"><span class="n">②</span><span>두 전쟁의 원인은 모두 종교였다</span></button><button class="opt" type="button"><span class="n">③</span><span>두 전쟁은 서로 아무 관계가 없다</span></button><button class="opt" type="button"><span class="n">④</span><span>2차 대전이 먼저 일어났다</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>두 전쟁을 <b>따로가 아니라 이어진 하나</b>로 보면 이 단원이 쉬워집니다.</div>
+</div>
+</section>
+
+<section class="sec" id="u4">
+  <div class="step-no"><span class="num">4</span><span class="lbl">Ⅵ단원</span></div>
+  <h2>현대 세계 — 한 줄로</h2>
+
+  <div class="alert"><span class="lb">이 단원은 결국</span>
+    <p><b>“세계가 두 편으로 갈렸고, 그 갈라짐이 우리나라를 반으로 나눈 이야기”</b>입니다.
+    냉전은 미국과 소련 사이에서만 ‘차가운’ 전쟁이었습니다.
+    <b>한반도와 베트남에서는 실제 전쟁이었습니다.</b></p>
+  </div>
+
+  <div class="tw wide"><table>
+    <thead><tr><th>꼭 나오는 것</th><th>내용</th><th>왜 중요한가</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">냉전</td><td>미국(자본주의) ↔ 소련(공산주의) · 직접 싸우지는 않음</td><td>‘차갑다’는 두 강대국 사이에서만 맞는 말</td></tr>
+      <tr><td class="hd">대리전</td><td><b>6·25 전쟁 · 베트남 전쟁</b></td><td>우리 역사와 세계사가 만나는 자리</td></tr>
+      <tr><td class="hd">탈식민</td><td>전쟁으로 제국이 약해져 아시아·아프리카가 독립</td><td>인위적 국경 때문에 분쟁이 남음</td></tr>
+      <tr><td class="hd">베를린 장벽</td><td><b>1989</b>에 시민들이 무너뜨림 → 독일 통일</td><td>냉전이 끝나는 상징 장면</td></tr>
+      <tr><td class="hd">소련 해체</td><td><b>1991</b></td><td>그래도 <b>한반도 분단은 그대로</b></td></tr>
+      <tr><td class="hd">오늘의 과제</td><td>기후 위기 · 불평등 · 분쟁과 난민</td><td>기후 위기의 뿌리는 <b>산업 혁명</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>쪽집게 문제 10</h3>
+<div class="qbox" id="wfu4q1" data-type="mc" data-a="3">
+  <span class="qn">01 · 객관식</span>
+  <p class="qt">냉전을 바르게 설명한 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>전쟁이 완전히 사라진 시기</span></button><button class="opt" type="button"><span class="n">②</span><span>추운 지방에서 벌어진 전쟁</span></button><button class="opt" type="button"><span class="n">③</span><span>두 나라가 직접 맞붙어 싸운 전쟁</span></button><button class="opt" type="button"><span class="n">④</span><span>미국과 소련이 직접 전쟁을 하지 않으면서 대립한 상태</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>다만 <b>그 사이에 낀 나라들에서는 실제 전쟁</b>이 벌어졌습니다.</div>
+</div>
+<div class="qbox" id="wfu4q2" data-type="mc" data-a="2">
+  <span class="qn">02 · 객관식</span>
+  <p class="qt">냉전이 실제 전쟁으로 터진 곳으로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>영국과 프랑스</span></button><button class="opt" type="button"><span class="n">②</span><span>브라질과 아르헨티나</span></button><button class="opt" type="button"><span class="n">③</span><span>한국과 베트남</span></button><button class="opt" type="button"><span class="n">④</span><span>일본과 호주</span></button></div>
+  <div class="exp"><span class="ans">정답 ③</span>‘차가운 전쟁’이라는 이름은 <b>미국과 소련 사이에서만</b> 맞는 말입니다.</div>
+</div>
+<div class="qbox" id="wfu4q3" data-type="mc" data-a="0">
+  <span class="qn">03 · 객관식</span>
+  <p class="qt">냉전 시기 두 진영을 바르게 짝지은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>미국 중심 자본주의 — 소련 중심 공산주의</span></button><button class="opt" type="button"><span class="n">②</span><span>유럽 진영 — 아시아 진영</span></button><button class="opt" type="button"><span class="n">③</span><span>북반구 — 남반구</span></button><button class="opt" type="button"><span class="n">④</span><span>영국 진영 — 프랑스 진영</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>각각 북대서양 조약 기구와 바르샤바 조약 기구로 묶였습니다.</div>
+</div>
+<div class="qbox" id="wfu4q4" data-type="mc" data-a="1">
+  <span class="qn">04 · 객관식</span>
+  <p class="qt">제2차 세계 대전 이후 식민지들이 잇따라 독립할 수 있었던 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>식민지가 갑자기 부유해졌기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>전쟁으로 제국들이 약해졌고 민족 운동이 자라 있었기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>제국들이 스스로 원했기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>국경이 사라졌기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>다만 <b>인위적으로 그은 국경</b> 때문에 독립 이후에도 갈등이 남았습니다.</div>
+</div>
+<div class="qbox" id="wfu4q5" data-type="mc" data-a="1">
+  <span class="qn">05 · 객관식</span>
+  <p class="qt">동서 냉전의 상징이던 베를린 장벽이 무너진 해는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>1945년</span></button><button class="opt" type="button"><span class="n">②</span><span>1989년</span></button><button class="opt" type="button"><span class="n">③</span><span>2000년</span></button><button class="opt" type="button"><span class="n">④</span><span>1961년</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>시민들이 직접 무너뜨렸고, 이어 독일이 통일되고 1991년 소련이 해체되었습니다.</div>
+</div>
+<div class="qbox" id="wfu4q6" data-type="mc" data-a="0">
+  <span class="qn">06 · 객관식</span>
+  <p class="qt">“냉전이 끝나 세계가 평화로워졌다”는 말이 정확하지 않은 까닭은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>민족·종교 갈등이 드러난 곳이 있고 한반도의 분단은 지금도 이어지기 때문</span></button><button class="opt" type="button"><span class="n">②</span><span>소련이 그대로 남아 있기 때문</span></button><button class="opt" type="button"><span class="n">③</span><span>냉전이 아직 끝나지 않았기 때문</span></button><button class="opt" type="button"><span class="n">④</span><span>전쟁이 완전히 사라졌기 때문</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>세계사의 마지막 칸은 <b>아직 끝나지 않은 칸</b>입니다.</div>
+</div>
+<div class="qbox" id="wfu4q7" data-type="mc" data-a="0">
+  <span class="qn">07 · 객관식</span>
+  <p class="qt">오늘의 기후 위기는 어느 시기에 뿌리를 두고 있는가?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>산업 혁명</span></button><button class="opt" type="button"><span class="n">②</span><span>고대 제국</span></button><button class="opt" type="button"><span class="n">③</span><span>신항로 개척</span></button><button class="opt" type="button"><span class="n">④</span><span>몽골 제국</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>석탄과 석유를 태워 기계를 돌리기 시작한 것이 <b>200년 뒤 지구 전체의 문제</b>가 되었습니다.</div>
+</div>
+<div class="qbox" id="wfu4q8" data-type="mc" data-a="3">
+  <span class="qn">08 · 객관식</span>
+  <p class="qt">6·25 전쟁이 세계사에서 갖는 의미로 알맞은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>식민지 독립 전쟁이었다</span></button><button class="opt" type="button"><span class="n">②</span><span>종교를 둘러싼 전쟁이었다</span></button><button class="opt" type="button"><span class="n">③</span><span>제1차 세계 대전의 일부였다</span></button><button class="opt" type="button"><span class="n">④</span><span>냉전의 두 진영이 한반도에서 실제로 충돌한 대리전이었다</span></button></div>
+  <div class="exp"><span class="ans">정답 ④</span>우리 역사와 세계사가 <b>가장 직접적으로 만나는 자리</b>입니다.</div>
+</div>
+<div class="qbox" id="wfu4q9" data-type="mc" data-a="1">
+  <span class="qn">09 · 객관식</span>
+  <p class="qt">1991년에 해체되어 냉전이 끝나게 된 나라는?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>중국</span></button><button class="opt" type="button"><span class="n">②</span><span>소련</span></button><button class="opt" type="button"><span class="n">③</span><span>베트남</span></button><button class="opt" type="button"><span class="n">④</span><span>독일</span></button></div>
+  <div class="exp"><span class="ans">정답 ②</span>소련 해체로 냉전이 끝났지만, <b>한반도의 분단은 그대로</b> 남았습니다.</div>
+</div>
+<div class="qbox" id="wfu4q10" data-type="mc" data-a="0">
+  <span class="qn">10 · 객관식</span>
+  <p class="qt">기말 범위 전체(Ⅲ~Ⅵ단원)를 하나의 사슬로 이었을 때 순서로 옳은 것은?</p>
+  <div class="opts"><button class="opt" type="button"><span class="n">①</span><span>몽골의 연결 → 신항로 → 산업 혁명 → 제국주의 → 두 차례 대전 → 냉전</span></button><button class="opt" type="button"><span class="n">②</span><span>신항로 → 냉전 → 몽골의 연결 → 산업 혁명</span></button><button class="opt" type="button"><span class="n">③</span><span>냉전 → 제국주의 → 산업 혁명 → 몽골의 연결</span></button><button class="opt" type="button"><span class="n">④</span><span>산업 혁명 → 몽골의 연결 → 냉전 → 신항로</span></button></div>
+  <div class="exp"><span class="ans">정답 ①</span>앞이 뒤의 <b>원인</b>입니다. 이 사슬 하나만 잡아도 기말 범위가 한 줄로 꿰입니다.</div>
+</div>
+</section>
+
+<section class="sec" id="last">
+  <div class="step-no"><span class="num">5</span><span class="lbl">마지막</span></div>
+  <h2>시험 전날과 시험장에서</h2>
+
+  <div class="two-col">
+    <div class="mini"><h4>전날 30분이면 되는 것</h4>
+      <p>① 단원마다 <b>“한 줄로”</b> 네 줄만 다시 읽기<br>
+      ② 도식 1의 <b>사슬</b>을 소리 내어 말해 보기<br>
+      ③ <b>틀렸던 문제만</b> 다시 보기<br>
+      전날은 새로운 걸 보는 날이 아니라 <b>아는 것을 굳히는 날</b>입니다.</p></div>
+    <div class="mini"><h4>모르는 문제가 나오면</h4>
+      <p>① <b>어느 시대</b>인지부터 정합니다 (몽골? 혁명? 대전? 냉전?)<br>
+      ② 시대가 다른 보기를 지웁니다<br>
+      ③ 세계사는 <b>“원인을 묻는 보기”</b>가 답인 경우가 많습니다<br>
+      빈칸으로 두지 마세요. <b>지우고 찍으면 확률이 올라갑니다.</b></p></div>
+  </div>
+
+  <div class="alert"><span class="lb">마지막으로</span>
+    <p>세계사는 <b>한 번에 다 알게 되는 과목이 아닙니다.</b>
+    이 문서의 40문제 중 <b>절반만 확실히 해도</b> 점수는 분명히 올라갑니다.
+    <b>다 하려다 아무것도 안 하는 것보다, 반만 제대로 하는 게 훨씬 낫습니다.</b></p>
+  </div>
+
+  <div class="score">맞힌 개수 <b class="sv">0 / 40</b><span id="doneCount">0문제 풀었습니다</span>
+    <button class="reset" id="resetAll">기록 지우기</button></div>
+  <div class="bar"><i id="bar"></i></div>
+</section>
+
+<footer>세계사 기말 쪽집게 · 중2 역사 ①(세계사) · 핵심 26개 + 문제 40개</footer>
+</div>
+<script>
+(function(){
+  var KEY="world_final_v1";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return{}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function norm(s){return (s||"").replace(/\s+/g,"").replace(/[.,·’'"()]/g,"").toLowerCase();}
+  var total=document.querySelectorAll(".qbox").length;
+
+  function mark(box,right){
+    box.dataset.done="1";
+    box.querySelector(".exp").classList.add("show");
+    var s=load(); s[box.id]=right?1:0; save(s); paint();
+  }
+  document.querySelectorAll(".qbox[data-type=mc]").forEach(function(box){
+    var ans=parseInt(box.dataset.a,10);
+    box.querySelectorAll(".opt").forEach(function(btn,i){
+      btn.addEventListener("click",function(){
+        if(box.dataset.done) return;
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true;
+          if(j===ans) b.classList.add("ok"); else if(j===i) b.classList.add("no");
+        });
+        mark(box, i===ans);
+      });
+    });
+  });
+  document.querySelectorAll(".qbox[data-type=sa]").forEach(function(box){
+    var accept=(box.dataset.a||"").split("|").map(norm);
+    var input=box.querySelector("input"), btn=box.querySelector("button");
+    function check(){
+      if(box.dataset.done) return;
+      var right=accept.indexOf(norm(input.value))>=0;
+      input.classList.add(right?"ok":"no");
+      input.readOnly=true; btn.disabled=true;
+      mark(box,right);
+    }
+    btn.addEventListener("click",check);
+    input.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  });
+
+  function paint(){
+    var s=load(), right=0, done=0;
+    document.querySelectorAll(".qbox").forEach(function(b){
+      if(b.id in s){done++; if(s[b.id]===1) right++;}
+    });
+    document.querySelectorAll(".sv").forEach(function(el){ el.textContent=right+" / "+total; });
+    var d=document.getElementById("doneCount");
+    if(d) d.textContent=done+"문제 풀었습니다";
+    var bar=document.getElementById("bar");
+    if(bar) bar.style.width=(total?done/total*100:0)+"%";
+  }
+  function restore(){
+    var s=load();
+    document.querySelectorAll(".qbox").forEach(function(box){
+      if(!(box.id in s)) return;
+      box.dataset.done="1"; box.querySelector(".exp").classList.add("show");
+      if(box.dataset.type==="mc"){
+        var ans=parseInt(box.dataset.a,10);
+        box.querySelectorAll(".opt").forEach(function(b,j){
+          b.disabled=true; if(j===ans) b.classList.add("ok");
+        });
+        if(s[box.id]===0) box.querySelector(".exp").insertAdjacentHTML("afterbegin",
+          '<span class="ans" style="color:var(--bad)">지난번에 틀린 문제입니다</span>');
+      } else {
+        var inp=box.querySelector("input"), bt=box.querySelector("button");
+        inp.value=(box.dataset.a||"").split("|")[0];
+        inp.classList.add(s[box.id]===1?"ok":"no"); inp.readOnly=true; bt.disabled=true;
+      }
+    });
+    paint();
+  }
+  restore();
+  var r=document.getElementById("resetAll");
+  if(r) r.addEventListener("click",function(){
+    if(confirm("이 단원의 문제 기록을 모두 지울까요?")){ save({}); location.reload(); }
+  });
+
+  var links=[].slice.call(document.querySelectorAll("nav.jump a[href^='#']"));
+  if(links.length){
+    var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+    var onScroll=function(){
+      var y=window.scrollY+130,idx=0;
+      secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+      links.forEach(function(a,i){a.classList.toggle("now",i===idx);});
+    };
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  }
+})();
+</script>
+</body>
+</html>
