@@ -107,6 +107,10 @@ GitHub 저장소 → **Settings → Pages → Branch: main, / (root)** 선택 �
   `.../world_quest/unit67.html` · 답안지 `.../world_quest/unit67-answers.html`
   교과서 목차로 확인한 「역사 ①」(세계사) 기준. 두 대단원을 한 줄기로 묶어 정리했습니다.
 
+- 🔥 **세계사 Ⅵ·Ⅶ 실전 2차** (기말 난이도 · 자료 제시형 · 합답형 · 서술형)
+  `.../world_quest/unit67-plus.html` · 답안지 `.../world_quest/unit67-plus-answers.html`
+  심화 포인트 24개 + 객관식 36개 + 서술형 6개. 1차 세트를 마친 뒤 푸는 2차입니다.
+
 - 🎯 **역사 기말 쪽집게** (기말고사 대비 · 핵심 요약 + 문제 40개)
   - 한국사(역사②): `.../history_quest/final.html` · 답안지 `.../history_quest/final-answers.html`
   - 세계사(역사①): `.../world_quest/final.html` · 답안지 `.../world_quest/final-answers.html`

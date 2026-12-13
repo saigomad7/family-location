@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#DCE2DB">
+<title>세계사 Ⅵ·Ⅶ 실전 2차 정답</title>
+<meta name="description" content="중2 역사① 세계사 Ⅵ·Ⅶ단원 문제 42개의 정답과 해설.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+  --good:#8A5A22; --bad:#8C2F3E; --good-bg:#F3E7D2; --bad-bg:#F6E4E7;
+  --key:#8A5A22; --kline:#D6BE94; --surface2:#EFF3EC;
+
+    --ink:#131C18; --ink2:#2C3A33; --muted:#5F6E66; --faint:#8A968F;
+    --mist:#DCE2DB; --surface:#F8FAF6; --surface2:#EFF3EC;
+    --line:#C3CCC1; --hair:#DDE4DB;
+    --kelp:#8A5A22; --kelp-wash:#F3E7D2; --kelp-line:#D6BE94;
+    --amber:#8F6209; --amber-wash:#F5EAD0; --amber-line:#DCC79B;
+    --berry:#8C2F3E; --berry-wash:#F3DFE2; --berry-line:#D9A8B0;
+    --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"D2Coding",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.75;letter-spacing:-0.01em;
+    padding:0 18px calc(70px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ===== 표지 ===== */
+  .cover{padding:44px 0 30px;border-bottom:2px solid var(--ink);}
+  .cover .kicker{font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--kelp);margin:0 0 16px;}
+  .cover h1{font-size:clamp(27px,6vw,44px);font-weight:700;line-height:1.24;
+    letter-spacing:-0.035em;margin:0 0 16px;max-width:21ch;}
+  .cover .lede{font-size:clamp(15.5px,2vw,18px);font-weight:300;color:var(--ink2);
+    max-width:62ch;margin:0 0 24px;line-height:1.72;}
+  .cover .lede b{font-weight:600;color:var(--ink);}
+  .metaline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);
+    font-size:11.5px;color:var(--muted);letter-spacing:0.03em;}
+  .metaline b{color:var(--ink);font-weight:500;}
+
+  .summary{background:var(--ink);border-radius:3px;padding:26px 22px 24px;margin:28px 0 0;}
+  .summary h2{color:#F6FAF5;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-0.02em;}
+  .summary .sd{color:#93A399;font-size:13.5px;font-weight:300;margin:0 0 22px;line-height:1.65;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;}
+  .kpi .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#7E8F84;display:block;margin-bottom:5px;}
+  .kpi .kv{font-size:clamp(21px,3.2vw,28px);font-weight:700;color:#E8C48A;
+    letter-spacing:-0.03em;display:block;line-height:1.1;}
+  .kpi .kn{font-size:12px;color:#B9C6BC;display:block;margin-top:6px;
+    font-weight:300;line-height:1.5;}
+
+  /* ===== 이동 바 ===== */
+  nav.jump{position:sticky;top:0;z-index:40;margin:0 -18px;padding:0 18px;
+    background:rgba(220,226,219,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.jump .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.jump .row::-webkit-scrollbar{display:none;}
+  nav.jump a{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    padding:6px 11px;border-radius:2px;text-decoration:none;}
+  nav.jump a.now{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+
+  /* ===== 섹션 ===== */
+  .sec{padding:44px 0 12px;border-bottom:1px solid var(--line);scroll-margin-top:56px;}
+  .sec:last-of-type{border-bottom:0;}
+  .step-no{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .step-no .num{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:var(--kelp);width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-no .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;
+    text-transform:uppercase;color:var(--muted);}
+  .step-no .day{margin-left:auto;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.1em;color:var(--kelp);background:var(--kelp-wash);
+    border:1px solid var(--kelp-line);padding:3px 9px;border-radius:2px;}
+  .sec h2{font-size:clamp(22px,3.4vw,29px);font-weight:600;letter-spacing:-0.03em;
+    line-height:1.34;margin:0 0 14px;max-width:30ch;}
+  .sec h3{font-size:17.5px;font-weight:600;letter-spacing:-0.02em;margin:30px 0 10px;}
+  .sec > p{max-width:70ch;color:var(--ink2);margin:0 0 16px;}
+  .sec strong,.sec b{font-weight:600;color:var(--ink);}
+  .sec code{font-family:var(--mono);font-size:0.86em;background:var(--surface2);
+    border:1px solid var(--hair);padding:1px 5px;border-radius:2px;}
+
+  .plain{background:var(--surface2);border-left:3px solid var(--kelp);
+    padding:14px 17px;margin:0 0 20px;border-radius:0 2px 2px 0;max-width:74ch;}
+  .plain p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;}
+  .plain p + p{margin-top:10px;}
+  .plain b{color:var(--kelp);font-weight:600;}
+
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:20px 16px 16px;margin:20px 0 12px;}
+  .fig-t{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--kelp);margin:0 0 16px;
+    padding-bottom:9px;border-bottom:1px solid var(--hair);}
+  .fig svg{display:block;width:100%;height:auto;}
+  .fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fig.wide svg{min-width:640px;}
+  .fig-c{font-size:13px;color:var(--muted);margin:14px 0 0;font-weight:300;
+    line-height:1.65;padding-top:12px;border-top:1px solid var(--hair);}
+  .fig-c b{color:var(--ink);font-weight:600;}
+
+  .sb{fill:#fff;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-k{fill:#F3E7D2;stroke:#8A5A22;stroke-width:2;}
+  .sb-b{fill:#F3DFE2;stroke:#D9A8B0;stroke-width:1.5;}
+  .sb-a{fill:#F5EAD0;stroke:#DCC79B;stroke-width:1.5;}
+  .sb-g{fill:#EFF3EC;stroke:#C3CCC1;stroke-width:1.5;}
+  .sb-d{fill:#fff;stroke:#8A5A22;stroke-width:1.6;stroke-dasharray:5 4;}
+  .st{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:#131C18;
+    text-anchor:middle;letter-spacing:-0.3px;}
+  .st-s{font-family:var(--sans);font-size:11.5px;font-weight:400;fill:#5F6E66;text-anchor:middle;}
+  .st-k{fill:#8A5A22;} .st-b{fill:#8C2F3E;} .st-a{fill:#8F6209;}
+  .sm{font-family:var(--mono);font-size:12px;fill:#131C18;text-anchor:middle;font-weight:500;}
+  .sm-s{font-family:var(--mono);font-size:10.5px;fill:#5F6E66;text-anchor:middle;}
+  .st-m{font-family:var(--mono);font-size:11px;fill:#8A968F;text-anchor:middle;letter-spacing:0.5px;}
+  .sl{stroke:#8A968F;stroke-width:1.6;fill:none;}
+  .sl-k{stroke:#8A5A22;stroke-width:2;fill:none;}
+  .sl-a{stroke:#8F6209;stroke-width:1.8;fill:none;}
+  .sl-d{stroke:#8A968F;stroke-width:1.4;fill:none;stroke-dasharray:4 4;}
+  .sa{fill:#8A968F;} .sa-k{fill:#8A5A22;} .sa-a{fill:#8F6209;}
+  .dot-k{fill:#8A5A22;} .dot-a{fill:#C99A2E;} .dot-b{fill:#8C2F3E;}
+
+  /* ===== 표 ===== */
+  .tw{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  .tw.wide table{min-width:560px;}
+  thead th{background:var(--ink);color:#E8EFE7;text-align:left;font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:11px 13px;}
+  tbody td{padding:11px 13px;border-top:1px solid var(--hair);vertical-align:top;
+    color:var(--ink2);line-height:1.62;}
+  tbody tr:nth-child(even) td{background:var(--surface2);}
+  td.hd{font-weight:600;color:var(--ink);}
+  td.mn{font-family:var(--mono);font-size:12.5px;}
+  td.ok{color:var(--kelp);font-weight:600;}
+  td.no{color:var(--berry);font-weight:600;}
+  td.wa{color:var(--amber);font-weight:600;}
+  td.fill{font-family:var(--mono);color:var(--faint);}
+
+  .note{background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .note p{margin:0;font-size:14px;color:#5C440C;line-height:1.72;}
+  .note p + p{margin-top:9px;}
+  .note b{font-weight:600;}
+  .note .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .alert{background:var(--berry-wash);border:1px solid var(--berry-line);
+    border-radius:3px;padding:17px 19px;margin:20px 0 8px;}
+  .alert p{margin:0;font-size:14px;color:#6B2430;line-height:1.72;}
+  .alert p + p{margin-top:9px;}
+  .alert b{font-weight:600;}
+  .alert .lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--berry);margin-bottom:6px;}
+
+  /* ===== 카드 묶음 ===== */
+  .cards{display:grid;gap:12px;margin:18px 0 8px;}
+  @media(min-width:680px){.cards.two{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:15px 17px;}
+  .card .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--kelp);display:block;margin-bottom:7px;}
+  .card h4{margin:0 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-0.02em;}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;}
+
+  /* ===== 요일 할 일 ===== */
+  .todo{list-style:none;margin:20px 0 8px;padding:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .todo li + li{border-top:1px solid var(--hair);}
+  .todo label{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start;
+    padding:15px 16px;cursor:pointer;font-size:14.5px;line-height:1.65;color:var(--ink2);min-height:54px;}
+  .todo input{appearance:none;-webkit-appearance:none;width:21px;height:21px;margin:1px 0 0;
+    border:1.5px solid var(--line);border-radius:2px;background:#fff;
+    display:grid;place-content:center;cursor:pointer;}
+  .todo input::after{content:"✓";font-size:13px;font-weight:700;color:#fff;transform:scale(0);}
+  .todo input:checked{background:var(--kelp);border-color:var(--kelp);}
+  .todo input:checked::after{transform:scale(1);}
+  .todo input:focus-visible{outline:2px solid var(--kelp);outline-offset:2px;}
+  .todo input:checked ~ .tt{color:var(--faint);text-decoration:line-through;}
+  .todo .tt b{color:var(--ink);font-weight:600;}
+
+  /* ===== 문제 ===== */
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:3px;
+    padding:15px 17px;margin:12px 0;}
+  .q .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--kelp);
+    letter-spacing:0.12em;}
+  .q > p{margin:6px 0 0;font-size:15.5px;color:var(--ink);line-height:1.7;}
+  .q details{margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;}
+  .q summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;
+    font-weight:600;color:var(--kelp);letter-spacing:0.06em;padding:3px 0;}
+  .q summary::-webkit-details-marker{display:none;}
+  .q summary::before{content:"+ ";}
+  .q details[open] summary::before{content:"− ";}
+  .q .ans{margin-top:9px;background:var(--kelp-wash);border-radius:2px;padding:12px 14px;
+    font-size:14px;color:var(--ink2);line-height:1.7;}
+  .q .ans b{color:var(--kelp);font-weight:600;}
+
+  /* ===== 설명 대본 ===== */
+  .script{background:var(--surface);border:1px solid var(--kelp-line);border-radius:3px;
+    padding:16px 18px;margin:18px 0 8px;}
+  .script .row{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px;
+    color:var(--ink2);line-height:1.7;}
+  .script .row + .row{margin-top:11px;padding-top:11px;border-top:1px solid var(--hair);}
+  .script .s{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--kelp);
+    font-weight:600;padding-top:4px;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:2px;padding:7px 14px;margin-top:14px;letter-spacing:0.04em;}
+
+  /* ===== 주차 목록 (허브) ===== */
+  .wlist{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;}
+  a.wk{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "t p" "d d";
+    gap:2px 14px;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--kelp);border-radius:3px;padding:15px 17px;
+    text-decoration:none;color:var(--ink);}
+  a.wk .n{grid-area:n;font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:0.12em;color:var(--kelp);}
+  a.wk .t{grid-area:t;font-size:17px;font-weight:600;letter-spacing:-0.02em;}
+  a.wk .d{grid-area:d;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6;font-weight:300;}
+  a.wk .p{grid-area:p;align-self:center;font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--hair);border-radius:2px;padding:4px 9px;white-space:nowrap;}
+  a.wk .p.done{color:#fff;background:var(--kelp);border-color:var(--kelp);}
+  a.wk .p.ing{color:var(--amber);background:var(--amber-wash);border-color:var(--amber-line);}
+  .wk.soon{border-left-color:var(--line);opacity:.62;pointer-events:none;}
+  .wk.soon .n,.wk.soon .t{color:var(--muted);}
+
+  /* ===== 진행 막대 ===== */
+  .bar{height:7px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:12px;
+    border:1px solid var(--line);}
+  .bar i{display:block;height:100%;background:var(--kelp);width:0;transition:width .3s;}
+
+  /* ===== 페이지 이동 ===== */
+  .pager{display:flex;gap:9px;margin:26px 0 0;}
+  .pager a{flex:1;text-align:center;font-size:13.5px;font-weight:600;text-decoration:none;
+    color:var(--ink2);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;padding:14px 8px;}
+  .pager a.main{background:var(--kelp);border-color:var(--kelp);color:#fff;}
+  footer{padding:26px 0 10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);
+    letter-spacing:0.03em;line-height:1.8;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  /* 단원 집중 문서 전용 */
+  .fillin{background:#fff;border:1px dashed var(--line);border-radius:3px;
+    padding:13px 15px;margin:16px 0;font-size:14.5px;color:var(--muted);}
+  .fillin b{color:var(--ink);}
+  .two-col{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+  @media(min-width:620px){.two-col{grid-template-columns:1fr 1fr;}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--kelp);
+    border-radius:2px;padding:13px 15px;font-size:14.5px;color:var(--ink2);}
+  .mini h4{margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .mini p{margin:0;}
+  .sl-b{stroke:#8C2F3E;stroke-width:2;fill:none;}
+
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 17px;margin:12px 0}
+  .qbox .qn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--key);letter-spacing:.1em}
+  .qbox .qt{margin:7px 0 0;font-size:16px;line-height:1.68}
+  .qbox code{font-family:var(--mono);font-size:.9em;background:var(--surface2);border:1px solid var(--hair);
+    padding:1px 5px;border-radius:2px}
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+  .opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 13px;font:inherit;
+    font-size:15px;color:var(--ink2);cursor:pointer;min-height:46px}
+  .opt .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+  .opt:active{background:var(--surface2)}
+  .opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+  .opt.ok .n{color:var(--good)}
+  .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.no .n{color:var(--bad)}
+  .opt[disabled]{cursor:default}
+  .sa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .sa input{flex:1 1 180px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:3px;
+    background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  .sa input:focus{outline:2px solid var(--kline);outline-offset:-1px}
+  .sa button{flex:0 0 auto;padding:11px 18px;border:0;border-radius:3px;background:var(--key);color:#fff;
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sa input.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+  .sa input.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .exp{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2);
+    line-height:1.7;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--key)}
+  .exp .ans{font-family:var(--mono);font-size:13px;color:var(--key);display:block;margin-bottom:5px}
+
+  .wkfoot{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;
+    background:var(--surface2);border-radius:3px;font-size:14px;color:var(--muted)}
+  .wkfoot b{font-family:var(--mono);color:var(--key)}
+  .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:0}
+
+  /* 실전 세트 — 자료 상자와 보기 상자 */
+  .src{display:block;background:#fff;border:1px solid var(--line);border-left:3px solid var(--key);
+    border-radius:2px;padding:13px 15px;margin:0 0 12px;font-size:14.5px;line-height:1.72;color:var(--ink2)}
+  .src .cap{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--key);margin-bottom:7px;font-weight:600}
+  .src b{color:var(--ink)}
+  .bogi{display:block;background:var(--surface2);border:1px solid var(--hair);border-radius:2px;
+    padding:12px 14px;margin:12px 0 0;font-size:14.5px;line-height:1.9;color:var(--ink2)}
+  .bogi .cap{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    color:var(--muted);margin-bottom:5px}
+  .bogi i{font-style:normal;font-weight:600;color:var(--key);margin-right:5px}
+  .deep{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:18px 0}
+  .deep h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .deep p{margin:0 0 10px;font-size:15px;line-height:1.74}
+  .deep p:last-child{margin-bottom:0}
+  .lvl{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+    background:var(--key);color:#fff;border-radius:2px;padding:2px 7px;margin-left:7px;vertical-align:3px}
+
+  /* 쪽집게 암기 블록 */
+  .memo{background:var(--wash,var(--kelp-wash));border:1px solid var(--kline);
+    border-left:4px solid var(--key);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .memo h4{margin:0 0 12px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .memo ol{margin:0;padding-left:0;list-style:none;counter-reset:m}
+  .memo ol li{counter-increment:m;position:relative;padding:0 0 0 30px;margin-bottom:11px;
+    font-size:15px;line-height:1.66;color:var(--ink)}
+  .memo ol li:last-child{margin-bottom:0}
+  .memo ol li::before{content:counter(m);position:absolute;left:0;top:2px;
+    width:20px;height:20px;border-radius:50%;background:var(--key);color:#fff;
+    font-family:var(--mono);font-size:11px;font-weight:600;
+    display:flex;align-items:center;justify-content:center}
+  .memo ol li b{font-weight:700}
+  .memo .cap{margin:12px 0 0;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .pair{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+  .pair th{background:var(--ink);color:#fff;font-weight:600;font-size:13px;padding:9px 11px;text-align:left}
+  .pair td{border-bottom:1px solid var(--hair);padding:10px 11px;vertical-align:top}
+  .pair td:first-child{font-weight:600;color:var(--key);white-space:nowrap}
+  .pair tr:last-child td{border-bottom:0}
+
+  .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
+    background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
+  .score b{font-family:var(--mono);color:var(--key);font-size:16px}
+  .bar{height:5px;background:var(--hair);border-radius:3px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .toc h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.9}
+  .toc ol b{color:var(--ink)}
+
+  ol.ans{list-style:none;margin:0;padding:0}
+  ol.ans li{display:flex;gap:11px;padding:14px 0;border-top:1px solid var(--hair)}
+  ol.ans li:first-child{border-top:0}
+  ol.ans .no{flex:0 0 26px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted);padding-top:3px}
+  ol.ans .bd{flex:1 1 auto;min-width:0}
+  ol.ans .qq{display:block;font-size:14px;color:var(--muted);margin-bottom:5px;line-height:1.6}
+  ol.ans .a{font-size:15.5px;font-weight:600;color:var(--key);display:block;line-height:1.55}
+  ol.ans .a .c{font-family:var(--mono);margin-right:5px}
+  ol.ans .e{display:block;font-size:13.5px;color:var(--ink2);margin-top:5px;line-height:1.62}
+  .uhead{margin:36px -18px 0;padding:24px 18px 20px;background:var(--ink);color:#fff}
+  .uhead .t{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--kline);margin:0 0 7px}
+  .uhead h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <p class="kicker">답안지 · 중2 역사 ①(세계사) · Ⅵ · Ⅶ단원 실전 2차 · 36문제</p>
+  <h1>정답과 해설</h1>
+  <p class="lede">「세계사 Ⅵ·Ⅶ — 전쟁에서 오늘까지」에 실린 <b>문제 42개의 정답</b>을 소단원 순서대로 모았습니다.
+  문제 문서에서도 선택지를 누르면 바로 열리지만, <b>채점하거나 한꺼번에 훑어볼 때</b>는 이 문서가 빠릅니다.</p>
+  <div class="metaline">
+    <span>소단원 <b>6개</b></span><span>문항 <b>36문제</b></span><span>교과서 <b>184 ~ 245쪽</b></span>
+  </div>
+  <div class="note">
+    <h3>읽는 법</h3>
+    <p>선택지 번호(①~④)와 정답 내용을 함께 적었습니다. <b>문제 문서의 번호와 그대로 맞습니다.</b></p>
+    <p style="margin-top:8px">문제 문서는 답을 눌러야 해설이 열리므로,
+    <b>이 답안지는 아이 폰에 같이 넣지 않는 편</b>이 좋습니다.</p>
+  </div>
+</header>
+
+<nav class="jump"><div class="row">
+<a href="#a1">Ⅵ-01</a>
+<a href="#a2">Ⅵ-02</a>
+<a href="#a3">Ⅵ-03</a>
+<a href="#b1">Ⅶ-01</a>
+<a href="#b2">Ⅶ-02</a>
+<a href="#b3">Ⅶ-03</a>
+</div></nav>
+
+<section id="a1">
+  <div class="uhead"><p class="t">184쪽 · 6문제</p><h2>Ⅵ-01 세계 대전과 변화된 세계 질서</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">자료“독일은 모든 해외 식민지를 포기한다. 육군 병력은 10만 명을 넘을 수 없다. 전쟁으로 인한 모든 손해를 배상한다.”이 조약에 대한 설명으로 옳은 것은?</span><span class="a"><span class="c">③</span>패전국에 가혹한 부담을 지워 훗날 전쟁의 불씨가 되었다</span><span class="e"><b>베르사유 조약</b>입니다. 식민지 포기·군비 제한·배상금 세 가지가 자료에 그대로 드러납니다. 이 가혹함이 독일인의 분노를 키워 전체주의가 자랄 토양이 되었습니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">자료“발칸반도는 유럽의 화약고라 불렸다. 오스만 제국이 약해진 자리를 두고 <b>슬라브 세력</b>과 <b>게르만 세력</b>이 맞섰기 때문이다.”이 지역에서 일어난 사건이 세계 대전으로 번진 까닭으로 가장 알맞은 것은?</span><span class="a"><span class="c">④</span>이미 동맹과 협상으로 편이 갈려 있었기 때문</span><span class="e"><b>범슬라브주의와 범게르만주의</b>가 부딪힌 자리였고, 동맹·협상이 이미 짜여 있어 한 사건이 도미노처럼 번졌습니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">러시아 혁명에 대한 설명으로 옳은 것을 에서 모두 고른 것은?보기ㄱ. 2월 혁명으로 차르가 물러나고 임시 정부가 세워졌다.ㄴ. 임시 정부는 전쟁을 중단하겠다고 선언하였다.ㄷ. 10월 혁명으로 레닌이 이끄는 세력이 정권을 잡았다.ㄹ. 혁명 후 러시아는 독일과 강화하고 전쟁에서 빠졌다.</span><span class="a"><span class="c">④</span>ㄱ, ㄷ, ㄹ</span><span class="e">ㄴ이 틀렸습니다. <b>임시 정부는 전쟁을 계속하겠다고</b> 했고, 그 불만이 10월 혁명으로 이어졌습니다. 전쟁에서 빠진 것은 레닌 정권입니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">제1차 세계 대전에 대한 설명으로 옳지 <b>않은</b> 것은?</span><span class="a"><span class="c">②</span>미국은 전쟁이 시작되자마자 곧바로 참전하였다</span><span class="e">미국은 처음에 <b>중립</b>이었다가 독일의 무제한 잠수함 작전을 계기로 1917년에 참전했습니다. 그 참전이 승부를 갈랐습니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">다음 사건을 일어난 순서대로 바르게 나열한 것은?보기ㄱ. 대공황 발생ㄴ. 사라예보 사건ㄷ. 베르사유 조약 체결ㄹ. 제2차 세계 대전 발발</span><span class="a"><span class="c">②</span>ㄴ → ㄷ → ㄱ → ㄹ</span><span class="e">전쟁(1914) → 전후 처리(1919) → 대공황(1929) → 2차 대전(1939)입니다. <b>조약이 공황보다 먼저</b>라는 점이 함정입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">대공황에 대한 각국의 대응을 바르게 짝지은 것은?</span><span class="a"><span class="c">③</span>미국 — 정부가 일자리를 만드는 뉴딜 정책</span><span class="e">영국·프랑스는 <b>식민지를 묶은 블록 경제</b>, 독일·이탈리아·일본은 <b>전체주의와 침략</b>으로 갔습니다. 미국만 뉴딜로 대응했습니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="a2">
+  <div class="uhead"><p class="t">198쪽 · 6문제</p><h2>Ⅵ-02 인권과 평화를 위한 노력</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">자료“피고인들은 상관의 명령에 따랐을 뿐이라고 주장하였다. 그러나 재판부는 그러한 주장이 책임을 면하게 하지 못한다고 판단하였다.”이 재판이 세운 원칙으로 가장 알맞은 것은?</span><span class="a"><span class="c">①</span>국가의 명령이라도 개인에게 전쟁 범죄의 책임이 있다</span><span class="e">뉘른베르크·도쿄 재판입니다. <b>“명령을 따랐을 뿐”이 변명이 될 수 없다</b>는 것이 핵심 원칙입니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">국제 연합(UN)에 대한 설명으로 옳은 것을 에서 모두 고른 것은?보기ㄱ. 제2차 세계 대전 후 창설되었다.ㄴ. 안전 보장 이사회를 두어 실질적인 조치를 할 수 있다.ㄷ. 모든 회원국이 거부권을 가진다.ㄹ. 상임이사국의 거부권 때문에 결정이 막히기도 한다.</span><span class="a"><span class="c">②</span>ㄱ, ㄴ, ㄹ</span><span class="e">ㄷ이 틀렸습니다. 거부권은 <b>5개 상임이사국만</b> 가집니다. 이 거부권이 UN의 대표적인 한계로 지적됩니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">세계 인권 선언(1948)에 대한 설명으로 옳지 <b>않은</b> 것은?</span><span class="a"><span class="c">③</span>채택되는 즉시 모든 나라에 법적 구속력을 가졌다</span><span class="e">‘선언’은 약속이지 법이 아닙니다. 그래서 뒤에 <b>국제 인권 규약</b>을 만들어 구속력을 갖췄습니다. <b>선언 → 규약</b> 순서가 출제 포인트입니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">두 차례 세계 대전에서 민간인 피해가 특히 컸던 까닭으로 가장 알맞은 것은?</span><span class="a"><span class="c">②</span>총력전으로 전선과 후방의 구분이 사라졌기 때문</span><span class="e">총력전은 공장·자원·국민 전체를 동원합니다. 그래서 <b>후방도 공격 대상</b>이 되었습니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">전후 과거사 청산에 대한 설명으로 옳은 것은?</span><span class="a"><span class="c">②</span>독일은 지속적으로 사죄와 배상을 하고 역사 교육에 반영하였다</span><span class="e">독일과 일본의 태도 차이가 자주 비교됩니다. <b>책임과 기억의 문제는 현재진행형</b>이라는 서술이 핵심입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">‘제노사이드’라는 개념이 만들어지고 국제 범죄로 규정된 의미로 알맞은 것은?</span><span class="a"><span class="c">④</span>집단을 없애려는 행위를 처벌할 수 있는 근거가 생겼다</span><span class="e">부를 이름이 없던 범죄에 <b>이름이 생겼다는 것은 처벌할 수 있게 되었다</b>는 뜻입니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="a3">
+  <div class="uhead"><p class="t">210쪽 · 6문제</p><h2>Ⅵ-03 아시아·아프리카의 민족 운동</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">자료“우리는 바다로 걸어가 스스로 소금을 만들 것이다. 그들이 우리를 가두어도 우리는 주먹을 쓰지 않을 것이다.”이 운동을 이끈 인물과 방식을 바르게 짝지은 것은?</span><span class="a"><span class="c">③</span>간디 — 비폭력 불복종</span><span class="e"><b>소금 행진</b>입니다. 소금은 누구나 매일 쓰는 것이라 가장 가난한 사람까지 함께할 수 있었고, 그래서 운동이 커졌습니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">5·4 운동이 일어난 직접적인 계기로 가장 알맞은 것은?</span><span class="a"><span class="c">③</span>전후 회의에서 산둥의 이권이 일본에게 넘어갔기 때문</span><span class="e">중국은 <b>승전국 쪽</b>이었는데도 이권을 빼앗겼습니다. 한국의 3·1 운동이 <b>식민지의 저항</b>이라면 5·4 운동은 <b>승전국의 배신감</b>에서 나왔습니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">케말이 이끈 터키의 변화로 옳은 것을 에서 모두 고른 것은?보기ㄱ. 공화국을 수립하였다.ㄴ. 정치와 종교를 분리하였다.ㄷ. 오스만 제국의 영토를 모두 되찾았다.ㄹ. 문자와 복장 등 생활 전반을 개혁하였다.</span><span class="a"><span class="c">②</span>ㄱ, ㄴ, ㄹ</span><span class="e">ㄷ이 틀렸습니다. 영토를 모두 되찾은 것이 아니라 <b>불리한 조약을 다시 맺어 독립을 지켜 낸</b> 것입니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">제1차 세계 대전 직후 아시아·아프리카의 민족 운동에 대한 설명으로 옳지 <b>않은</b> 것은?</span><span class="a"><span class="c">②</span>대부분의 식민지가 이 시기에 독립을 이루었다</span><span class="e">1차 대전 뒤에는 <b>운동이 퍼졌을 뿐</b>이고, 본격적인 독립은 <b>제2차 세계 대전 뒤</b>에 이루어졌습니다. 가장 많이 틀리는 지점입니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">3·1 운동과 5·4 운동의 공통점으로 가장 알맞은 것은?</span><span class="a"><span class="c">②</span>같은 해에 일어났고 민족 자결주의의 영향을 받았다</span><span class="e"><b>1919년</b>이라는 같은 해, <b>민족 자결주의와 전후 질서</b>라는 같은 배경이 공통점입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">인물과 활동 지역을 바르게 짝지은 것은?</span><span class="a"><span class="c">③</span>호찌민 — 베트남</span><span class="e">간디는 인도, 수카르노는 인도네시아, 케말은 터키입니다. 인물과 지역을 바꿔 내는 문제가 자주 나옵니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="b1">
+  <div class="uhead"><p class="t">220쪽 · 6문제</p><h2>Ⅶ-01 냉전 체제와 제3 세계의 형성</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">자료“미국은 무장한 소수나 외부의 압력에 맞서 싸우는 자유로운 국민을 지원해야 한다고 믿는다.”— 1947년 미국 대통령의 의회 연설이 선언 이후 나타난 일로 알맞은 것은?</span><span class="a"><span class="c">④</span>서유럽 경제를 돕는 마셜 계획이 추진되었다</span><span class="e"><b>트루먼 독트린</b>입니다. 냉전의 공식 출발점으로 보며, 이어 <b>마셜 계획</b>으로 “돈으로 편을 만드는” 전략이 실행됩니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">냉전 시기의 사실로 옳은 것을 에서 모두 고른 것은?보기ㄱ. 자본주의 진영은 북대서양 조약 기구를 결성하였다.ㄴ. 공산주의 진영은 바르샤바 조약 기구를 결성하였다.ㄷ. 미국과 소련이 직접 전면전을 벌였다.ㄹ. 6·25 전쟁과 베트남 전쟁이 대리전으로 일어났다.</span><span class="a"><span class="c">④</span>ㄱ, ㄴ, ㄹ</span><span class="e">ㄷ이 틀렸습니다. 두 나라는 <b>직접 전면전을 하지 않았습니다.</b> 그래서 ‘차가운’ 전쟁이라 부르고, 대신 다른 지역에서 대리전이 벌어졌습니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">제3 세계에 대한 설명으로 옳은 것은?</span><span class="a"><span class="c">③</span>어느 진영에도 속하지 않으려는 비동맹 노선을 뜻한다</span><span class="e">가장 흔한 오해를 묻는 문제입니다. 제3 세계는 <b>경제 수준이 아니라 노선</b>을 가리킵니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">독일이 동서로 분단되는 과정에 대한 설명으로 옳지 <b>않은</b> 것은?</span><span class="a"><span class="c">④</span>패전 직후 곧바로 두 나라로 나뉘어 독립하였다</span><span class="e">처음에는 <b>네 나라의 공동 관리</b>였고, 베를린 봉쇄를 거치며 분단이 굳어졌습니다. “곧바로 분단”은 틀립니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">다음 사건을 일어난 순서대로 바르게 나열한 것은?보기ㄱ. 소련 해체ㄴ. 반둥 회의ㄷ. 베를린 장벽 붕괴ㄹ. 쿠바 미사일 위기</span><span class="a"><span class="c">②</span>ㄴ → ㄹ → ㄷ → ㄱ</span><span class="e">반둥 회의(1955) → 쿠바 위기(1962) → 장벽 붕괴(1989) → 소련 해체(1991). <b>장벽이 먼저, 소련이 나중</b>이 핵심입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">냉전이 끝난 뒤의 상황에 대한 설명으로 가장 알맞은 것은?</span><span class="a"><span class="c">①</span>독일은 통일되었으나 한반도의 분단은 이어졌다</span><span class="e">냉전이 눌러 두었던 민족·종교 갈등이 오히려 드러난 지역도 있습니다. <b>한반도는 여전히 분단</b> 상태입니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="b2">
+  <div class="uhead"><p class="t">228쪽 · 6문제</p><h2>Ⅶ-02 민주주의와 인권의 확산</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">자료“그 여성이 버스에서 자리를 양보하지 않아 체포되자, 흑인들은 1년이 넘도록 버스를 타지 않았다.”이 사건과 관련된 설명으로 알맞은 것은?</span><span class="a"><span class="c">④</span>미국 흑인 민권 운동의 출발점이 되었다</span><span class="e">몽고메리 버스 보이콧입니다. <b>마틴 루서 킹</b>이 이 운동을 이끌며 간디의 <b>비폭력</b> 방식을 따랐고, 뒤에 <b>민권법</b> 제정으로 이어집니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">넬슨 만델라에 대한 설명으로 옳은 것을 에서 모두 고른 것은?보기ㄱ. 아파르트헤이트에 맞서다 오랜 기간 수감되었다.ㄴ. 석방 후 백인에 대한 보복을 주장하였다.ㄷ. 모든 인종이 참여한 선거에서 대통령이 되었다.ㄹ. 화해를 통해 통합을 이루려 하였다.</span><span class="a"><span class="c">②</span>ㄱ, ㄷ, ㄹ</span><span class="e">ㄴ이 틀렸습니다. 만델라가 택한 길은 <b>복수가 아니라 화해</b>였습니다. 이 점이 이 사례의 핵심입니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">한국의 민주화 운동과 그 결과를 바르게 짝지은 것은?</span><span class="a"><span class="c">②</span>6월 민주 항쟁 — 대통령 직선제 개헌</span><span class="e">4·19는 <b>이승만 하야</b>, 6월 항쟁은 <b>직선제 개헌</b>입니다. 결과를 바꿔 내는 문제가 자주 나옵니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">20세기 후반 세계의 민주화에 대한 설명으로 옳지 <b>않은</b> 것은?</span><span class="a"><span class="c">①</span>민주화를 요구한 모든 나라에서 운동이 성공하였다</span><span class="e">성공한 사례만 있는 것이 아닙니다. <b>“모든 나라가 성공했다”는 보기는 틀린 보기</b>입니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">참정권 확대 과정에 대한 설명으로 가장 알맞은 것은?</span><span class="a"><span class="c">③</span>재산 있는 남성에서 노동자·여성·소수 인종으로 점차 넓어졌다</span><span class="e">여성 참정권의 큰 계기는 <b>두 차례 세계 대전에서의 사회 진출</b>이었습니다. Ⅵ-01과 이어지는 자리입니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">미국 민권법 제정 이후의 상황에 대한 설명으로 가장 알맞은 것은?</span><span class="a"><span class="c">①</span>법으로 차별이 금지되었으나 현실의 차별은 남아 있었다</span><span class="e"><b>“제도는 바뀌었지만 현실은 남았다”</b>는 서술이 자주 출제됩니다. 제도와 현실을 구분해 묻는 유형입니다.</span></span></li>
+  </ol>
+</section>
+
+<section id="b3">
+  <div class="uhead"><p class="t">236쪽 · 6문제</p><h2>Ⅶ-03 세계화와 지역 세계의 변화</h2></div>
+  <ol class="ans">
+    <li><span class="no">01</span><span class="bd"><span class="qq">자료“전쟁에 쓰이는 석탄과 철강을 여러 나라가 함께 관리한다면, 서로 전쟁을 일으키는 일은 생각조차 어려워질 것이다.”이 구상에서 출발한 조직으로 알맞은 것은?</span><span class="a"><span class="c">①</span>유럽 연합(EU)</span><span class="e">EU의 뿌리는 경제가 아니라 <b>평화</b>였습니다. <b>“경제로 묶어 전쟁을 막는다”</b>가 출발점입니다.</span></span></li>
+    <li><span class="no">02</span><span class="bd"><span class="qq">세계화의 영향으로 옳은 것을 에서 모두 고른 것은?보기ㄱ. 다양한 물건을 값싸게 살 수 있게 되었다.ㄴ. 나라 사이의 빈부 격차가 줄어들었다.ㄷ. 각 지역의 고유문화가 약해지는 현상이 나타났다.ㄹ. 감염병이 빠르게 퍼질 위험이 커졌다.</span><span class="a"><span class="c">②</span>ㄱ, ㄷ, ㄹ</span><span class="e">ㄴ이 틀렸습니다. 세계 전체의 생산은 늘었지만 <b>격차는 오히려 커졌습니다.</b> 이를 <b>남북 문제</b>라고 합니다.</span></span></li>
+    <li><span class="no">03</span><span class="bd"><span class="qq">제2차 세계 대전 후 자유 무역을 확대하려 한 배경으로 가장 알맞은 것은?</span><span class="a"><span class="c">①</span>대공황 때의 블록 경제가 갈등을 키웠다는 반성에서</span><span class="e"><b>“막으면 싸우게 된다”</b>는 경험이 전후 자유 무역의 배경입니다. GATT에서 시작해 WTO로 이어집니다.</span></span></li>
+    <li><span class="no">04</span><span class="bd"><span class="qq">오늘날의 과제와 그 역사적 배경을 바르게 짝지은 것은?</span><span class="a"><span class="c">③</span>기후 위기 — 산업 혁명 이후의 화석 연료 사용</span><span class="e">난민 문제의 배경은 <b>제국주의가 그은 인위적 국경</b>입니다. 오늘의 문제를 과거와 잇는 문항이 서술형으로도 나옵니다.</span></span></li>
+    <li><span class="no">05</span><span class="bd"><span class="qq">환경 문제가 국제 협약을 통해 해결되는 까닭으로 가장 알맞은 것은?</span><span class="a"><span class="c">③</span>공기와 바다에는 국경이 없어 한 나라만 노력해서는 효과가 없기 때문</span><span class="e">교토 의정서·파리 협정이 그 예입니다. 다만 <b>선진국과 개발 도상국의 책임 분담</b>을 둘러싼 갈등이 남아 있습니다.</span></span></li>
+    <li><span class="no">06</span><span class="bd"><span class="qq">Ⅵ단원과 Ⅶ단원 전체의 흐름을 바르게 정리한 것은?</span><span class="a"><span class="c">①</span>전쟁 → 반성과 저항 → 냉전 → 권리 확대 → 세계화와 새 과제</span><span class="e">두 단원은 <b>하나의 줄기</b>입니다. 흐름을 묻는 문항이 나오면 이 순서가 그대로 답입니다.</span></span></li>
+  </ol>
+</section>
+
+<footer>세계사 Ⅵ·Ⅶ 실전 2차 정답과 해설 · 객관식 36문제 (서술형 모범 답안은 본문에)</footer>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll("nav.jump a[href^='#']"));
+  if(!links.length) return;
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+  function onScroll(){var y=window.scrollY+130,idx=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+    links.forEach(function(a,i){a.classList.toggle("now",i===idx);});}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
