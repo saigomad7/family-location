@@ -103,7 +103,7 @@ GitHub 저장소 → **Settings → Pages → Branch: main, / (root)** 선택 �
 - ✍️ **국어 · 연역과 귀납** (단원 집중 문서, 도식 10장): `https://saigomad7.github.io/family-location/korean_quest/logic.html`
   논증 방법을 화살표 방향 하나로 가르고, 예제는 모두 중학생 생활에서 가져왔습니다.
 
-- 📘 **세계사 Ⅵ·Ⅶ단원 정리** (교과서 소단원별 · 도식 6장 + 문제 42개)
+- 📘 **세계사 Ⅵ·Ⅶ단원 정리** (교과서 소단원별 · 외울 문장 36개 + 문제 72개)
   `.../world_quest/unit67.html` · 답안지 `.../world_quest/unit67-answers.html`
   교과서 목차로 확인한 「역사 ①」(세계사) 기준. 두 대단원을 한 줄기로 묶어 정리했습니다.
 

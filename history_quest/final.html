@@ -291,6 +291,27 @@
   .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
     text-decoration:underline;cursor:pointer;padding:0}
 
+  /* 쪽집게 암기 블록 */
+  .memo{background:var(--wash,var(--kelp-wash));border:1px solid var(--kline);
+    border-left:4px solid var(--key);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .memo h4{margin:0 0 12px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .memo ol{margin:0;padding-left:0;list-style:none;counter-reset:m}
+  .memo ol li{counter-increment:m;position:relative;padding:0 0 0 30px;margin-bottom:11px;
+    font-size:15px;line-height:1.66;color:var(--ink)}
+  .memo ol li:last-child{margin-bottom:0}
+  .memo ol li::before{content:counter(m);position:absolute;left:0;top:2px;
+    width:20px;height:20px;border-radius:50%;background:var(--key);color:#fff;
+    font-family:var(--mono);font-size:11px;font-weight:600;
+    display:flex;align-items:center;justify-content:center}
+  .memo ol li b{font-weight:700}
+  .memo .cap{margin:12px 0 0;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .pair{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+  .pair th{background:var(--ink);color:#fff;font-weight:600;font-size:13px;padding:9px 11px;text-align:left}
+  .pair td{border-bottom:1px solid var(--hair);padding:10px 11px;vertical-align:top}
+  .pair td:first-child{font-weight:600;color:var(--key);white-space:nowrap}
+  .pair tr:last-child td{border-bottom:0}
+
   .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
     background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
   .score b{font-family:var(--mono);color:var(--key);font-size:16px}

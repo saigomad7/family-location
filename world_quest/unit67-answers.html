@@ -291,6 +291,27 @@
   .reset{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;
     text-decoration:underline;cursor:pointer;padding:0}
 
+  /* 쪽집게 암기 블록 */
+  .memo{background:var(--wash,var(--kelp-wash));border:1px solid var(--kline);
+    border-left:4px solid var(--key);border-radius:3px;padding:16px 18px;margin:20px 0}
+  .memo h4{margin:0 0 12px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;
+    text-transform:uppercase;color:var(--key);font-weight:600}
+  .memo ol{margin:0;padding-left:0;list-style:none;counter-reset:m}
+  .memo ol li{counter-increment:m;position:relative;padding:0 0 0 30px;margin-bottom:11px;
+    font-size:15px;line-height:1.66;color:var(--ink)}
+  .memo ol li:last-child{margin-bottom:0}
+  .memo ol li::before{content:counter(m);position:absolute;left:0;top:2px;
+    width:20px;height:20px;border-radius:50%;background:var(--key);color:#fff;
+    font-family:var(--mono);font-size:11px;font-weight:600;
+    display:flex;align-items:center;justify-content:center}
+  .memo ol li b{font-weight:700}
+  .memo .cap{margin:12px 0 0;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .pair{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+  .pair th{background:var(--ink);color:#fff;font-weight:600;font-size:13px;padding:9px 11px;text-align:left}
+  .pair td{border-bottom:1px solid var(--hair);padding:10px 11px;vertical-align:top}
+  .pair td:first-child{font-weight:600;color:var(--key);white-space:nowrap}
+  .pair tr:last-child td{border-bottom:0}
+
   .score{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:13px 15px;
     background:var(--surface2);border-radius:3px;font-size:14.5px;color:var(--muted)}
   .score b{font-family:var(--mono);color:var(--key);font-size:16px}
@@ -319,12 +340,12 @@
 <body>
 <div class="wrap">
 <header class="cover">
-  <p class="kicker">답안지 · 중2 역사 ①(세계사) · Ⅵ · Ⅶ단원 · 42문제</p>
+  <p class="kicker">답안지 · 중2 역사 ①(세계사) · Ⅵ · Ⅶ단원 · 72문제</p>
   <h1>정답과 해설</h1>
   <p class="lede">「세계사 Ⅵ·Ⅶ — 전쟁에서 오늘까지」에 실린 <b>문제 42개의 정답</b>을 소단원 순서대로 모았습니다.
   문제 문서에서도 선택지를 누르면 바로 열리지만, <b>채점하거나 한꺼번에 훑어볼 때</b>는 이 문서가 빠릅니다.</p>
   <div class="metaline">
-    <span>소단원 <b>6개</b></span><span>문항 <b>42문제</b></span><span>교과서 <b>184 ~ 245쪽</b></span>
+    <span>소단원 <b>6개</b></span><span>문항 <b>72문제</b></span><span>교과서 <b>184 ~ 245쪽</b></span>
   </div>
   <div class="note">
     <h3>읽는 법</h3>
@@ -344,7 +365,7 @@
 </div></nav>
 
 <section id="a1">
-  <div class="uhead"><p class="t">184쪽 · 7문제</p><h2>Ⅵ-01 세계 대전과 변화된 세계 질서</h2></div>
+  <div class="uhead"><p class="t">184쪽 · 12문제</p><h2>Ⅵ-01 세계 대전과 변화된 세계 질서</h2></div>
   <ol class="ans">
     <li><span class="no">01</span><span class="bd"><span class="qq">제1차 세계 대전의 <b>계기</b>와 <b>원인</b>을 바르게 구분한 것은?</span><span class="a"><span class="c">③</span>계기는 사라예보 암살, 원인은 제국주의 경쟁과 동맹 체제</span><span class="e">암살은 <b>불씨</b>일 뿐입니다. 이미 동맹으로 편이 갈려 있었기 때문에 한 사건이 전체 전쟁으로 번졌습니다.</span></span></li>
     <li><span class="no">02</span><span class="bd"><span class="qq">삼국 동맹과 삼국 협상처럼 동맹을 맺어 둔 것이 전쟁에 끼친 영향은?</span><span class="a"><span class="c">②</span>한 나라가 싸우면 같은 편이 자동으로 따라 들어가 전쟁이 커졌다</span><span class="e">동맹은 전쟁을 막으려고 맺었지만 <b>오히려 전쟁을 키웠습니다.</b></span></span></li>
@@ -353,11 +374,16 @@
     <li><span class="no">05</span><span class="bd"><span class="qq">국제 연맹이 전쟁을 막지 못한 까닭으로 알맞은 것은?</span><span class="a"><span class="c">②</span>미국이 참여하지 않았고 결정을 강제할 군사력이 없었기 때문</span><span class="e">이 실패를 교훈 삼아 제2차 세계 대전 뒤 <b>국제 연합(UN)</b>이 만들어집니다.</span></span></li>
     <li><span class="no">06</span><span class="bd"><span class="qq">대공황이 전체주의와 전쟁으로 이어진 고리로 옳은 것은?</span><span class="a"><span class="c">①</span>실업 → 불안 → 강한 지도자 요구 → 전체주의 → 침략</span><span class="e">식민지가 적었던 독일·이탈리아·일본은 경제 문제를 <b>밖으로 침략해</b> 풀려 했습니다.</span></span></li>
     <li><span class="no">07</span><span class="bd"><span class="qq">제1차 세계 대전이 제2차 세계 대전과 이어지는 까닭으로 가장 알맞은 것은?</span><span class="a"><span class="c">④</span>베르사유 조약의 가혹한 배상과 대공황이 불씨가 되었기 때문</span><span class="e">서술형 단골입니다. <b>가혹한 배상 + 대공황 → 불안 → 전체주의 → 침략</b>이 그대로 답이 됩니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">다음 빈칸에 들어갈 말로 알맞은 것은?“제1차 세계 대전은 군인뿐 아니라 국민과 산업 전체가 동원된 (　　　)이었다.”</span><span class="a"><span class="c">①</span>총력전</span><span class="e"><b>총력전</b>입니다. 참호전은 싸우는 '방식', 총력전은 동원의 '범위'를 가리킵니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">베르사유 조약에 대한 설명으로 옳은 것은?</span><span class="a"><span class="c">①</span>독일에 가혹한 배상을 부과해 제2차 세계 대전의 원인이 되었다</span><span class="e">전후 처리가 지나치게 가혹하면 <b>다음 전쟁의 불씨</b>가 된다는 대표 사례입니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">제1차 세계 대전 후 무너진 제국으로 보기 <b>어려운</b> 것은?</span><span class="a"><span class="c">①</span>영국 제국</span><span class="e">독일·오스트리아·오스만 제국이 무너지고 새 나라들이 생겼습니다. 영국은 승전국이었습니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">전체주의 국가들이 침략 전쟁을 일으킨 까닭으로 가장 알맞은 것은?</span><span class="a"><span class="c">②</span>식민지가 적어 경제 문제를 밖에서 해결하려 했기 때문</span><span class="e">영국·프랑스는 식민지를 묶어 버텼지만(블록 경제), 독일·이탈리아·일본은 <b>밖으로 침략해</b> 풀려 했습니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">제1차 세계 대전의 결과로 세계 질서에 나타난 변화로 알맞은 것은?</span><span class="a"><span class="c">③</span>여러 제국이 무너지고 새 나라들이 등장했으며 미국과 소련의 영향력이 커졌다</span><span class="e">소단원 제목이 <b>“변화된 세계 질서”</b>인 이유가 바로 이것입니다.</span></span></li>
   </ol>
 </section>
 
 <section id="a2">
-  <div class="uhead"><p class="t">198쪽 · 7문제</p><h2>Ⅵ-02 인권과 평화를 위한 노력</h2></div>
+  <div class="uhead"><p class="t">198쪽 · 12문제</p><h2>Ⅵ-02 인권과 평화를 위한 노력</h2></div>
   <ol class="ans">
     <li><span class="no">01</span><span class="bd"><span class="qq">두 차례 세계 대전에서 나타난 인권 침해의 특징으로 알맞은 것은?</span><span class="a"><span class="c">②</span>군인이 아닌 민간인의 희생이 매우 컸다</span><span class="e">총력전이었기 때문에 전선과 후방의 구분이 사라졌고, <b>민간인 피해가 이전 전쟁과 비교할 수 없이 컸습니다.</b></span></span></li>
     <li><span class="no">02</span><span class="bd"><span class="qq">나치 독일이 유대인 등을 조직적으로 학살한 일을 무엇이라 하는가?</span><span class="a"><span class="c">③</span>홀로코스트</span><span class="e">홀로코스트입니다. 이 일을 계기로 <b>“국가가 사람을 해쳐도 되는가”</b>라는 질문에 세계가 함께 답하게 됩니다.</span></span></li>
@@ -366,11 +392,16 @@
     <li><span class="no">05</span><span class="bd"><span class="qq">국제 연합(UN)이 국제 연맹과 다른 점으로 알맞은 것은?</span><span class="a"><span class="c">①</span>강대국이 함께 참여하고 안전 보장 이사회를 두어 실질적 힘을 갖췄다</span><span class="e">연맹의 실패를 <b>그대로 교훈으로 삼아</b> 만든 기구입니다.</span></span></li>
     <li><span class="no">06</span><span class="bd"><span class="qq">프랑스 인권 선언(1789)과 세계 인권 선언(1948)의 관계로 알맞은 설명은?</span><span class="a"><span class="c">②</span>한 나라에서 선언한 것을 160년 뒤 세계 전체가 다시 확인한 것이다</span><span class="e">권리는 한 번 선언했다고 완성되지 않습니다. <b>잃어버릴 뻔한 뒤에 다시 확인하며 넓혀 온 것</b>입니다.</span></span></li>
     <li><span class="no">07</span><span class="bd"><span class="qq">전쟁이 끝난 뒤에도 ‘과거사 반성’이 오늘의 문제로 남아 있는 까닭으로 알맞은 것은?</span><span class="a"><span class="c">②</span>책임을 인정하고 기억하는 방식이 나라마다 달라 논쟁이 이어지기 때문</span><span class="e">독일은 꾸준히 사죄하고 역사 교육에 가해 사실을 담았지만, 일본의 반성에 대해서는 <b>지금도 논쟁이 이어집니다.</b></span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">다음 빈칸에 들어갈 문서의 이름은?“(　　　)은 모든 사람이 태어날 때부터 자유롭고 평등함을 선언한 1948년의 문서이다.”</span><span class="a"><span class="c">③</span>세계 인권 선언</span><span class="e">국제 연합에서 채택했습니다. <b>1948</b>이라는 연도와 함께 외우세요.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">국제 군사 재판(뉘른베르크·도쿄)이 가지는 의미로 가장 알맞은 것은?</span><span class="a"><span class="c">④</span>전쟁 범죄에 대해 개인에게 책임을 물은 첫 사례이다</span><span class="e"><b>“명령을 따랐을 뿐”이 변명이 될 수 없다</b>는 원칙을 세운 재판입니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">두 차례 세계 대전에서 민간인 피해가 특히 컸던 까닭은?</span><span class="a"><span class="c">①</span>총력전이어서 전선과 후방의 구분이 사라졌기 때문</span><span class="e">Ⅵ-01의 <b>총력전</b>과 그대로 이어지는 내용입니다. 두 소단원을 잇는 자리입니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">오늘날에도 과거사 문제가 논쟁이 되는 까닭으로 알맞은 것은?</span><span class="a"><span class="c">③</span>책임을 인정하고 기억하는 방식이 나라마다 다르기 때문</span><span class="e">독일과 일본의 태도 차이가 자주 비교됩니다. <b>“현재진행형”</b>이라는 표현이 핵심입니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">국제 연합(UN)이 국제 연맹보다 실질적인 힘을 가질 수 있었던 까닭은?</span><span class="a"><span class="c">①</span>미국·소련 등 강대국이 참여하고 안전 보장 이사회를 두었기 때문</span><span class="e">연맹의 두 약점(<b>미국 불참 · 군사력 없음</b>)을 그대로 보완한 것입니다.</span></span></li>
   </ol>
 </section>
 
 <section id="a3">
-  <div class="uhead"><p class="t">210쪽 · 7문제</p><h2>Ⅵ-03 아시아·아프리카의 민족 운동</h2></div>
+  <div class="uhead"><p class="t">210쪽 · 12문제</p><h2>Ⅵ-03 아시아·아프리카의 민족 운동</h2></div>
   <ol class="ans">
     <li><span class="no">01</span><span class="bd"><span class="qq">제1차 세계 대전이 끝날 무렵 식민지 사람들에게 희망을 준 원칙은?</span><span class="a"><span class="c">④</span>민족 자결주의</span><span class="e">“각 민족은 스스로 운명을 정한다”는 원칙입니다. 다만 <b>패전국의 식민지에만</b> 적용되었습니다.</span></span></li>
     <li><span class="no">02</span><span class="bd"><span class="qq">1919년에 한국과 중국에서 각각 일어난 민족 운동을 바르게 짝지은 것은?</span><span class="a"><span class="c">①</span>한국 3·1 운동 — 중국 5·4 운동</span><span class="e"><b>같은 해</b>인 것은 우연이 아닙니다. 민족 자결주의와 전후 질서라는 <b>같은 원인</b>에서 나왔습니다.</span></span></li>
@@ -379,11 +410,16 @@
     <li><span class="no">05</span><span class="bd"><span class="qq">민족 자결주의가 식민지 사람들에게 실망도 함께 준 까닭은?</span><span class="a"><span class="c">④</span>사실상 패전국의 식민지에만 적용되었기 때문</span><span class="e">승전국이던 일본의 식민지 조선에는 적용되지 않았습니다. <b>그 실망이 오히려 민족 운동에 불을 붙였습니다.</b></span></span></li>
     <li><span class="no">06</span><span class="bd"><span class="qq">이 시기 아시아·아프리카에서 민족 운동이 한꺼번에 일어난 까닭으로 가장 알맞은 것은?</span><span class="a"><span class="c">④</span>세계 대전으로 제국들이 흔들리고 민족 자결주의가 퍼졌기 때문</span><span class="e">나라 이름은 달라도 <b>원인과 시기가 같습니다.</b> 그래서 묶어서 이해하면 훨씬 쉽습니다.</span></span></li>
     <li><span class="no">07</span><span class="bd"><span class="qq">베트남에서 독립운동을 이끈 인물은?</span><span class="a"><span class="c">②</span>호찌민</span><span class="e">호찌민입니다. 인도네시아는 수카르노가 이끌었습니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">다음 빈칸에 들어갈 말은?“(　　　)는 각 민족이 스스로 운명을 결정한다는 원칙으로, 식민지 민족 운동에 큰 영향을 주었다.”</span><span class="a"><span class="c">④</span>민족 자결주의</span><span class="e">민족 자결주의입니다. 다만 <b>패전국의 식민지에만</b> 적용된 한계가 있었습니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">간디의 비폭력 불복종 운동의 사례로 알맞은 것은?</span><span class="a"><span class="c">③</span>영국이 금지한 소금을 직접 만들러 간 소금 행진</span><span class="e">무기를 들지 않고 <b>영국 물건 안 사기, 세금 안 내기</b>로 저항했습니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">1919년에 한국과 중국에서 비슷한 시기에 민족 운동이 일어난 까닭은?</span><span class="a"><span class="c">③</span>민족 자결주의와 전후 질서라는 같은 배경에서 비롯되었기 때문</span><span class="e"><b>3·1 운동과 5·4 운동이 같은 해</b>라는 사실 자체가 출제 포인트입니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">오스만 제국이 무너진 뒤 서아시아에서 일어난 변화로 알맞은 것은?</span><span class="a"><span class="c">③</span>케말이 터키 공화국을 세우고 근대화 개혁을 추진했다</span><span class="e">케말은 문자·복장·교육까지 바꾸는 개혁을 폈습니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">아시아·아프리카 민족 운동의 전개에 대한 설명으로 알맞은 것은?</span><span class="a"><span class="c">②</span>제1차 세계 대전 뒤 본격화되었고, 본격적인 독립은 제2차 세계 대전 뒤에 이루어졌다</span><span class="e">1차 대전 뒤 <b>운동이 퍼지고</b>, 2차 대전 뒤 <b>실제 독립</b>이 이루어집니다. 두 단계로 기억하세요.</span></span></li>
   </ol>
 </section>
 
 <section id="b1">
-  <div class="uhead"><p class="t">220쪽 · 7문제</p><h2>Ⅶ-01 냉전 체제와 제3 세계의 형성</h2></div>
+  <div class="uhead"><p class="t">220쪽 · 12문제</p><h2>Ⅶ-01 냉전 체제와 제3 세계의 형성</h2></div>
   <ol class="ans">
     <li><span class="no">01</span><span class="bd"><span class="qq">냉전을 바르게 설명한 것은?</span><span class="a"><span class="c">①</span>미국과 소련이 직접 전쟁은 하지 않으면서 대립한 상태</span><span class="e">다만 <b>그 사이에 낀 나라들에서는 실제 전쟁</b>이 벌어졌습니다.</span></span></li>
     <li><span class="no">02</span><span class="bd"><span class="qq">냉전 시기 두 진영과 그 군사 동맹을 바르게 짝지은 것은?</span><span class="a"><span class="c">④</span>미국 — 북대서양 조약 기구 / 소련 — 바르샤바 조약 기구</span><span class="e">자본주의 진영은 북대서양 조약 기구, 공산주의 진영은 바르샤바 조약 기구로 묶였습니다.</span></span></li>
@@ -392,11 +428,16 @@
     <li><span class="no">05</span><span class="bd"><span class="qq">1955년 아시아·아프리카 나라들이 모여 평화 원칙을 밝힌 회의는?</span><span class="a"><span class="c">②</span>반둥 회의</span><span class="e">반둥 회의입니다. 제3 세계가 하나의 목소리를 낸 출발점으로 봅니다.</span></span></li>
     <li><span class="no">06</span><span class="bd"><span class="qq">냉전이 끝나는 과정의 순서로 옳은 것은?</span><span class="a"><span class="c">②</span>베를린 장벽 붕괴(1989) → 독일 통일 → 소련 해체(1991)</span><span class="e">시민들이 장벽을 무너뜨린 것이 먼저이고, 소련 해체로 냉전이 공식적으로 끝납니다.</span></span></li>
     <li><span class="no">07</span><span class="bd"><span class="qq">냉전을 ‘차가운 전쟁’이라고 부르는 표현의 한계로 알맞은 것은?</span><span class="a"><span class="c">③</span>한반도와 베트남에서는 실제로 뜨거운 전쟁이 벌어졌기 때문</span><span class="e">차가웠던 것은 <b>두 강대국 사이에서만</b>입니다. 서술형에 자주 나오는 지적입니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">다음 빈칸에 들어갈 말은?“6·25 전쟁과 베트남 전쟁은 두 진영이 다른 나라에서 맞붙은 (　　　)이었다.”</span><span class="a"><span class="c">①</span>대리전</span><span class="e"><b>대리전</b>입니다. 미국과 소련이 직접 싸우는 대신 다른 곳에서 충돌했습니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">제3 세계 국가들이 비동맹 노선을 택한 까닭으로 알맞은 것은?</span><span class="a"><span class="c">④</span>식민지에서 독립한 뒤 다시 강대국에 종속되고 싶지 않았기 때문</span><span class="e"><b>독립 직후</b>라는 점이 핵심입니다. 어렵게 얻은 독립을 다시 잃고 싶지 않았습니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">냉전 시기 미국 중심 진영과 소련 중심 진영의 차이로 알맞은 것은?</span><span class="a"><span class="c">①</span>자본주의·시장 경제 ↔ 공산주의·계획 경제</span><span class="e">체제 대립이 냉전의 본질입니다. 군사 동맹은 <b>북대서양 조약 기구 ↔ 바르샤바 조약 기구</b>입니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">핵전쟁 직전까지 갔던 사건으로, 이후 긴장을 줄이려는 움직임이 나타나게 한 것은?</span><span class="a"><span class="c">④</span>쿠바 미사일 위기</span><span class="e">이 위기를 겪은 뒤 두 나라는 <b>직접 충돌을 피하려는</b> 쪽으로 움직입니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">냉전이 끝난 뒤에도 남아 있는 문제로 알맞은 것은?</span><span class="a"><span class="c">③</span>한반도의 분단이 지금까지 이어지고 있다</span><span class="e">독일은 통일되었지만 <b>한반도는 여전히 분단</b> 상태입니다. 서술형에 자주 나옵니다.</span></span></li>
   </ol>
 </section>
 
 <section id="b2">
-  <div class="uhead"><p class="t">228쪽 · 7문제</p><h2>Ⅶ-02 민주주의와 인권의 확산</h2></div>
+  <div class="uhead"><p class="t">228쪽 · 12문제</p><h2>Ⅶ-02 민주주의와 인권의 확산</h2></div>
   <ol class="ans">
     <li><span class="no">01</span><span class="bd"><span class="qq">남아프리카 공화국의 인종 분리 정책을 가리키는 말은?</span><span class="a"><span class="c">①</span>아파르트헤이트</span><span class="e">아파르트헤이트입니다. 오랜 저항 끝에 폐지되었고 <b>넬슨 만델라</b>가 대통령이 되었습니다.</span></span></li>
     <li><span class="no">02</span><span class="bd"><span class="qq">미국에서 흑인에 대한 인종 차별에 맞선 민권 운동을 이끈 인물은?</span><span class="a"><span class="c">②</span>마틴 루서 킹</span><span class="e">마틴 루서 킹입니다. 간디의 <b>비폭력</b> 방식에서 영향을 받았습니다.</span></span></li>
@@ -405,11 +446,16 @@
     <li><span class="no">05</span><span class="bd"><span class="qq">여성의 사회 진출이 늘고 참정권 확대로 이어진 중요한 계기는?</span><span class="a"><span class="c">④</span>두 차례 세계 대전에서 여성이 공장과 병원 일을 맡게 된 것</span><span class="e">Ⅵ-01의 <b>총력전</b>과 바로 이어지는 내용입니다. 단원을 넘어 연결되는 자리입니다.</span></span></li>
     <li><span class="no">06</span><span class="bd"><span class="qq">세계 여러 나라의 민주화 운동에서 공통으로 나타나는 흐름으로 알맞은 것은?</span><span class="a"><span class="c">③</span>억압 → 시민의 저항 → 희생 → 제도의 변화</span><span class="e">나라가 달라도 <b>모양은 같습니다.</b> 처음 보는 나라가 나와도 이 흐름으로 풀 수 있습니다.</span></span></li>
     <li><span class="no">07</span><span class="bd"><span class="qq">이 소단원이 전하려는 핵심 메시지로 가장 알맞은 것은?</span><span class="a"><span class="c">④</span>권리는 저절로 주어진 것이 아니라 사람들이 싸워서 넓혀 온 것이다</span><span class="e">세계 인권 선언 이후에도 차별은 남아 있었고, <b>거리에 나선 사람들이 하나씩 넓혀</b> 왔습니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">다음 빈칸에 들어갈 말은?“(　　　)는 남아프리카 공화국에서 시행된 인종 분리 정책이다.”</span><span class="a"><span class="c">③</span>아파르트헤이트</span><span class="e">아파르트헤이트입니다. 오랜 저항 끝에 폐지되고 <b>넬슨 만델라</b>가 대통령이 되었습니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">6월 민주 항쟁(1987)의 결과로 옳은 것은?</span><span class="a"><span class="c">④</span>6·29 선언이 발표되고 대통령 직선제 개헌이 이루어졌다</span><span class="e"><b>항쟁 → 6·29 선언 → 직선제</b> 순서로 기억하세요.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">4·19 혁명이 일어난 직접적인 계기는?</span><span class="a"><span class="c">④</span>3·15 부정 선거</span><span class="e">부정 선거에 항의해 일어났고, 그 결과 <b>이승만 대통령이 물러났습니다.</b></span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">여성의 참정권이 확대되는 데 큰 계기가 된 역사적 사건은?</span><span class="a"><span class="c">①</span>두 차례 세계 대전에서 여성이 공장과 병원 일을 맡게 된 것</span><span class="e">Ⅵ-01의 <b>총력전</b>이 여기까지 이어집니다. 단원을 넘어 연결되는 대표적인 자리입니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">세계 여러 나라의 민주화 운동이 주는 공통된 교훈으로 가장 알맞은 것은?</span><span class="a"><span class="c">②</span>권리는 저절로 주어지지 않고 시민의 저항으로 넓혀 온 것이다</span><span class="e">세계 인권 선언 이후에도 차별은 남아 있었고, <b>거리에 나선 사람들이</b> 하나씩 바꿔 왔습니다.</span></span></li>
   </ol>
 </section>
 
 <section id="b3">
-  <div class="uhead"><p class="t">236쪽 · 7문제</p><h2>Ⅶ-03 세계화와 지역 세계의 변화</h2></div>
+  <div class="uhead"><p class="t">236쪽 · 12문제</p><h2>Ⅶ-03 세계화와 지역 세계의 변화</h2></div>
   <ol class="ans">
     <li><span class="no">01</span><span class="bd"><span class="qq">세계화를 가능하게 한 가장 중요한 바탕으로 알맞은 것은?</span><span class="a"><span class="c">①</span>교통과 통신, 특히 인터넷의 발달</span><span class="e">물건·돈·정보가 국경을 빠르게 넘나들게 되었습니다.</span></span></li>
     <li><span class="no">02</span><span class="bd"><span class="qq">유럽 나라들이 경제와 정치를 함께 묶기 위해 만든 지역 공동체는?</span><span class="a"><span class="c">③</span>유럽 연합(EU)</span><span class="e">유럽 연합(EU)입니다. 동남아시아의 지역 공동체는 <b>아세안(ASEAN)</b>입니다.</span></span></li>
@@ -418,10 +464,15 @@
     <li><span class="no">05</span><span class="bd"><span class="qq">오늘날 분쟁과 난민 문제의 뿌리로 자주 지목되는 역사적 원인은?</span><span class="a"><span class="c">④</span>제국주의 시기에 민족을 무시하고 자로 그은 국경</span><span class="e">특히 아프리카에서 <b>직선 국경</b>이 독립 이후에도 갈등의 원인으로 남았습니다.</span></span></li>
     <li><span class="no">06</span><span class="bd"><span class="qq">세계화에서 전염병이 빠르게 퍼지는 현상과 구조가 가장 비슷한 과거의 사례는?</span><span class="a"><span class="c">④</span>몽골 제국의 교역로를 따라 흑사병이 퍼진 일</span><span class="e"><b>길이 열리면 좋은 것도 나쁜 것도 함께 빨라집니다.</b> 세계사는 같은 모양의 일이 규모만 커져 반복됩니다.</span></span></li>
     <li><span class="no">07</span><span class="bd"><span class="qq">Ⅵ단원과 Ⅶ단원 전체를 한 줄기로 요약한 것으로 가장 알맞은 것은?</span><span class="a"><span class="c">④</span>전쟁 → 반성과 저항 → 다시 갈라짐 → 권리 확대 → 연결과 새 숙제</span><span class="e">두 단원은 따로가 아니라 <b>하나의 줄기</b>입니다. 이 한 줄이 이 문서 전체의 요약입니다.</span></span></li>
+    <li><span class="no">08</span><span class="bd"><span class="qq">다음 빈칸에 들어갈 말은?“(　　　)는 교통·통신의 발달로 사람·물자·정보가 국경을 넘어 이동하는 현상이다.”</span><span class="a"><span class="c">④</span>세계화</span><span class="e">세계화입니다. <b>인터넷</b>의 발달이 결정적이었습니다.</span></span></li>
+    <li><span class="no">09</span><span class="bd"><span class="qq">지역 공동체와 그 지역을 바르게 짝지은 것은?</span><span class="a"><span class="c">②</span>아세안(ASEAN) — 동남아시아</span><span class="e"><b>EU는 유럽, ASEAN은 동남아시아</b>입니다. 둘을 바꿔 내는 문제가 자주 나옵니다.</span></span></li>
+    <li><span class="no">10</span><span class="bd"><span class="qq">세계화로 나타난 ‘문화의 획일화’를 바르게 설명한 것은?</span><span class="a"><span class="c">③</span>강한 나라의 문화가 퍼지면서 각 지역의 고유문화가 약해지는 현상</span><span class="e">세계화의 <b>문제점</b> 쪽에 들어갑니다. 좋은 점과 구분해 묻는 문제가 많습니다.</span></span></li>
+    <li><span class="no">11</span><span class="bd"><span class="qq">오늘날 난민이 발생하는 주요 원인으로 알맞은 것은?</span><span class="a"><span class="c">④</span>전쟁과 분쟁, 박해를 피해 고향을 떠나기 때문</span><span class="e">그 분쟁의 배경에는 <b>제국주의 시기에 인위적으로 그어진 국경</b>이 있는 경우가 많습니다.</span></span></li>
+    <li><span class="no">12</span><span class="bd"><span class="qq">Ⅵ단원과 Ⅶ단원을 한 줄기로 요약할 때 순서로 옳은 것은?</span><span class="a"><span class="c">①</span>전쟁 → 반성과 저항 → 다시 갈라짐 → 권리 확대 → 연결과 새 숙제</span><span class="e">이 한 줄이 두 단원 전체의 요약입니다. 흐름 문제가 나오면 이대로 답하면 됩니다.</span></span></li>
   </ol>
 </section>
 
-<footer>세계사 Ⅵ·Ⅶ단원 정답과 해설 · 42문제</footer>
+<footer>세계사 Ⅵ·Ⅶ단원 정답과 해설 · 72문제</footer>
 </div>
 <script>
 (function(){
